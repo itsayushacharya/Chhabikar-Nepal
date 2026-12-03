@@ -37,42 +37,26 @@ body{
 
 .toolbar{
   display:flex; align-items:center; justify-content:space-between;
-  width:100%; max-width:1300px;
+  width:100%; max-width:1350px;
   padding:6px 12px; border-radius:100px;
   background:var(--float-bg);
   border:1px solid var(--float-border);
   box-shadow:var(--float-shadow);
 }
 
-/* Left side grouping */
-.tb-left {
-  display:flex; align-items:center; gap:12px;
-  padding-left: 8px;
-}
+.tb-left { display:flex; align-items:center; gap:12px; padding-left: 8px; }
 
-/* Brand Logo Styling - Fixed cropping */
 .brand-logo {
   display:flex; align-items:center; justify-content:center;
-  height:38px; /* Taller container to fit complex script */
-  padding-right: 8px;
+  height:38px; padding-right: 8px;
 }
-.brand-logo svg {
-  height:100%; 
-  width:auto;
-  overflow: visible; /* Ensure no clipping */
-}
+.brand-logo svg { height:100%; width:auto; overflow: visible; }
 
-/* Center tools grouping */
-.tb-center {
-  display:flex; align-items:center; gap:4px;
-}
+.tb-center { display:flex; align-items:center; gap:4px; }
 
-/* Button Layout with Text Below */
 .tb-btn{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap: 4px;
-  min-width: 48px; height: 52px;
-  padding:4px 6px; border-radius:12px; border:none;
+  gap: 4px; min-width: 48px; height: 52px; padding:4px 6px; border-radius:12px; border:none;
   background:transparent; color:var(--txt); cursor:pointer;
   transition:background .15s, transform .1s;
 }
@@ -82,17 +66,19 @@ body{
 .tb-btn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 
 .tb-btn span {
-  font-size: 11px;
-  color: var(--mut);
-  font-weight: 600;
-  white-space: nowrap;
-  line-height: 1;
-  transition: color 0.15s;
+  font-size: 11px; color: var(--mut); font-weight: 600; white-space: nowrap; line-height: 1; transition: color 0.15s;
 }
 .tb-btn:hover span { color: var(--txt); }
 .tb-btn.active span { color: var(--acc); }
 
-/* Special Zoom Buttons (keep round) */
+.btn-lang {
+  display:flex; align-items:center; justify-content:center;
+  height: 32px; padding: 0 12px; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--field); color: var(--txt);
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+.btn-lang:hover { background: var(--hov); }
+
 .btn-zoom {
   display:flex; align-items:center; justify-content:center;
   width:32px; height:32px; border-radius:50%;
@@ -111,13 +97,8 @@ body{
 }
 .zoom-label:hover{background:var(--hov)}
 
-/* Right side grouping */
-.tb-right {
-  display:flex; align-items:center; gap:12px;
-  padding-right: 8px;
-}
+.tb-right { display:flex; align-items:center; gap:12px; padding-right: 8px; }
 
-/* Export Button */
 .btn-export{
   display:flex; align-items:center; gap:6px;
   background:var(--brand); color:#fff;
@@ -141,7 +122,6 @@ body{
 .pop.open{display:flex; animation:popIn .18s ease-out}
 @keyframes popIn{from{opacity:0; transform:translateX(-50%) translateY(-6px)}to{opacity:1; transform:translateX(-50%) translateY(0)}}
 
-/* Option buttons for simple layouts */
 .opt{
   height:auto; display:flex; flex-direction:column; align-items:center; gap:6px;
   padding:10px 12px; border-radius:10px; border:1px solid transparent;
@@ -246,10 +226,9 @@ input:focus,textarea:focus,select:focus{outline:none; border-color:var(--acc); b
 #tpl{display:none!important}
 button,select{font-family:inherit; outline:none;}
 
-@media (max-width:1150px){
+@media (max-width:1200px){
   .toolbar{flex-wrap:wrap; justify-content:center; border-radius:24px; gap:12px; padding:12px;}
-  .tb-left, .tb-center { width: 100%; justify-content: center; }
-  .tb-right { width: 100%; justify-content: center; margin-top: 8px; }
+  .tb-left, .tb-center, .tb-right { width: 100%; justify-content: center; }
   body{grid-template-columns:220px 1fr 260px}
 }
 </style>
@@ -273,65 +252,59 @@ button,select{font-family:inherit; outline:none;}
 
     <!-- CENTER: Tools -->
     <div class="tb-center">
-      <!-- Text -->
       <button class="tb-btn" id="bText" title="टेक्स्ट थप्नुहोस्">
         <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
-        <span>टेक्स्ट</span>
+        <span data-i18n="text">टेक्स्ट</span>
       </button>
       
-      <!-- Box -->
       <button class="tb-btn" id="bBox" title="बक्स थप्नुहोस्">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
-        <span>बक्स</span>
+        <span data-i18n="box">बक्स</span>
       </button>
 
       <!-- Shapes Dropdown (आकार) -->
       <div class="lay">
         <button class="tb-btn" id="shapeBtn" title="आकार">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
-          <span>आकार</span>
+          <span data-i18n="shape">आकार</span>
         </button>
         <div class="shape-pop" id="shapePop">
-          
           <div class="shape-cat">
-            <h4>आधारभूत आकार</h4>
+            <h4 data-i18n="basic_shapes">आधारभूत आकार</h4>
             <div class="shape-grid">
-              <button class="s-opt" data-shape="rect" data-name="आयत"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/></svg><span>आयत</span></button>
-              <button class="s-opt" data-shape="rect" data-name="गोलाकार आयत" data-radius="8"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="8"/></svg><span>गोलाकार आयत</span></button>
-              <button class="s-opt" data-shape="ellipse" data-name="गोलो"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/></svg><span>गोलो</span></button>
-              <button class="s-opt" data-shape="triangle" data-name="त्रिकोण"><svg viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26"/></svg><span>त्रिकोण</span></button>
-              <button class="s-opt" data-shape="star" data-name="तारा"><svg viewBox="0 0 32 32"><path d="M16 2.5l4.2 8.5 9.3 1.3-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.3-1.3z"/></svg><span>तारा</span></button>
+              <button class="s-opt" data-shape="rect" data-name="Rectangle"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/></svg><span data-i18n="s_rect">आयत</span></button>
+              <button class="s-opt" data-shape="rect" data-name="Rounded Rect" data-radius="8"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="8"/></svg><span data-i18n="s_rrect">गोलाकार आयत</span></button>
+              <button class="s-opt" data-shape="ellipse" data-name="Circle"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/></svg><span data-i18n="s_circle">गोलो</span></button>
+              <button class="s-opt" data-shape="triangle" data-name="Triangle"><svg viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26"/></svg><span data-i18n="s_triangle">त्रिकोण</span></button>
+              <button class="s-opt" data-shape="star" data-name="Star"><svg viewBox="0 0 32 32"><path d="M16 2.5l4.2 8.5 9.3 1.3-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.3-1.3z"/></svg><span data-i18n="s_star">तारा</span></button>
             </div>
           </div>
-
           <div class="shape-cat">
-            <h4>बहुभुजहरू</h4>
+            <h4 data-i18n="polygons">बहुभुजहरू</h4>
             <div class="shape-grid">
-              <button class="s-opt" data-shape="pentagon" data-name="पेन्टागन"><svg viewBox="0 0 32 32"><polygon points="16,2 29,12 24,28 8,28 3,12"/></svg><span>पेन्टागन</span></button>
-              <button class="s-opt" data-shape="hexagon" data-name="हेक्सागन"><svg viewBox="0 0 32 32"><polygon points="10,2 22,2 30,16 22,30 10,30 2,16"/></svg><span>हेक्सागन</span></button>
-              <button class="s-opt" data-shape="octagon" data-name="अष्टभुज"><svg viewBox="0 0 32 32"><polygon points="10,3 22,3 29,10 29,22 22,29 10,29 3,22 3,10"/></svg><span>अष्टभुज</span></button>
-              <button class="s-opt" data-shape="diamond" data-name="हिरा"><svg viewBox="0 0 32 32"><polygon points="16,2 30,16 16,30 2,16"/></svg><span>हिरा</span></button>
+              <button class="s-opt" data-shape="pentagon" data-name="Pentagon"><svg viewBox="0 0 32 32"><polygon points="16,2 29,12 24,28 8,28 3,12"/></svg><span data-i18n="s_pentagon">पेन्टागन</span></button>
+              <button class="s-opt" data-shape="hexagon" data-name="Hexagon"><svg viewBox="0 0 32 32"><polygon points="10,2 22,2 30,16 22,30 10,30 2,16"/></svg><span data-i18n="s_hexagon">हेक्सागन</span></button>
+              <button class="s-opt" data-shape="octagon" data-name="Octagon"><svg viewBox="0 0 32 32"><polygon points="10,3 22,3 29,10 29,22 22,29 10,29 3,22 3,10"/></svg><span data-i18n="s_octagon">अष्टभुज</span></button>
+              <button class="s-opt" data-shape="diamond" data-name="Diamond"><svg viewBox="0 0 32 32"><polygon points="16,2 30,16 16,30 2,16"/></svg><span data-i18n="s_diamond">हिरा</span></button>
             </div>
           </div>
-
           <div class="shape-cat">
-            <h4>प्रतीकहरू</h4>
+            <h4 data-i18n="symbols">प्रतीकहरू</h4>
             <div class="shape-grid">
-              <button class="s-opt" data-shape="heart" data-name="हृदय"><svg viewBox="0 0 32 32"><path d="M16 29C5 21.5 2 12.5 6 7.5s11 0 10 7.5c-1-7.5 6-12.5 10-7.5s-1 14-10 21.5z"/></svg><span>हृदय</span></button>
-              <button class="s-opt" data-shape="cross" data-name="क्रस"><svg viewBox="0 0 32 32"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/></svg><span>क्रस</span></button>
-              <button class="s-opt" data-shape="lightning" data-name="चट्याङ"><svg viewBox="0 0 32 32"><polygon points="19,2 7,18 15,18 13,30 25,14 17,14"/></svg><span>चट्याङ</span></button>
-              <button class="s-opt" data-shape="chat" data-name="कुराकानी"><svg viewBox="0 0 32 32"><path d="M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H18l-6 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span>कुराकानी</span></button>
-              <button class="s-opt" data-shape="shield" data-name="ढाल"><svg viewBox="0 0 32 32"><path d="M16 2L4 6v10c0 7.5 5 12.5 12 16 7-3.5 12-8.5 12-16V6z"/></svg><span>ढाल</span></button>
-              <button class="s-opt" data-shape="quote" data-name="उद्धरण"><svg viewBox="0 0 32 32"><path d="M6 12h5v8H6zm15 0h5v8h-5zM9 12c0-4 2-6 5-6v3c-1 0-2 1-2 3zm15 0c0-4 2-6 5-6v3c-1 0-2 1-2 3z"/></svg><span>उद्धरण</span></button>
+              <button class="s-opt" data-shape="heart" data-name="Heart"><svg viewBox="0 0 32 32"><path d="M16 29C5 21.5 2 12.5 6 7.5s11 0 10 7.5c-1-7.5 6-12.5 10-7.5s-1 14-10 21.5z"/></svg><span data-i18n="s_heart">हृदय</span></button>
+              <button class="s-opt" data-shape="cross" data-name="Cross"><svg viewBox="0 0 32 32"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/></svg><span data-i18n="s_cross">क्रस</span></button>
+              <button class="s-opt" data-shape="lightning" data-name="Lightning"><svg viewBox="0 0 32 32"><polygon points="19,2 7,18 15,18 13,30 25,14 17,14"/></svg><span data-i18n="s_lightning">चट्याङ</span></button>
+              <button class="s-opt" data-shape="chat" data-name="Chat"><svg viewBox="0 0 32 32"><path d="M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H18l-6 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span data-i18n="s_chat">कुराकानी</span></button>
+              <button class="s-opt" data-shape="shield" data-name="Shield"><svg viewBox="0 0 32 32"><path d="M16 2L4 6v10c0 7.5 5 12.5 12 16 7-3.5 12-8.5 12-16V6z"/></svg><span data-i18n="s_shield">ढाल</span></button>
+              <button class="s-opt" data-shape="quote" data-name="Quote"><svg viewBox="0 0 32 32"><path d="M6 12h5v8H6zm15 0h5v8h-5zM9 12c0-4 2-6 5-6v3c-1 0-2 1-2 3zm15 0c0-4 2-6 5-6v3c-1 0-2 1-2 3z"/></svg><span data-i18n="s_quote">उद्धरण</span></button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Image -->
       <button class="tb-btn" id="bImg" title="फोटो थप्नुहोस्">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>फोटो</span>
+        <span data-i18n="image">फोटो</span>
       </button>
 
       <span class="tb-sep"></span>
@@ -340,12 +313,12 @@ button,select{font-family:inherit; outline:none;}
       <div class="lay">
         <button class="tb-btn" id="layBtn" title="लेआउट">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>लेआउट</span>
+          <span data-i18n="layout">लेआउट</span>
         </button>
         <div class="pop" id="pop">
-          <button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span>१ फोटो</span></button>
-          <button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span>२ फोटो</span></button>
-          <button class="opt" data-lay="3"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="21" height="50" rx="4"/><rect x="25" y="2" width="21" height="50" rx="4"/><rect x="48" y="2" width="22" height="50" rx="4"/></svg><span>३ फोटो</span></button>
+          <button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span data-i18n="lay_1">१ फोटो</span></button>
+          <button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span data-i18n="lay_2">२ फोटो</span></button>
+          <button class="opt" data-lay="3"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="21" height="50" rx="4"/><rect x="25" y="2" width="21" height="50" rx="4"/><rect x="48" y="2" width="22" height="50" rx="4"/></svg><span data-i18n="lay_3">३ फोटो</span></button>
         </div>
       </div>
 
@@ -354,12 +327,12 @@ button,select{font-family:inherit; outline:none;}
       <!-- Undo/Redo -->
       <button class="tb-btn" id="undo" title="पछाडि">
         <svg viewBox="0 0 24 24"><path d="M3 10h10a5 5 0 0 1 0 10H8"/><polyline points="7 6 3 10 7 14"/></svg>
-        <span>पछाडि</span>
+        <span data-i18n="undo">पछाडि</span>
       </button>
       
       <button class="tb-btn" id="redo" title="अगाडि">
         <svg viewBox="0 0 24 24"><path d="M21 10H11a5 5 0 0 0 0 10h5"/><polyline points="17 6 21 10 17 14"/></svg>
-        <span>अगाडि</span>
+        <span data-i18n="redo">अगाडि</span>
       </button>
 
       <span class="tb-sep"></span>
@@ -377,35 +350,37 @@ button,select{font-family:inherit; outline:none;}
       <div class="lay">
         <button class="tb-btn" id="tplBtn" title="टेम्प्लेट">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
-          <span>टेम्प्लेट</span>
+          <span data-i18n="template">टेम्प्लेट</span>
         </button>
         <div class="pop tplpop" id="tplPop">
-          <button class="card" data-tpl="news" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (३ फोटो)</span></button>
-          <button class="card" data-tpl="newsOne" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (१ फोटो)</span></button>
-          <button class="card" data-tpl="wedding" style="--bg:#fff8ee;--ac:#b8862b"><div class="th"></div><span>विवाह</span></button>
-          <button class="card" data-tpl="nepali" style="--bg:#6b0f1a;--ac:#e8c35a"><div class="th"></div><span>नेपाली विवाह</span></button>
-          <button class="card" data-tpl="quote" style="--bg:#0f172a;--ac:#cbd5e1"><div class="th"></div><span>उद्धरण</span></button>
-          <button class="card" data-tpl="birthday" style="--bg:#fff1f5;--ac:#ec4899"><div class="th"></div><span>जन्मदिन</span></button>
-          <button class="card" data-tpl="tihar" style="--bg:#fef3c7;--ac:#b91c1c"><div class="th"></div><span>तिहार</span></button>
-          <button class="card" data-tpl="sale" style="--bg:#111827;--ac:#f97316"><div class="th"></div><span>सेल / छुट</span></button>
-          <button class="card" data-tpl="event" style="--bg:#0369a1;--ac:#bae6fd"><div class="th"></div><span>कार्यक्रम</span></button>
-          <button class="card" data-tpl="blank" style="--bg:#ffffff;--ac:#9ca3af"><div class="th"></div><span>खाली</span></button>
+          <button class="card" data-tpl="news" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span data-i18n="t_news">समाचार (३ फोटो)</span></button>
+          <button class="card" data-tpl="newsOne" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span data-i18n="t_news1">समाचार (१ फोटो)</span></button>
+          <button class="card" data-tpl="wedding" style="--bg:#fff8ee;--ac:#b8862b"><div class="th"></div><span data-i18n="t_wedding">विवाह</span></button>
+          <button class="card" data-tpl="nepali" style="--bg:#6b0f1a;--ac:#e8c35a"><div class="th"></div><span data-i18n="t_nepali">नेपाली विवाह</span></button>
+          <button class="card" data-tpl="quote" style="--bg:#0f172a;--ac:#cbd5e1"><div class="th"></div><span data-i18n="t_quote">उद्धरण</span></button>
+          <button class="card" data-tpl="birthday" style="--bg:#fff1f5;--ac:#ec4899"><div class="th"></div><span data-i18n="t_birthday">जन्मदिन</span></button>
+          <button class="card" data-tpl="tihar" style="--bg:#fef3c7;--ac:#b91c1c"><div class="th"></div><span data-i18n="t_tihar">तिहार</span></button>
+          <button class="card" data-tpl="sale" style="--bg:#111827;--ac:#f97316"><div class="th"></div><span data-i18n="t_sale">सेल / छुट</span></button>
+          <button class="card" data-tpl="event" style="--bg:#0369a1;--ac:#bae6fd"><div class="th"></div><span data-i18n="t_event">कार्यक्रम</span></button>
+          <button class="card" data-tpl="blank" style="--bg:#ffffff;--ac:#9ca3af"><div class="th"></div><span data-i18n="t_blank">खाली</span></button>
         </div>
       </div>
     </div>
 
     <span class="tb-sep"></span>
 
-    <!-- RIGHT: Theme & Export -->
+    <!-- RIGHT: Language, Theme & Export -->
     <div class="tb-right">
+      <button class="btn-lang" id="langToggle" title="Switch Language">EN</button>
+      
       <button class="tb-btn" id="lt" title="डार्क/लाइट मोड" style="min-width:48px; height:52px;">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span>थिम</span>
+        <span data-i18n="theme">थिम</span>
       </button>
       
       <button class="btn-export" id="exp" title="PNG एक्सपोर्ट">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        PNG
+        <span data-i18n="export">PNG</span>
       </button>
     </div>
 
@@ -430,10 +405,10 @@ button,select{font-family:inherit; outline:none;}
 </div>
 
 <aside id="left">
-  <h4>लेयर्स</h4>
+  <h4 data-i18n="layers">लेयर्स</h4>
   <div id="layers"></div>
   <div class="hint">
-    <p>फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।</p>
+    <p data-i18n="hint_text">फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।</p>
     <p>Delete · ↑↓ · Ctrl+Z / Ctrl+Y · Ctrl+D · Ctrl+वील = ज़ुम</p>
   </div>
 </aside>
@@ -455,7 +430,42 @@ const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').re
 let doc, sel = null, hist = [], fut = [], S = 1, ZOOM = 1.2;
 let lastClick = { id: null, t: 0 }, pendingId = null, lastKey = '', lastT = 0;
 
-// Added 'shape' property to L
+// Translation dictionary
+const i18n = {
+  ne: {
+    text: "टेक्स्ट", box: "बक्स", shape: "आकार", image: "फोटो", layout: "लेआउट", undo: "पछाडि", redo: "अगाडि", template: "टेम्प्लेट", theme: "थिम", export: "PNG",
+    basic_shapes: "आधारभूत आकार", polygons: "बहुभुजहरू", symbols: "प्रतीकहरू",
+    s_rect: "आयत", s_rrect: "गोलाकार आयत", s_circle: "गोलो", s_triangle: "त्रिकोण", s_star: "तारा", s_pentagon: "पेन्टागन", s_hexagon: "हेक्सागन", s_octagon: "अष्टभुज", s_diamond: "हिरा", s_heart: "हृदय", s_cross: "क्रस", s_lightning: "चट्याङ", s_chat: "कुराकानी", s_shield: "ढाल", s_quote: "उद्धरण",
+    lay_1: "१ फोटो", lay_2: "२ फोटो", lay_3: "३ फोटो",
+    t_news: "समाचार (३ फोटो)", t_news1: "समाचार (१ फोटो)", t_wedding: "विवाह", t_nepali: "नेपाली विवाह", t_quote: "उद्धरण", t_birthday: "जन्मदिन", t_tihar: "तिहार", t_sale: "सेल / छुट", t_event: "कार्यक्रम", t_blank: "खाली",
+    layers: "लेयर्स", hint_text: "फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।"
+  },
+  en: {
+    text: "Text", box: "Box", shape: "Shape", image: "Image", layout: "Layout", undo: "Undo", redo: "Redo", template: "Template", theme: "Theme", export: "PNG",
+    basic_shapes: "Basic Shapes", polygons: "Polygons", symbols: "Symbols & Badges",
+    s_rect: "Rectangle", s_rrect: "Rounded Rect", s_circle: "Circle", s_triangle: "Triangle", s_star: "Star", s_pentagon: "Pentagon", s_hexagon: "Hexagon", s_octagon: "Octagon", s_diamond: "Diamond", s_heart: "Heart", s_cross: "Cross", s_lightning: "Lightning", s_chat: "Chat", s_shield: "Shield", s_quote: "Quote",
+    lay_1: "1 Photo", lay_2: "2 Photos", lay_3: "3 Photos",
+    t_news: "News (3 Photos)", t_news1: "News (1 Photo)", t_wedding: "Wedding", t_nepali: "Nepali Wedding", t_quote: "Quote", t_birthday: "Birthday", t_tihar: "Tihar", t_sale: "Sale / Discount", t_event: "Event", t_blank: "Blank",
+    layers: "Layers", hint_text: "Drag & drop files or use the Photo button. Double-click to edit text or change photos."
+  }
+};
+
+let currentLang = 'ne';
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  $('#langToggle').textContent = lang === 'ne' ? 'EN' : 'नेपाली';
+  localStorage.setItem('chhabikar-lang', lang);
+  
+  renderLayers();
+  renderProps(); 
+}
+
 const L = (type, o) => Object.assign({
   id: uid(), type, name: type, x: 0, y: 0, w: 300, h: 200, opacity: 1, visible: true, locked: false,
   fill: '#e11d2e', stroke: '', strokeW: 6, radius: 0, shape: 'box', src: null,
@@ -670,7 +680,6 @@ function renderArtboard() {
         st.background = l.fill;
         st.border = l.stroke ? `${l.strokeW}px solid ${l.stroke}` : 'none';
         
-        // Apply clip-path based on selected shape
         if (l.type === 'ellipse') st.borderRadius = '50%';
         else if (l.type === 'triangle') st.clipPath = 'polygon(50% 0%, 100% 100%, 0% 100%)';
         else if (l.type === 'star') st.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
@@ -684,7 +693,7 @@ function renderArtboard() {
         else if (l.type === 'chat') st.clipPath = 'polygon(0% 0%, 100% 0%, 100% 75%, 60% 75%, 40% 100%, 40% 75%, 0% 75%)';
         else if (l.type === 'shield') st.clipPath = 'polygon(50% 0%, 100% 15%, 100% 50%, 50% 100%, 0% 50%, 0% 15%)';
         else if (l.type === 'quote') st.clipPath = 'polygon(15% 35%, 40% 35%, 40% 65%, 15% 65%, 5% 45%, 15% 35%, 60% 35%, 85% 35%, 85% 65%, 60% 65%, 50% 45%, 60% 35%)';
-        else st.borderRadius = l.radius + 'px'; // Rect default
+        else st.borderRadius = l.radius + 'px';
       }
     }
     el.addEventListener('pointerdown', ev => { if (!el.isContentEditable) startDrag(ev, l, 'move'); });
@@ -717,41 +726,91 @@ function renderLayers() {
 
 function renderProps() {
   const p = $('#props'), l = find(sel);
+  const dict = i18n[currentLang];
+  
   if (!l) {
-    p.innerHTML = `<h4>आर्टबोर्ड</h4>
+    p.innerHTML = `<h4>${currentLang === 'ne' ? 'आर्टबोर्ड' : 'Artboard'}</h4>
       <div class="f">
-        <label class="full">साइज<select id="sz">
-          <option value="1080x1350">1080×1350 Portrait</option>
-          <option value="1080x1080">1080×1080 Square</option>
-          <option value="1080x1920">1080×1920 Story</option>
-          <option value="1200x630">1200×630 Landscape</option></select></label>
-        <label class="full">पृष्ठभूमि<input data-bg type="text" value="${esc(doc.bg)}"></label>
+        <label class="full">${currentLang === 'ne' ? 'साइज' : 'Size'}
+          <select id="sz">
+            <option value="1080x1350">1080×1350 Portrait</option>
+            <option value="1080x1080">1080×1080 Square</option>
+            <option value="1080x1920">1080×1920 Story</option>
+            <option value="1280x720">1280×720 YouTube Thumbnail</option>
+            <option value="1200x630">1200×630 Landscape</option>
+            <option value="custom">${currentLang === 'ne' ? 'कस्टम साइज...' : 'Custom Size...'}</option>
+          </select>
+        </label>
+        <div id="customSizeWrap" class="full" style="display:none; grid-template-columns:1fr 1fr; gap:10px;">
+          <label>${currentLang === 'ne' ? 'चौडाइ' : 'Width'}<input type="number" id="cw" value="${doc.w}"></label>
+          <label>${currentLang === 'ne' ? 'उचाइ' : 'Height'}<input type="number" id="ch" value="${doc.h}"></label>
+        </div>
+        <label class="full">${currentLang === 'ne' ? 'पृष्ठभूमि' : 'Background'}<input data-bg type="text" value="${esc(doc.bg)}"></label>
       </div>
-      <div class="hint"><p>लेयर चयन गर्न बायाँ लेयर सूचीमा क्लिक गर्नुहोस् वा क्यानभासमा क्लिक गर्नुहोस्।</p></div>`;
-    $('#sz').value = doc.w + 'x' + doc.h;
-    $('#sz').onchange = e => { const [w, h] = e.target.value.split('x').map(Number); snap(); doc.w = w; doc.h = h; render(); };
+      <div class="hint"><p>${currentLang === 'ne' ? 'लेयर चयन गर्न बायाँ लेयर सूचीमा क्लिक गर्नुहोस् वा क्यानभासमा क्लिक गर्नुहोस्।' : 'Click on a layer in the left list or on the canvas to select it.'}</p></div>`;
+
+    const szSel = $('#sz');
+    const customWrap = $('#customSizeWrap');
+    const cwInp = $('#cw');
+    const chInp = $('#ch');
+
+    // Check if current size matches a preset, otherwise set to custom
+    const currentSizeStr = doc.w + 'x' + doc.h;
+    let foundPreset = false;
+    Array.from(szSel.options).forEach(opt => {
+      if (opt.value === currentSizeStr) {
+        szSel.value = currentSizeStr;
+        foundPreset = true;
+      }
+    });
+    if (!foundPreset) {
+      szSel.value = 'custom';
+      customWrap.style.display = 'grid';
+    }
+
+    szSel.onchange = e => {
+      if (e.target.value === 'custom') {
+        customWrap.style.display = 'grid';
+      } else {
+        customWrap.style.display = 'none';
+        const [w, h] = e.target.value.split('x').map(Number);
+        snap(); doc.w = w; doc.h = h; render();
+      }
+    };
+
+    const applyCustom = () => {
+      const w = parseInt(cwInp.value);
+      const h = parseInt(chInp.value);
+      if (w > 0 && h > 0) {
+        snap(); doc.w = w; doc.h = h; render();
+      }
+    };
+    cwInp.onchange = applyCustom;
+    chInp.onchange = applyCustom;
+
     p.querySelector('[data-bg]').oninput = e => { edit('bg', () => { doc.bg = e.target.value; }); renderArtboard(); save(); };
     return;
   }
+  
   const f = (lab, k, type = 'text', extra = '') => `<label>${lab}<input data-k="${k}" type="${type}" value="${esc(l[k])}" ${extra}></label>`;
-  let h = `<h4>${l.name}</h4><div class="f">${f('नाम', 'name')}${f('X', 'x', 'number')}${f('Y', 'y', 'number')}${f('चौडाइ', 'w', 'number')}${l.type !== 'text' ? f('उचाइ', 'h', 'number') : ''}${f('पारदर्शिता', 'opacity', 'number', 'step="0.05" min="0" max="1"')}</div>`;
+  let h = `<h4>${l.name}</h4><div class="f">${f(currentLang === 'ne' ? 'नाम' : 'Name', 'name')}${f('X', 'x', 'number')}${f('Y', 'y', 'number')}${f(currentLang === 'ne' ? 'चौडाइ' : 'Width', 'w', 'number')}${l.type !== 'text' ? f(currentLang === 'ne' ? 'उचाइ' : 'Height', 'h', 'number') : ''}${f(currentLang === 'ne' ? 'पारदर्शिता' : 'Opacity', 'opacity', 'number', 'step="0.05" min="0" max="1"')}</div>`;
   if (l.type === 'text') {
-    h += `<h4>पाठ</h4><div class="f">
-      <label class="full">सामग्री<textarea data-k="text">${esc(l.text)}</textarea></label>
-      ${f('साइज', 'size', 'number')}
-      <label>वजन<select data-k="weight" data-n><option value="400">सामान्य</option><option value="700">मोटो</option><option value="800">धेरै मोटो</option></select></label>
-      <label>पङ्क्ति<select data-k="align"><option value="left">बायाँ</option><option value="center">बिचमा</option><option value="right">दायाँ</option></select></label>
-      ${f('रङ', 'color', 'color')}
-      ${f('पृष्ठभूमि', 'bg', 'text', 'placeholder="#hex या खाली"')}</div>`;
+    h += `<h4>${currentLang === 'ne' ? 'पाठ' : 'Text'}</h4><div class="f">
+      <label class="full">${currentLang === 'ne' ? 'सामग्री' : 'Content'}<textarea data-k="text">${esc(l.text)}</textarea></label>
+      ${f(currentLang === 'ne' ? 'साइज' : 'Size', 'size', 'number')}
+      <label>${currentLang === 'ne' ? 'वजन' : 'Weight'}<select data-k="weight" data-n><option value="400">${currentLang === 'ne' ? 'सामान्य' : 'Normal'}</option><option value="700">${currentLang === 'ne' ? 'मोटो' : 'Bold'}</option><option value="800">${currentLang === 'ne' ? 'धेरै मोटो' : 'Extra Bold'}</option></select></label>
+      <label>${currentLang === 'ne' ? 'पङ्क्ति' : 'Align'}<select data-k="align"><option value="left">${currentLang === 'ne' ? 'बायाँ' : 'Left'}</option><option value="center">${currentLang === 'ne' ? 'बिचमा' : 'Center'}</option><option value="right">${currentLang === 'ne' ? 'दायाँ' : 'Right'}</option></select></label>
+      ${f(currentLang === 'ne' ? 'रङ' : 'Color', 'color', 'color')}
+      ${f(currentLang === 'ne' ? 'पृष्ठभूमि' : 'Background', 'bg', 'text', 'placeholder="#hex"')}</div>`;
   }
   if (l.type === 'rect' || l.type === 'ellipse' || l.type === 'triangle' || l.type === 'star' || l.type === 'pentagon' || l.type === 'hexagon' || l.type === 'octagon' || l.type === 'diamond' || l.type === 'heart' || l.type === 'cross' || l.type === 'lightning' || l.type === 'chat' || l.type === 'shield' || l.type === 'quote') {
-    h += `<h4>स्टाइल</h4><div class="f">${f('भरण', 'fill')}${f('किनारा', 'stroke', 'text', 'placeholder="#hex या खाली"')}${f('किनारा मोटाई', 'strokeW', 'number')}${l.type === 'rect' ? f('कुना गोलाइ', 'radius', 'number') : ''}</div>`;
+    h += `<h4>${currentLang === 'ne' ? 'स्टाइल' : 'Style'}</h4><div class="f">${f(currentLang === 'ne' ? 'भरण' : 'Fill', 'fill')}${f(currentLang === 'ne' ? 'किनारा' : 'Stroke', 'stroke', 'text', 'placeholder="#hex"')}${f(currentLang === 'ne' ? 'किनारा मोटाई' : 'Stroke Width', 'strokeW', 'number')}${l.type === 'rect' ? f(currentLang === 'ne' ? 'कुना गोलाइ' : 'Corner Radius', 'radius', 'number') : ''}</div>`;
   }
   if (l.type === 'image') {
-    h += `<h4>फोटो</h4><div class="f"><label class="full">आकार<select data-k="shape"><option value="box">आयत</option><option value="circle">गोलो</option><option value="arch">आर्च</option></select></label>${f('कुना गोलाइ', 'radius', 'number')}</div>
-      <button id="rep" class="full" style="width:100%;margin-top:8px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">फोटो बदल्नुहोस्</button>`;
+    h += `<h4>${currentLang === 'ne' ? 'फोटो' : 'Image'}</h4><div class="f"><label class="full">${currentLang === 'ne' ? 'आकार' : 'Shape'}<select data-k="shape"><option value="box">${currentLang === 'ne' ? 'आयत' : 'Box'}</option><option value="circle">${currentLang === 'ne' ? 'गोलो' : 'Circle'}</option><option value="arch">${currentLang === 'ne' ? 'आर्च' : 'Arch'}</option></select></label>${f(currentLang === 'ne' ? 'कुना गोलाइ' : 'Corner Radius', 'radius', 'number')}</div>
+      <button id="rep" class="full" style="width:100%;margin-top:8px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">${currentLang === 'ne' ? 'फोटो बदल्नुहोस्' : 'Change Photo'}</button>`;
   }
-  h += `<div class="acts"><button id="dup">डुप्लिकेट</button><button id="del">मेटाउनुहोस्</button><button id="up">▲ माथि</button><button id="dn">▼ तल</button><button id="lk">${l.locked ? '🔓 अनलक' : '🔒 लक'}</button></div>`;
+  h += `<div class="acts"><button id="dup">${currentLang === 'ne' ? 'डुप्लिकेट' : 'Duplicate'}</button><button id="del">${currentLang === 'ne' ? 'मेटाउनुहोस्' : 'Delete'}</button><button id="up">▲</button><button id="dn">▼</button><button id="lk">${l.locked ? (currentLang === 'ne' ? '🔓 अनलक' : '🔓 Unlock') : (currentLang === 'ne' ? '🔒 लक' : '🔒 Lock')}</button></div>`;
   p.innerHTML = h;
   p.querySelectorAll('select[data-k]').forEach(s => s.value = l[s.dataset.k]);
   p.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => {
@@ -767,8 +826,8 @@ function renderProps() {
 }
 
 /* ---------- toolbar actions ---------- */
-$('#bText').onclick = () => addLayer(L('text', { name: 'टेक्स्ट', x: 240, y: 560, w: 600, text: 'नयाँ पाठ', size: 60, color: '#ffffff' }));
-$('#bBox').onclick = () => addLayer(L('text', { name: 'बक्स', x: 240, y: 560, w: 600, text: 'नयाँ शीर्षक', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
+$('#bText').onclick = () => addLayer(L('text', { name: 'Text', x: 240, y: 560, w: 600, text: 'New Text', size: 60, color: '#ffffff' }));
+$('#bBox').onclick = () => addLayer(L('text', { name: 'Box', x: 240, y: 560, w: 600, text: 'New Headline', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
 $('#bImg').onclick = () => $('#fileAdd').click();
 
 // Shape Library Dropdown Logic
@@ -779,10 +838,9 @@ document.addEventListener('click', () => $('#shapePop').classList.remove('open')
 document.querySelectorAll('.s-opt').forEach(btn => {
   btn.onclick = () => {
     const shapeType = btn.dataset.shape;
-    const shapeName = btn.dataset.name;
+    const shapeName = btn.getAttribute('data-name'); 
     const radius = btn.dataset.radius ? +btn.dataset.radius : 0;
     
-    // Choose a default color based on shape type for visual distinction
     let defaultFill = '#e11d2e';
     if (shapeType === 'ellipse') defaultFill = '#f5c542';
     if (shapeType === 'triangle') defaultFill = '#3b82f6';
@@ -805,15 +863,23 @@ $('#tpl').onchange = e => { const k = e.target.value; e.target.value = ''; if (!
 $('#zi').onclick = () => setZoom(ZOOM + 0.15);
 $('#zo').onclick = () => setZoom(ZOOM - 0.15);
 $('#zr').onclick = () => setZoom(1.2);
+
 function paintTheme() {
   const dark = document.body.classList.contains('dark');
-  $('#lt').innerHTML = dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span>थिम</span>' : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>थिम</span>';
+  $('#lt').innerHTML = dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span data-i18n="theme">'+(currentLang==='ne'?'थिम':'Theme')+'</span>' : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="theme">'+(currentLang==='ne'?'थिम':'Theme')+'</span>';
 }
 $('#lt').onclick = () => {
   document.body.classList.toggle('dark');
   localStorage.setItem('chhabikar-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
   paintTheme();
 };
+
+// Language Toggle Logic
+$('#langToggle').onclick = () => {
+  applyLanguage(currentLang === 'ne' ? 'en' : 'ne');
+  paintTheme();
+};
+
 $('#exp').onclick = exportPNG;
 $('#tplBtn').onclick = e => { e.stopPropagation(); $('#tplPop').classList.toggle('open'); };
 $('#tplPop').onclick = e => e.stopPropagation();
@@ -936,13 +1002,11 @@ function shapePath(g, l) {
     g.moveTo(cx, y); g.lineTo(x + w, y + h*0.15); g.lineTo(x + w, y + h*0.5); g.lineTo(cx, y + h);
     g.lineTo(x, y + h*0.5); g.lineTo(x, y + h*0.15); g.closePath();
   } else if (l.type === 'quote') {
-    // Basic double quote path approximation
     g.moveTo(x + w*0.15, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.65); g.lineTo(x + w*0.15, y + h*0.65);
     g.lineTo(x + w*0.05, y + h*0.45); g.closePath();
     g.moveTo(x + w*0.6, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.65); g.lineTo(x + w*0.6, y + h*0.65);
     g.lineTo(x + w*0.5, y + h*0.45); g.closePath();
   } else {
-    // Rect default
     const r = Math.min(l.radius || 0, w / 2, h / 2);
     g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
     g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
@@ -990,7 +1054,11 @@ if (!doc || !Array.isArray(doc.layers)) doc = T.news();
 doc.layers = doc.layers.filter(l => l.name !== 'Brand');
 ZOOM = +localStorage.getItem('chhabikar-zoom') || 1.2;
 if (localStorage.getItem('chhabikar-theme') === 'dark') document.body.classList.add('dark');
+
+currentLang = localStorage.getItem('chhabikar-lang') || 'ne';
+applyLanguage(currentLang);
 paintTheme();
+
 addEventListener('resize', fit);
 document.fonts.ready.then(render);
 render();
