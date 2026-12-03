@@ -37,7 +37,7 @@ body{
 
 .toolbar{
   display:flex; align-items:center; justify-content:space-between;
-  width:100%; max-width:1200px;
+  width:100%; max-width:1300px;
   padding:6px 12px; border-radius:100px;
   background:var(--float-bg);
   border:1px solid var(--float-border);
@@ -53,7 +53,7 @@ body{
 /* Brand Logo Styling - Fixed cropping */
 .brand-logo {
   display:flex; align-items:center; justify-content:center;
-  height:36px; /* Slightly taller container */
+  height:38px; /* Taller container to fit complex script */
   padding-right: 8px;
 }
 .brand-logo svg {
@@ -64,32 +64,33 @@ body{
 
 /* Center tools grouping */
 .tb-center {
-  display:flex; align-items:center; gap:6px;
+  display:flex; align-items:center; gap:4px;
 }
 
-/* New Button Layout with Text Below */
+/* Button Layout with Text Below */
 .tb-btn{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap: 3px;
-  min-width: 44px; height: 48px;
+  gap: 4px;
+  min-width: 48px; height: 52px;
   padding:4px 6px; border-radius:12px; border:none;
   background:transparent; color:var(--txt); cursor:pointer;
   transition:background .15s, transform .1s;
 }
 .tb-btn:hover{background:var(--hov)}
 .tb-btn:active{transform:scale(0.94)}
-.tb-btn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tb-btn.active{background:var(--sel); color:var(--acc);}
+.tb-btn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 
 .tb-btn span {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--mut);
   font-weight: 600;
   white-space: nowrap;
   line-height: 1;
+  transition: color 0.15s;
 }
-.tb-btn:hover span {
-  color: var(--txt);
-}
+.tb-btn:hover span { color: var(--txt); }
+.tb-btn.active span { color: var(--acc); }
 
 /* Special Zoom Buttons (keep round) */
 .btn-zoom {
@@ -100,7 +101,7 @@ body{
 }
 .btn-zoom:hover { background: var(--hov); }
 
-.tb-sep{width:1px; height:28px; background:var(--line); margin:0 8px; flex:none}
+.tb-sep{width:1px; height:32px; background:var(--line); margin:0 6px; flex:none}
 
 .zoom-group{display:flex; align-items:center; gap:2px}
 .zoom-label{
@@ -112,8 +113,8 @@ body{
 
 /* Right side grouping */
 .tb-right {
-  display:flex; align-items:center; gap:8px;
-  padding-right: 4px;
+  display:flex; align-items:center; gap:12px;
+  padding-right: 8px;
 }
 
 /* Export Button */
@@ -121,7 +122,7 @@ body{
   display:flex; align-items:center; gap:6px;
   background:var(--brand); color:#fff;
   border:none; border-radius:100px;
-  padding:0 20px; height:40px; font-size:13px; font-weight:700;
+  padding:0 20px; height:42px; font-size:13px; font-weight:700;
   cursor:pointer; transition:transform .1s, filter .15s;
   font-family:inherit;
 }
@@ -140,9 +141,10 @@ body{
 .pop.open{display:flex; animation:popIn .18s ease-out}
 @keyframes popIn{from{opacity:0; transform:translateX(-50%) translateY(-6px)}to{opacity:1; transform:translateX(-50%) translateY(0)}}
 
+/* Option buttons for simple layouts */
 .opt{
-  height:auto; display:flex; flex-direction:column; align-items:center; gap:4px;
-  padding:8px 10px; border-radius:10px; border:1px solid transparent;
+  height:auto; display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:10px 12px; border-radius:10px; border:1px solid transparent;
   background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
   transition:border-color .15s;
 }
@@ -152,6 +154,32 @@ body{
 .opt:hover svg rect{fill:var(--acc)}
 .opt span{font-size:11px; font-weight:600}
 
+/* Shape Library Popover */
+.shape-pop{
+  position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
+  z-index:200; display:none; flex-direction:column; gap:16px;
+  width: 380px; padding:16px;
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.15);
+  max-height: 80vh; overflow-y: auto;
+}
+.shape-pop.open{display:flex; animation:popIn .18s ease-out}
+.shape-cat h4 {
+  margin: 0 0 10px 4px; font-size: 11px; font-weight: 700; color: var(--mut);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.s-opt {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  padding:8px 4px; border-radius:10px; border:1px solid var(--line);
+  background:var(--field); color:var(--txt); cursor:pointer;
+  transition: border-color .15s, background .15s;
+}
+.s-opt:hover { border-color: var(--acc); background: var(--hov); }
+.s-opt svg { width: 32px; height: 32px; fill: currentColor; stroke: none; }
+.s-opt span { font-size: 10px; font-weight: 600; text-align: center; line-height: 1.2; }
+
+/* Template popover */
 .tplpop{flex-wrap:wrap; width:540px}
 .card{
   height:auto; width:104px; flex-direction:column; align-items:stretch; gap:6px;
@@ -245,26 +273,62 @@ button,select{font-family:inherit; outline:none;}
 
     <!-- CENTER: Tools -->
     <div class="tb-center">
+      <!-- Text -->
       <button class="tb-btn" id="bText" title="टेक्स्ट थप्नुहोस्">
         <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
         <span>टेक्स्ट</span>
       </button>
       
+      <!-- Box -->
       <button class="tb-btn" id="bBox" title="बक्स थप्नुहोस्">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
         <span>बक्स</span>
       </button>
-      
-      <button class="tb-btn" id="bRect" title="आयत थप्नुहोस्">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
-        <span>आयत</span>
-      </button>
-      
-      <button class="tb-btn" id="bEll" title="गोलो थप्नुहोस्">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
-        <span>गोलो</span>
-      </button>
-      
+
+      <!-- Shapes Dropdown (आकार) -->
+      <div class="lay">
+        <button class="tb-btn" id="shapeBtn" title="आकार">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>आकार</span>
+        </button>
+        <div class="shape-pop" id="shapePop">
+          
+          <div class="shape-cat">
+            <h4>आधारभूत आकार</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="rect" data-name="आयत"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/></svg><span>आयत</span></button>
+              <button class="s-opt" data-shape="rect" data-name="गोलाकार आयत" data-radius="8"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="8"/></svg><span>गोलाकार आयत</span></button>
+              <button class="s-opt" data-shape="ellipse" data-name="गोलो"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/></svg><span>गोलो</span></button>
+              <button class="s-opt" data-shape="triangle" data-name="त्रिकोण"><svg viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26"/></svg><span>त्रिकोण</span></button>
+              <button class="s-opt" data-shape="star" data-name="तारा"><svg viewBox="0 0 32 32"><path d="M16 2.5l4.2 8.5 9.3 1.3-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.3-1.3z"/></svg><span>तारा</span></button>
+            </div>
+          </div>
+
+          <div class="shape-cat">
+            <h4>बहुभुजहरू</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="pentagon" data-name="पेन्टागन"><svg viewBox="0 0 32 32"><polygon points="16,2 29,12 24,28 8,28 3,12"/></svg><span>पेन्टागन</span></button>
+              <button class="s-opt" data-shape="hexagon" data-name="हेक्सागन"><svg viewBox="0 0 32 32"><polygon points="10,2 22,2 30,16 22,30 10,30 2,16"/></svg><span>हेक्सागन</span></button>
+              <button class="s-opt" data-shape="octagon" data-name="अष्टभुज"><svg viewBox="0 0 32 32"><polygon points="10,3 22,3 29,10 29,22 22,29 10,29 3,22 3,10"/></svg><span>अष्टभुज</span></button>
+              <button class="s-opt" data-shape="diamond" data-name="हिरा"><svg viewBox="0 0 32 32"><polygon points="16,2 30,16 16,30 2,16"/></svg><span>हिरा</span></button>
+            </div>
+          </div>
+
+          <div class="shape-cat">
+            <h4>प्रतीकहरू</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="heart" data-name="हृदय"><svg viewBox="0 0 32 32"><path d="M16 29C5 21.5 2 12.5 6 7.5s11 0 10 7.5c-1-7.5 6-12.5 10-7.5s-1 14-10 21.5z"/></svg><span>हृदय</span></button>
+              <button class="s-opt" data-shape="cross" data-name="क्रस"><svg viewBox="0 0 32 32"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/></svg><span>क्रस</span></button>
+              <button class="s-opt" data-shape="lightning" data-name="चट्याङ"><svg viewBox="0 0 32 32"><polygon points="19,2 7,18 15,18 13,30 25,14 17,14"/></svg><span>चट्याङ</span></button>
+              <button class="s-opt" data-shape="chat" data-name="कुराकानी"><svg viewBox="0 0 32 32"><path d="M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H18l-6 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span>कुराकानी</span></button>
+              <button class="s-opt" data-shape="shield" data-name="ढाल"><svg viewBox="0 0 32 32"><path d="M16 2L4 6v10c0 7.5 5 12.5 12 16 7-3.5 12-8.5 12-16V6z"/></svg><span>ढाल</span></button>
+              <button class="s-opt" data-shape="quote" data-name="उद्धरण"><svg viewBox="0 0 32 32"><path d="M6 12h5v8H6zm15 0h5v8h-5zM9 12c0-4 2-6 5-6v3c-1 0-2 1-2 3zm15 0c0-4 2-6 5-6v3c-1 0-2 1-2 3z"/></svg><span>उद्धरण</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
       <button class="tb-btn" id="bImg" title="फोटो थप्नुहोस्">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
         <span>फोटो</span>
@@ -274,7 +338,7 @@ button,select{font-family:inherit; outline:none;}
 
       <!-- Layout -->
       <div class="lay">
-        <button class="tb-btn" id="layBtn" title="फोटो लेआउट">
+        <button class="tb-btn" id="layBtn" title="लेआउट">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>लेआउट</span>
         </button>
@@ -288,12 +352,12 @@ button,select{font-family:inherit; outline:none;}
       <span class="tb-sep"></span>
 
       <!-- Undo/Redo -->
-      <button class="tb-btn" id="undo" title="पछाडि (Undo)">
+      <button class="tb-btn" id="undo" title="पछाडि">
         <svg viewBox="0 0 24 24"><path d="M3 10h10a5 5 0 0 1 0 10H8"/><polyline points="7 6 3 10 7 14"/></svg>
         <span>पछाडि</span>
       </button>
       
-      <button class="tb-btn" id="redo" title="अगाडि (Redo)">
+      <button class="tb-btn" id="redo" title="अगाडि">
         <svg viewBox="0 0 24 24"><path d="M21 10H11a5 5 0 0 0 0 10h5"/><polyline points="17 6 21 10 17 14"/></svg>
         <span>अगाडि</span>
       </button>
@@ -334,7 +398,7 @@ button,select{font-family:inherit; outline:none;}
 
     <!-- RIGHT: Theme & Export -->
     <div class="tb-right">
-      <button class="tb-btn" id="lt" title="डार्क/लाइट मोड" style="min-width:44px;">
+      <button class="tb-btn" id="lt" title="डार्क/लाइट मोड" style="min-width:48px; height:52px;">
         <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span>थिम</span>
       </button>
@@ -391,6 +455,7 @@ const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').re
 let doc, sel = null, hist = [], fut = [], S = 1, ZOOM = 1.2;
 let lastClick = { id: null, t: 0 }, pendingId = null, lastKey = '', lastT = 0;
 
+// Added 'shape' property to L
 const L = (type, o) => Object.assign({
   id: uid(), type, name: type, x: 0, y: 0, w: 300, h: 200, opacity: 1, visible: true, locked: false,
   fill: '#e11d2e', stroke: '', strokeW: 6, radius: 0, shape: 'box', src: null,
@@ -588,6 +653,7 @@ function renderArtboard() {
     el.dataset.id = l.id;
     const st = el.style;
     st.left = l.x + 'px'; st.top = l.y + 'px'; st.width = l.w + 'px'; st.opacity = l.opacity;
+    
     if (l.type === 'text') {
       st.minHeight = '1em'; st.whiteSpace = 'pre-wrap'; st.fontFamily = FONT; st.fontSize = l.size + 'px';
       st.fontWeight = l.weight; st.color = l.color; st.background = l.bg || 'none'; st.textAlign = l.align;
@@ -603,7 +669,22 @@ function renderArtboard() {
       } else {
         st.background = l.fill;
         st.border = l.stroke ? `${l.strokeW}px solid ${l.stroke}` : 'none';
-        st.borderRadius = l.type === 'ellipse' ? '50%' : l.radius + 'px';
+        
+        // Apply clip-path based on selected shape
+        if (l.type === 'ellipse') st.borderRadius = '50%';
+        else if (l.type === 'triangle') st.clipPath = 'polygon(50% 0%, 100% 100%, 0% 100%)';
+        else if (l.type === 'star') st.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+        else if (l.type === 'pentagon') st.clipPath = 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)';
+        else if (l.type === 'hexagon') st.clipPath = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
+        else if (l.type === 'octagon') st.clipPath = 'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)';
+        else if (l.type === 'diamond') st.clipPath = 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+        else if (l.type === 'heart') st.clipPath = 'polygon(50% 100%, 15% 55%, 15% 25%, 35% 10%, 50% 25%, 65% 10%, 85% 25%, 85% 55%)';
+        else if (l.type === 'cross') st.clipPath = 'polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%)';
+        else if (l.type === 'lightning') st.clipPath = 'polygon(60% 0%, 20% 60%, 45% 60%, 40% 100%, 80% 40%, 55% 40%)';
+        else if (l.type === 'chat') st.clipPath = 'polygon(0% 0%, 100% 0%, 100% 75%, 60% 75%, 40% 100%, 40% 75%, 0% 75%)';
+        else if (l.type === 'shield') st.clipPath = 'polygon(50% 0%, 100% 15%, 100% 50%, 50% 100%, 0% 50%, 0% 15%)';
+        else if (l.type === 'quote') st.clipPath = 'polygon(15% 35%, 40% 35%, 40% 65%, 15% 65%, 5% 45%, 15% 35%, 60% 35%, 85% 35%, 85% 65%, 60% 65%, 50% 45%, 60% 35%)';
+        else st.borderRadius = l.radius + 'px'; // Rect default
       }
     }
     el.addEventListener('pointerdown', ev => { if (!el.isContentEditable) startDrag(ev, l, 'move'); });
@@ -618,11 +699,11 @@ function renderArtboard() {
 
 function renderLayers() {
   const box = $('#layers'); box.innerHTML = '';
-  const ic = { text: 'T', rect: '▭', ellipse: '◯', image: '🖼' };
+  const ic = { text: 'T', rect: '▭', ellipse: '◯', image: '🖼', triangle: '△', star: '★', pentagon: '⬠', hexagon: '⬡', octagon: '⯃', diamond: '◇', heart: '♥', cross: '✚', lightning: '⚡', chat: '💬', shield: '🛡', quote: '❞' };
   doc.layers.slice().reverse().forEach(l => {
     const r = document.createElement('div');
     r.className = 'row' + (l.id === sel ? ' on' : '');
-    r.innerHTML = `<span class="ic">${ic[l.type]}</span><span class="nm"></span><button data-a="v">${l.visible ? '👁' : '⊘'}</button><button data-a="l">${l.locked ? '🔒' : '🔓'}</button>`;
+    r.innerHTML = `<span class="ic">${ic[l.type] || '▢'}</span><span class="nm"></span><button data-a="v">${l.visible ? '👁' : '⊘'}</button><button data-a="l">${l.locked ? '🔒' : '🔓'}</button>`;
     r.querySelector('.nm').textContent = l.name;
     r.onclick = e => {
       const a = e.target.dataset.a;
@@ -653,7 +734,7 @@ function renderProps() {
     return;
   }
   const f = (lab, k, type = 'text', extra = '') => `<label>${lab}<input data-k="${k}" type="${type}" value="${esc(l[k])}" ${extra}></label>`;
-  let h = `<h4>${l.type}</h4><div class="f">${f('नाम', 'name')}${f('X', 'x', 'number')}${f('Y', 'y', 'number')}${f('चौडाइ', 'w', 'number')}${l.type !== 'text' ? f('उचाइ', 'h', 'number') : ''}${f('पारदर्शिता', 'opacity', 'number', 'step="0.05" min="0" max="1"')}</div>`;
+  let h = `<h4>${l.name}</h4><div class="f">${f('नाम', 'name')}${f('X', 'x', 'number')}${f('Y', 'y', 'number')}${f('चौडाइ', 'w', 'number')}${l.type !== 'text' ? f('उचाइ', 'h', 'number') : ''}${f('पारदर्शिता', 'opacity', 'number', 'step="0.05" min="0" max="1"')}</div>`;
   if (l.type === 'text') {
     h += `<h4>पाठ</h4><div class="f">
       <label class="full">सामग्री<textarea data-k="text">${esc(l.text)}</textarea></label>
@@ -663,7 +744,7 @@ function renderProps() {
       ${f('रङ', 'color', 'color')}
       ${f('पृष्ठभूमि', 'bg', 'text', 'placeholder="#hex या खाली"')}</div>`;
   }
-  if (l.type === 'rect' || l.type === 'ellipse') {
+  if (l.type === 'rect' || l.type === 'ellipse' || l.type === 'triangle' || l.type === 'star' || l.type === 'pentagon' || l.type === 'hexagon' || l.type === 'octagon' || l.type === 'diamond' || l.type === 'heart' || l.type === 'cross' || l.type === 'lightning' || l.type === 'chat' || l.type === 'shield' || l.type === 'quote') {
     h += `<h4>स्टाइल</h4><div class="f">${f('भरण', 'fill')}${f('किनारा', 'stroke', 'text', 'placeholder="#hex या खाली"')}${f('किनारा मोटाई', 'strokeW', 'number')}${l.type === 'rect' ? f('कुना गोलाइ', 'radius', 'number') : ''}</div>`;
   }
   if (l.type === 'image') {
@@ -685,12 +766,34 @@ function renderProps() {
   const rep = $('#rep'); if (rep) rep.onclick = () => pickFor(l.id);
 }
 
-/* ---------- toolbar ---------- */
+/* ---------- toolbar actions ---------- */
 $('#bText').onclick = () => addLayer(L('text', { name: 'टेक्स्ट', x: 240, y: 560, w: 600, text: 'नयाँ पाठ', size: 60, color: '#ffffff' }));
 $('#bBox').onclick = () => addLayer(L('text', { name: 'बक्स', x: 240, y: 560, w: 600, text: 'नयाँ शीर्षक', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
-$('#bRect').onclick = () => addLayer(L('rect', { name: 'आयत', x: 340, y: 540, w: 400, h: 240, fill: '#e11d2e' }));
-$('#bEll').onclick = () => addLayer(L('ellipse', { name: 'गोलो', x: 340, y: 540, w: 300, h: 300, fill: '#f5c542' }));
 $('#bImg').onclick = () => $('#fileAdd').click();
+
+// Shape Library Dropdown Logic
+$('#shapeBtn').onclick = e => { e.stopPropagation(); $('#shapePop').classList.toggle('open'); };
+$('#shapePop').onclick = e => e.stopPropagation();
+document.addEventListener('click', () => $('#shapePop').classList.remove('open'));
+
+document.querySelectorAll('.s-opt').forEach(btn => {
+  btn.onclick = () => {
+    const shapeType = btn.dataset.shape;
+    const shapeName = btn.dataset.name;
+    const radius = btn.dataset.radius ? +btn.dataset.radius : 0;
+    
+    // Choose a default color based on shape type for visual distinction
+    let defaultFill = '#e11d2e';
+    if (shapeType === 'ellipse') defaultFill = '#f5c542';
+    if (shapeType === 'triangle') defaultFill = '#3b82f6';
+    if (shapeType === 'star') defaultFill = '#f97316';
+    if (shapeType === 'heart') defaultFill = '#ec4899';
+
+    addLayer(L(shapeType, { name: shapeName, x: 340, y: 540, w: 300, h: 300, fill: defaultFill, radius: radius }));
+    $('#shapePop').classList.remove('open');
+  };
+});
+
 document.querySelectorAll('[data-slots]').forEach(b => b.onclick = () => addSlots(+b.dataset.slots));
 $('#layBtn').onclick = e => { e.stopPropagation(); $('#pop').classList.toggle('open'); };
 $('#pop').onclick = e => e.stopPropagation();
@@ -770,10 +873,82 @@ function coverDraw(g, im, x, y, w, h) {
 }
 function shapePath(g, l) {
   const { x, y, w, h } = l; g.beginPath();
-  if (l.type === 'ellipse' || (l.type === 'image' && l.shape === 'circle')) g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
-  else if (l.type === 'image' && l.shape === 'arch') { const r = w / 2; g.moveTo(x, y + h); g.lineTo(x, y + r); g.arc(x + r, y + r, r, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath(); }
-  else { const r = Math.min(l.radius || 0, w / 2, h / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  const cx = x + w/2, cy = y + h/2;
+  
+  if (l.type === 'ellipse' || (l.type === 'image' && l.shape === 'circle')) {
+    g.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2);
+  } else if (l.type === 'image' && l.shape === 'arch') {
+    const r = w / 2; g.moveTo(x, y + h); g.lineTo(x, y + r); g.arc(x + r, y + r, r, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath();
+  } else if (l.type === 'triangle') {
+    g.moveTo(cx, y); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath();
+  } else if (l.type === 'star') {
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? w/2 : w/4;
+      const angle = (i * Math.PI) / 5 - Math.PI/2;
+      const px = cx + Math.cos(angle) * r;
+      const py = cy + Math.sin(angle) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'pentagon') {
+    for (let i = 0; i < 5; i++) {
+      const angle = (i * Math.PI * 2) / 5 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'hexagon') {
+    for (let i = 0; i < 6; i++) {
+      const angle = (i * Math.PI * 2) / 6 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'octagon') {
+    for (let i = 0; i < 8; i++) {
+      const angle = (i * Math.PI * 2) / 8 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'diamond') {
+    g.moveTo(cx, y); g.lineTo(x + w, cy); g.lineTo(cx, y + h); g.lineTo(x, cy); g.closePath();
+  } else if (l.type === 'heart') {
+    g.moveTo(cx, y + h*0.9);
+    g.bezierCurveTo(x - w*0.2, y + h*0.4, x + w*0.2, y - h*0.2, cx, y + h*0.3);
+    g.bezierCurveTo(x + w*0.8, y - h*0.2, x + w*1.2, y + h*0.4, cx, y + h*0.9);
+    g.closePath();
+  } else if (l.type === 'cross') {
+    g.moveTo(x + w*0.35, y); g.lineTo(x + w*0.65, y); g.lineTo(x + w*0.65, y + h*0.35); g.lineTo(x + w, y + h*0.35);
+    g.lineTo(x + w, y + h*0.65); g.lineTo(x + w*0.65, y + h*0.65); g.lineTo(x + w*0.65, y + h); g.lineTo(x + w*0.35, y + h);
+    g.lineTo(x + w*0.35, y + h*0.65); g.lineTo(x, y + h*0.65); g.lineTo(x, y + h*0.35); g.lineTo(x + w*0.35, y + h*0.35);
+    g.closePath();
+  } else if (l.type === 'lightning') {
+    g.moveTo(x + w*0.6, y); g.lineTo(x + w*0.2, y + h*0.6); g.lineTo(x + w*0.45, y + h*0.6); g.lineTo(x + w*0.4, y + h);
+    g.lineTo(x + w*0.8, y + h*0.4); g.lineTo(x + w*0.55, y + h*0.4); g.closePath();
+  } else if (l.type === 'chat') {
+    g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h*0.75); g.lineTo(x + w*0.6, y + h*0.75);
+    g.lineTo(x + w*0.4, y + h); g.lineTo(x + w*0.4, y + h*0.75); g.lineTo(x, y + h*0.75); g.closePath();
+  } else if (l.type === 'shield') {
+    g.moveTo(cx, y); g.lineTo(x + w, y + h*0.15); g.lineTo(x + w, y + h*0.5); g.lineTo(cx, y + h);
+    g.lineTo(x, y + h*0.5); g.lineTo(x, y + h*0.15); g.closePath();
+  } else if (l.type === 'quote') {
+    // Basic double quote path approximation
+    g.moveTo(x + w*0.15, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.65); g.lineTo(x + w*0.15, y + h*0.65);
+    g.lineTo(x + w*0.05, y + h*0.45); g.closePath();
+    g.moveTo(x + w*0.6, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.65); g.lineTo(x + w*0.6, y + h*0.65);
+    g.lineTo(x + w*0.5, y + h*0.45); g.closePath();
+  } else {
+    // Rect default
+    const r = Math.min(l.radius || 0, w / 2, h / 2);
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
 }
+
 async function exportPNG() {
   await document.fonts.ready;
   const c = document.createElement('canvas'); c.width = doc.w; c.height = doc.h;
