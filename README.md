@@ -1,6 +1,6 @@
 # छविकार (Chhabikar) Editor
 
-A browser-based, Figma-style editor for making Nepali social media posts: news, weddings, Nepali wedding invitations, quotes, birthdays, festival greetings, sales, and event posters.
+A browser-based editor for making Nepali social media posts: news, weddings, Nepali wedding invitations, quotes, birthdays, festival greetings, sales, and event posters.
 
 Everything runs in a single HTML file. There is no build step, server, or account.
 
