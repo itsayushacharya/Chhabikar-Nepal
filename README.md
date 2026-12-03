@@ -4,13 +4,6 @@ A browser-based, Figma-style editor for making Nepali social media posts: news, 
 
 Everything runs in a single HTML file. There is no build step, server, or account.
 
-## Files
-
-| File | Purpose |
-|------|---------|
-| `chhabikar-editor-clean.html` | Current editor (use this one) |
-| `chhabikar-editor.html` | Earlier version, kept for reference |
-
 ## Getting started
 
 1. Download `chhabikar-editor-clean.html`.
