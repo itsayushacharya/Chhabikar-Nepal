@@ -1,4 +1,5 @@
-# छविकार (Chhabikar) Editor
+# छविकार (Chhabikar) Nepali-Post-Photo-Editor
+
 
 A browser-based editor for making Nepali social media posts: news, weddings, Nepali wedding invitations, quotes, birthdays, festival greetings, sales, and event posters.
 
