@@ -1,7 +1,7 @@
 # छविकार (Chhabikar) - Nepali online graphic design tool
 
 
-Chhabikar is a free-to-use Nepali online graphic design tool. Use it to create social media posts, presentations, posters, videos, logos and more.
+Chhabikar is a free-to-use Nepali online graphic design tool. Use it to create social media posts, posters, logos and more.
 
 Everything runs in a single HTML file. There is no build step, server, or account.
 
