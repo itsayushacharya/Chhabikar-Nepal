@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>छविकार Editor</title>
+<title>छविकार - </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,13 +12,12 @@ body.dark{--bg:#121417;--panel:#1a1d22;--line:#2b3038;--txt:#e7eaf0;--mut:#8b93a
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:"Noto Sans Devanagari",system-ui,sans-serif;font-size:13px;color:var(--txt);background:var(--bg);display:grid;grid-template-columns:260px 1fr 300px;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
-#top{grid-column:1/4;display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);overflow:visible}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;width:100%;margin-bottom:4px;white-space:nowrap}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff4d5e,#c4101f);box-shadow:0 4px 12px rgba(225,29,46,.35)}
+#top{grid-column:1/4;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:10px 16px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);overflow:visible}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;margin-right:auto;white-space:nowrap}
+.logo{height:44px;width:auto;max-width:150px;object-fit:contain;display:block}
 button,select{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 button:hover{background:var(--hov)}
 button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-#top{justify-content:center}
 button.pri:hover{filter:brightness(1.08)}
 #tpl{width:auto}
 .sep{width:1px;height:22px;background:var(--line);margin:0 4px;flex:none}
@@ -79,8 +78,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box
 </head>
 <body>
 <div id="top">
-  <div class="brand"><span class="logo"></span>छविकार</div>
-  <button id="bText">T पाठ</button>
+  <div class="brand"><img class="logo" alt="छविकार" src="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-NepaliPhotoEditor/refs/heads/main/assets/images/icon.png" onerror="this.outerHTML='<span style=\'font-weight:800;font-size:24px;color:#0e6b6b\'>छविकार</span>'"></div>
+  <button id="bText">T टेक्स्ट</button>
   <button id="bBox">▮ बक्स</button>
   <button id="bRect">▭ आयत</button>
   <button id="bEll">◯ गोलो</button>
@@ -437,7 +436,7 @@ function renderProps() {
 }
 
 /* ---------- toolbar ---------- */
-$('#bText').onclick = () => addLayer(L('text', { name: 'पाठ', x: 240, y: 560, w: 600, text: 'नयाँ पाठ', size: 60, color: '#ffffff' }));
+$('#bText').onclick = () => addLayer(L('text', { name: 'टेक्स्ट', x: 240, y: 560, w: 600, text: 'नयाँ पाठ', size: 60, color: '#ffffff' }));
 $('#bBox').onclick = () => addLayer(L('text', { name: 'बक्स', x: 240, y: 560, w: 600, text: 'नयाँ शीर्षक', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
 $('#bRect').onclick = () => addLayer(L('rect', { name: 'आयत', x: 340, y: 540, w: 400, h: 240, fill: '#e11d2e' }));
 $('#bEll').onclick = () => addLayer(L('ellipse', { name: 'गोलो', x: 340, y: 540, w: 300, h: 300, fill: '#f5c542' }));
