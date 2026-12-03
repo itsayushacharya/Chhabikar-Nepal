@@ -308,6 +308,40 @@ button,select{font-family:inherit; outline:none;}
 .ctx-sep { height: 1px; background: var(--line); margin: 4px 0; }
 .ctx-item span { font-size: 14px; opacity: 0.7; }
 
+/* Image Import Modal Popup */
+.img-modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  z-index: 2000; display: none; align-items: center; justify-content: center;
+}
+.img-modal-overlay.open { display: flex; }
+.img-modal {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; width: 440px; max-width: 90vw; padding: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 16px;
+  animation: modalIn 0.2s ease-out;
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.img-modal-header { display: flex; align-items: center; justify-content: space-between; }
+.img-modal-title { font-size: 16px; font-weight: 800; color: var(--txt); margin: 0; }
+.img-modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--mut); }
+.img-modal-close:hover { color: var(--txt); }
+.img-modal-sec { display: flex; flex-direction: column; gap: 8px; }
+.img-modal-sec-title { font-size: 12px; font-weight: 700; color: var(--mut); text-transform: uppercase; }
+.img-modal-url-wrap { display: flex; gap: 8px; }
+.img-modal-btn {
+  height: 36px; padding: 0 14px; border-radius: 8px; border: none;
+  background: var(--acc); color: #fff; font-weight: 700; cursor: pointer;
+  white-space: nowrap; transition: filter 0.15s;
+}
+.img-modal-btn:hover { filter: brightness(1.1); }
+.img-paste-box {
+  border: 2px dashed var(--line); border-radius: 12px; padding: 20px;
+  text-align: center; color: var(--mut); font-weight: 600; cursor: pointer;
+  background: var(--field); transition: border-color 0.15s, background 0.15s;
+}
+.img-paste-box:hover, .img-paste-box.drag-over { border-color: var(--acc); background: var(--hov); }
+
 @media (max-width:1200px){
   .toolbar{flex-wrap:wrap; justify-content:center; border-radius:24px; gap:12px; padding:12px;}
   .tb-left, .tb-center, .tb-right { width: 100%; justify-content: center; }
@@ -478,7 +512,6 @@ button,select{font-family:inherit; outline:none;}
 
 <!-- Floating Text Toolbar -->
 <div id="floatTextBar">
-  <!-- Font Family Custom Dropdown -->
   <div class="ftb-dd-wrap">
     <button class="ftb-btn" id="ftbFontBtn" title="Font Family" style="width:80px; justify-content:space-between; border:1px solid var(--line);">
       <span id="ftbFontLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Font</span> <span style="font-size:8px;">▼</span>
@@ -531,6 +564,39 @@ button,select{font-family:inherit; outline:none;}
   <div class="ctx-item danger" id="ctxDel"><span>🗑</span> <span data-i18n="ctx_del">Delete</span></div>
 </div>
 
+<!-- Image Import Modal Popup -->
+<div class="img-modal-overlay" id="imgModal">
+  <div class="img-modal">
+    <div class="img-modal-header">
+      <h3 class="img-modal-title" data-i18n="img_modal_title">फोटो छान्नुहोस् / अपलोड गर्नुहोस्</h3>
+      <button class="img-modal-close" id="imgModalClose">&times;</button>
+    </div>
+
+    <!-- 1. Online URL -->
+    <div class="img-modal-sec">
+      <span class="img-modal-sec-title" data-i18n="from_online">१. अनलाइन लिंकबाट (Online Link)</span>
+      <div class="img-modal-url-wrap">
+        <input type="url" id="imgUrlInput" placeholder="https://example.com/image.jpg">
+        <button class="img-modal-btn" id="btnFetchUrl" data-i18n="fetch_img">प्रयोग गर्नुहोस्</button>
+      </div>
+    </div>
+
+    <!-- 2. From Device -->
+    <div class="img-modal-sec">
+      <span class="img-modal-sec-title" data-i18n="from_device">२. डिभाइसबाट (From Device)</span>
+      <button class="img-modal-btn" id="btnChooseDevice" style="width:100%;" data-i18n="choose_file">फाइल छान्नुहोस्</button>
+    </div>
+
+    <!-- 3. Copy-Paste / Drag Drop Box -->
+    <div class="img-modal-sec">
+      <span class="img-modal-sec-title" data-i18n="copy_paste_title">३. कपी-पेस्ट वा ड्र्याग गर्नुहोस् (Copy & Paste)</span>
+      <div class="img-paste-box" id="imgPasteBox" tabindex="0">
+        <span data-i18n="paste_hint">यहाँ फोटो Paste (Ctrl+V) गर्नुहोस् वा फाइल Drag गरेर छोड्नुहोस्</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <aside id="left">
   <h4 data-i18n="layers">लेयर्स</h4>
   <div id="layers"></div>
@@ -574,7 +640,7 @@ function loadFont(font) {
   document.head.appendChild(link);
   loadedFonts.add(font);
 }
-FONT_LIST.forEach(loadFont); // Preload all fonts for better UX
+FONT_LIST.forEach(loadFont); 
 
 function ensureFontLoaded(font) {
   loadFont(font);
@@ -590,7 +656,8 @@ const i18n = {
     t_news: "समाचार (३ फोटो)", t_news1: "समाचार (१ फोटो)", t_wedding: "विवाह", t_nepali: "नेपाली विवाह", t_quote: "उद्धरण", t_birthday: "जन्मदिन", t_tihar: "तिहार", t_sale: "सेल / छुट", t_event: "कार्यक्रम", t_blank: "खाली",
     layers: "लेयर्स", hint_text: "फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।",
     ctx_dup: "डुप्लिकेट", ctx_vis: "लुकाउनुहोस् / देखाउनुहोस्", ctx_lock: "लक / अनलक", ctx_up: "माथि सार्नुहोस्", ctx_dn: "तल सार्नुहोस्", ctx_del: "मेटाउनुहोस्",
-    font: "फन्ट", size: "साइज", color: "रङ", bg: "पृष्ठभूमि", align: "पङ्क्ति", weight: "वजन"
+    font: "फन्ट", size: "साइज", color: "रङ", bg: "पृष्ठभूमि", align: "पङ्क्ति", weight: "वजन",
+    img_modal_title: "फोटो छान्नुहोस् / अपलोड गर्नुहोस्", from_online: "१. अनलाइन लिंकबाट (Online Link)", fetch_img: "प्रयोग गर्नुहोस्", from_device: "२. डिभाइसबाट (From Device)", choose_file: "फाइल छान्नुहोस्", copy_paste_title: "३. कपी-पेस्ट वा ड्र्याग गर्नुहोस् (Copy & Paste)", paste_hint: "यहाँ फोटो Paste (Ctrl+V) गर्नुहोस् वा फाइल Drag गरेर छोड्नुहोस्"
   },
   en: {
     text: "Text", box: "Box", shape: "Shape", image: "Image", layout: "Layout", undo: "Undo", redo: "Redo", template: "Template", theme: "Theme", export: "PNG",
@@ -600,7 +667,8 @@ const i18n = {
     t_news: "News (3 Photos)", t_news1: "News (1 Photo)", t_wedding: "Wedding", t_nepali: "Nepali Wedding", t_quote: "Quote", t_birthday: "Birthday", t_tihar: "Tihar", t_sale: "Sale / Discount", t_event: "Event", t_blank: "Blank",
     layers: "Layers", hint_text: "Drag & drop files or use the Photo button. Double-click to edit text or change photos.",
     ctx_dup: "Duplicate", ctx_vis: "Hide / Show", ctx_lock: "Lock / Unlock", ctx_up: "Bring Forward", ctx_dn: "Send Backward", ctx_del: "Delete",
-    font: "Font", size: "Size", color: "Color", bg: "Background", align: "Align", weight: "Weight"
+    font: "Font", size: "Size", color: "Color", bg: "Background", align: "Align", weight: "Weight",
+    img_modal_title: "Choose / Import Image", from_online: "1. From Online Link", fetch_img: "Use Image", from_device: "2. From Device", choose_file: "Choose File", copy_paste_title: "3. Copy & Paste / Drag & Drop", paste_hint: "Paste image (Ctrl+V) here or Drag & Drop image file"
   }
 };
 
@@ -627,7 +695,6 @@ const L = (type, o) => Object.assign({
   font: 'Noto Sans Devanagari', italic: false, underline: false, uppercase: false
 }, o);
 
-// Populate Custom Font Dropdown for Floating Bar
 FONT_LIST.forEach(font => {
   const item = document.createElement('div');
   item.className = 'ftb-dd-item';
@@ -745,15 +812,46 @@ function setProp(k, v) {
   renderArtboard(); renderLayers(); save(); updateFloatBar();
 }
 
-/* ---------- files ---------- */
+/* ---------- files & Image Modal Logic ---------- */
 function readFile(f) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); }); }
-function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+function loadImg(src) { 
+  return new Promise(res => { 
+    const i = new Image(); 
+    i.crossOrigin = 'anonymous'; 
+    i.onload = () => res(i); 
+    i.onerror = () => res(null); 
+    i.src = src; 
+  }); 
+}
+
+async function handleSrcImport(src) {
+  const im = await loadImg(src);
+  if (!im) {
+    alert(currentLang === 'ne' ? 'फोटो लोड गर्न सकिएन! लिंक वा फाइल जाँच गर्नुहोस्।' : 'Failed to load image!');
+    return;
+  }
+  if (pendingId) {
+    const l = find(pendingId);
+    if (l) { snap(); l.src = src; sel = l.id; render(); }
+  } else {
+    const w = Math.min(600, im.width), h = Math.round(w * im.height / im.width);
+    snap();
+    const l = L('image', { name: 'फोटो ' + (doc.layers.length + 1), x: 120, y: 120, w, h, src });
+    doc.layers.push(l); sel = l.id; render();
+  }
+  closeImgModal();
+}
 
 async function addImages(files, x = 120, y = 120) {
   let i = 0;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
-    const src = await readFile(f), im = await loadImg(src);
+    const src = await readFile(f);
+    if (pendingId && files.length === 1) {
+      await handleSrcImport(src);
+      return;
+    }
+    const im = await loadImg(src);
     if (!im) continue;
     const w = Math.min(600, im.width), h = Math.round(w * im.height / im.width);
     snap();
@@ -769,7 +867,64 @@ function addSlots(n) {
     doc.layers.push(L('image', { name: 'फोटो ' + (i + 1), x: i * cw, y: 0, w: cw, h: Math.round(doc.h * 0.667) }));
   sel = null; render();
 }
-function pickFor(id) { pendingId = id; $('#fileRep').click(); }
+
+function openImgModal(id = null) {
+  pendingId = id;
+  $('#imgUrlInput').value = '';
+  $('#imgModal').classList.add('open');
+}
+function closeImgModal() {
+  $('#imgModal').classList.remove('open');
+  pendingId = null;
+}
+
+$('#imgModalClose').onclick = closeImgModal;
+$('#imgModal').onclick = e => { if(e.target === $('#imgModal')) closeImgModal(); };
+
+$('#btnFetchUrl').onclick = () => {
+  const url = $('#imgUrlInput').value.trim();
+  if (url) handleSrcImport(url);
+};
+
+$('#btnChooseDevice').onclick = () => {
+  if (pendingId) $('#fileRep').click();
+  else $('#fileAdd').click();
+  closeImgModal();
+};
+
+// Clipboard Paste support in Modal & Global
+function handlePasteItems(items) {
+  for (const item of items) {
+    if (item.type.indexOf('image') !== -1) {
+      const blob = item.getAsFile();
+      if (blob) {
+        readFile(blob).then(src => handleSrcImport(src));
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+$('#imgPasteBox').addEventListener('paste', e => {
+  e.preventDefault();
+  if (e.clipboardData && e.clipboardData.items) {
+    handlePasteItems(e.clipboardData.items);
+  }
+});
+
+// Drag and drop for Paste Box
+const pasteBox = $('#imgPasteBox');
+pasteBox.onclick = () => pasteBox.focus();
+pasteBox.addEventListener('dragover', e => { e.preventDefault(); pasteBox.classList.add('drag-over'); });
+pasteBox.addEventListener('dragleave', () => pasteBox.classList.remove('drag-over'));
+pasteBox.addEventListener('drop', e => {
+  e.preventDefault();
+  pasteBox.classList.remove('drag-over');
+  if (e.dataTransfer.files.length) addImages([e.dataTransfer.files[0]]);
+});
+
+function pickFor(id) { openImgModal(id); }
 
 /* ---------- Context Menu ---------- */
 function openCtxMenu(x, y, id) {
@@ -829,16 +984,13 @@ function updateFloatBar() {
     $('#wrap').appendChild(bar);
   }
   
-  // Center horizontally, place below the element
   bar.style.left = (l.x + l.w / 2) + 'px';
   bar.style.top = (l.y + el.offsetHeight + 10) + 'px';
   
-  // Scale inverse to canvas zoom
   bar.style.transform = `translate(-50%, 0) scale(${Math.max(0.6, 1/S)})`;
   
   bar.classList.add('open');
 
-  // Sync values
   $('#ftbFontLabel').textContent = l.font || 'Font';
   $('#ftbFontLabel').style.fontFamily = `"${l.font}"`;
   $('#ftbSizeVal').textContent = l.size;
@@ -853,7 +1005,6 @@ function updateFloatBar() {
   $('#ftbAlignR').classList.toggle('active', l.align === 'right');
 }
 
-// Bind Floating Toolbar Events
 $('#ftbFontBtn').onclick = e => { e.stopPropagation(); $('#ftbFontDd').classList.toggle('open'); };
 $('#ftbFontDd').onclick = e => e.stopPropagation();
 document.addEventListener('click', () => $('#ftbFontDd').classList.remove('open'));
@@ -872,9 +1023,7 @@ $('#ftbColor').oninput = e => setProp('color', e.target.value);
 $('#ftbBgColor').oninput = e => setProp('bg', e.target.value);
 $('#ftbClearBg').onclick = () => setProp('bg', '');
 
-// Prevent click inside toolbar from deselecting
 $('#floatTextBar').addEventListener('pointerdown', e => e.stopPropagation());
-
 
 /* ---------- direct manipulation ---------- */
 function editText(id) {
@@ -1173,7 +1322,7 @@ function renderProps() {
 /* ---------- toolbar actions ---------- */
 $('#bText').onclick = () => addLayer(L('text', { name: 'Text', x: 240, y: 560, w: 600, text: 'New Text', size: 60, color: '#ffffff' }));
 $('#bBox').onclick = () => addLayer(L('text', { name: 'Box', x: 240, y: 560, w: 600, text: 'New Headline', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
-$('#bImg').onclick = () => $('#fileAdd').click();
+$('#bImg').onclick = () => openImgModal();
 
 $('#shapeBtn').onclick = e => { e.stopPropagation(); $('#shapePop').classList.toggle('open'); };
 $('#shapePop').onclick = e => e.stopPropagation();
@@ -1236,8 +1385,7 @@ $('#fileAdd').onchange = e => { addImages([...e.target.files]); e.target.value =
 $('#fileRep').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
   if (!f || !pendingId) return;
-  const l = find(pendingId); if (!l) return;
-  const src = await readFile(f); snap(); l.src = src; sel = l.id; render();
+  const src = await readFile(f); handleSrcImport(src);
 };
 
 /* ---------- canvas interactions ---------- */
@@ -1247,6 +1395,14 @@ stage.addEventListener('dragover', e => e.preventDefault());
 stage.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) addImages(e.dataTransfer.files, 120, 120); });
 stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(ZOOM * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
 
+window.addEventListener('paste', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.target.isContentEditable) return;
+  if (e.clipboardData && e.clipboardData.items) {
+    handlePasteItems(e.clipboardData.items);
+  }
+});
+
 window.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea,select')) return;
   if (e.target.isContentEditable) return;
@@ -1255,7 +1411,10 @@ window.addEventListener('keydown', e => {
   else if (ctrl && k === 'y') { redo(); e.preventDefault(); }
   else if (ctrl && k === 'd' && sel) { dup(); e.preventDefault(); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { del(); e.preventDefault(); }
-  else if (e.key === 'Escape') { sel = null; render(); }
+  else if (e.key === 'Escape') { 
+    if($('#imgModal').classList.contains('open')) closeImgModal();
+    else { sel = null; render(); }
+  }
   else if (sel && e.key.startsWith('Arrow')) {
     const l = find(sel); if (!l || l.locked) return;
     const d = e.shiftKey ? 10 : 1;
