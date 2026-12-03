@@ -5,125 +5,364 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>छविकार Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
-<!-- Standard favicon -->
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Maker/refs/heads/main/assets/images/favicon.png">
-
-<!-- Apple Touch Icon (for iOS home screen) -->
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Maker/refs/heads/main/assets/images/favicon.png">
-
-<!-- Shortcut icon (legacy) -->
-<link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Maker/refs/heads/main/assets/images/favicon.png">
-
-
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef0f3;--panel:#ffffff;--line:#e3e6eb;--txt:#1c2028;--mut:#6b7280;--acc:#2563eb;--brand:#e11d2e;--hov:#f1f3f6;--sel:#e6efff;--field:#ffffff;--stage:#e6e8ec}
-body.dark{--bg:#121417;--panel:#1a1d22;--line:#2b3038;--txt:#e7eaf0;--mut:#8b93a1;--acc:#3b82f6;--hov:#252a33;--sel:#1e3a5f;--field:#14161a;--stage:#0c0d10}
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --line:#e5e7eb; --txt:#1f2937; --mut:#6b7280; 
+  --acc:#2563eb; --brand:#e11d2e; --hov:#f3f4f6; --sel:#eff6ff; --field:#ffffff; 
+  --stage:#e5e7eb; --float-bg:#ffffff; --float-border:#e5e7eb; --float-shadow:0 4px 20px rgba(0,0,0,0.06);
+  --brand-color:#0e6b6b; --brand-svg:#0e6b6b;
+}
+body.dark{
+  --bg:#111827; --panel:#1f2937; --line:#374151; --txt:#f9fafb; --mut:#9ca3af; 
+  --acc:#3b82f6; --hov:#374151; --sel:#1e3a8a; --field:#111827; --stage:#0f172a; 
+  --float-bg:#1f2937; --float-border:#374151; --float-shadow:0 4px 20px rgba(0,0,0,0.4);
+  --brand-color:#34d399; --brand-svg:#34d399;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{font-family:"Noto Sans Devanagari",system-ui,sans-serif;font-size:13px;color:var(--txt);background:var(--bg);display:grid;grid-template-columns:260px 1fr 300px;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
-#top{grid-column:1/4;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:10px 16px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);overflow:visible}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;margin-right:auto;white-space:nowrap}
-.logo{height:44px;width:auto;max-width:150px;object-fit:contain;display:block}
-button,select{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-button:hover{background:var(--hov)}
-button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-button.pri:hover{filter:brightness(1.08)}
-#tpl{width:auto}
-.sep{width:1px;height:22px;background:var(--line);margin:0 4px;flex:none}
-.sp{flex:0 0 12px}
-aside{background:var(--panel);overflow-y:auto;padding:14px}
-#left{border-right:1px solid var(--line)}
-#right{border-left:1px solid var(--line)}
-h4{margin:14px 2px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-h4:first-child{margin-top:2px}
-.row{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border-radius:8px;cursor:pointer}
-.row:hover{background:var(--hov)}
-.row.on{background:var(--sel);box-shadow:inset 3px 0 0 var(--acc)}
-.row .ic{width:18px;text-align:center;color:var(--mut)}
-.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row button{height:24px;padding:0 4px;border:0;background:none;font-size:12px;opacity:.7}
-.row button:hover{opacity:1;background:none}
-#stage{position:relative;overflow:auto;display:flex;background-color:var(--stage);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
-#wrap{position:relative;margin:auto;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.2)}
-#ab{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
-.el{position:absolute;box-sizing:border-box;cursor:move;user-select:none}
+body{
+  font-family:"Noto Sans Devanagari",system-ui,sans-serif; font-size:13px; color:var(--txt);
+  background:var(--bg); display:grid; grid-template-columns:260px 1fr 300px;
+  grid-template-rows:auto 1fr; height:100vh; overflow:hidden;
+}
+
+/* ── Modern floating top bar ── */
+#top{
+  grid-column:1/4; display:flex; align-items:center; justify-content:center;
+  padding:12px 24px; background:transparent; pointer-events:none; z-index:100;
+}
+#top > *{pointer-events:auto}
+
+.toolbar{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; max-width:1200px;
+  padding:6px 12px; border-radius:100px;
+  background:var(--float-bg);
+  border:1px solid var(--float-border);
+  box-shadow:var(--float-shadow);
+}
+
+/* Left side grouping */
+.tb-left {
+  display:flex; align-items:center; gap:12px;
+  padding-left: 8px;
+}
+
+/* Brand Logo Styling - Fixed cropping */
+.brand-logo {
+  display:flex; align-items:center; justify-content:center;
+  height:36px; /* Slightly taller container */
+  padding-right: 8px;
+}
+.brand-logo svg {
+  height:100%; 
+  width:auto;
+  overflow: visible; /* Ensure no clipping */
+}
+
+/* Center tools grouping */
+.tb-center {
+  display:flex; align-items:center; gap:6px;
+}
+
+/* New Button Layout with Text Below */
+.tb-btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap: 3px;
+  min-width: 44px; height: 48px;
+  padding:4px 6px; border-radius:12px; border:none;
+  background:transparent; color:var(--txt); cursor:pointer;
+  transition:background .15s, transform .1s;
+}
+.tb-btn:hover{background:var(--hov)}
+.tb-btn:active{transform:scale(0.94)}
+.tb-btn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+.tb-btn span {
+  font-size: 10.5px;
+  color: var(--mut);
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1;
+}
+.tb-btn:hover span {
+  color: var(--txt);
+}
+
+/* Special Zoom Buttons (keep round) */
+.btn-zoom {
+  display:flex; align-items:center; justify-content:center;
+  width:32px; height:32px; border-radius:50%;
+  border:none; background:transparent; color:var(--txt);
+  cursor:pointer; transition:background .15s;
+}
+.btn-zoom:hover { background: var(--hov); }
+
+.tb-sep{width:1px; height:28px; background:var(--line); margin:0 8px; flex:none}
+
+.zoom-group{display:flex; align-items:center; gap:2px}
+.zoom-label{
+  font-size:13px; font-weight:700; min-width:48px; text-align:center;
+  cursor:pointer; padding:6px 4px; border-radius:8px; color:var(--txt);
+  transition:background .15s; user-select:none;
+}
+.zoom-label:hover{background:var(--hov)}
+
+/* Right side grouping */
+.tb-right {
+  display:flex; align-items:center; gap:8px;
+  padding-right: 4px;
+}
+
+/* Export Button */
+.btn-export{
+  display:flex; align-items:center; gap:6px;
+  background:var(--brand); color:#fff;
+  border:none; border-radius:100px;
+  padding:0 20px; height:40px; font-size:13px; font-weight:700;
+  cursor:pointer; transition:transform .1s, filter .15s;
+  font-family:inherit;
+}
+.btn-export:hover{filter:brightness(1.08)}
+.btn-export:active{transform:scale(0.96)}
+.btn-export svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+
+/* Dropdown popovers */
+.lay{position:relative}
+.pop{
+  position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
+  z-index:200; display:none; gap:8px; padding:12px;
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.pop.open{display:flex; animation:popIn .18s ease-out}
+@keyframes popIn{from{opacity:0; transform:translateX(-50%) translateY(-6px)}to{opacity:1; transform:translateX(-50%) translateY(0)}}
+
+.opt{
+  height:auto; display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:8px 10px; border-radius:10px; border:1px solid transparent;
+  background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
+  transition:border-color .15s;
+}
+.opt:hover{border-color:var(--acc)}
+.opt svg{width:60px; height:44px}
+.opt svg rect{fill:#c3cad6; transition:fill .15s}
+.opt:hover svg rect{fill:var(--acc)}
+.opt span{font-size:11px; font-weight:600}
+
+.tplpop{flex-wrap:wrap; width:540px}
+.card{
+  height:auto; width:104px; flex-direction:column; align-items:stretch; gap:6px;
+  padding:6px; border-radius:10px; border:1px solid var(--line);
+  background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
+  transition:border-color .15s;
+}
+.card:hover{border-color:var(--acc)}
+.card span{font-size:11px; font-weight:700; text-align:center}
+.card .th{
+  position:relative; height:62px; border-radius:6px; background:var(--bg);
+  overflow:hidden; border:1px solid var(--line);
+}
+.card .th::before{
+  content:""; position:absolute; left:8px; right:8px; top:8px; height:36px;
+  border-radius:4px; background:#8891a0; opacity:.7;
+}
+.card .th::after{
+  content:""; position:absolute; left:8px; width:55%; bottom:10px; height:6px;
+  border-radius:3px; background:var(--ac);
+}
+.card:hover .th{border-color:var(--acc)}
+
+/* Stage */
+#stage{position:relative; overflow:auto; display:flex; background-color:var(--stage); background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:18px 18px}
+#wrap{position:relative; margin:auto; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.2)}
+#ab{position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden}
+.el{position:absolute; box-sizing:border-box; cursor:move; user-select:none}
 .el:hover{outline:1px dashed var(--acc)}
 .el.sel{outline:2px solid var(--acc)}
-.el img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.ph{width:100%;height:100%;display:grid;place-items:center;background:#3a3f4b;color:#d0d5e0;font-size:20px;text-align:center}
+.el img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
+.ph{width:100%; height:100%; display:grid; place-items:center; background:#3a3f4b; color:#d0d5e0; font-size:20px; text-align:center}
 .ph small{font-size:12px}
-.rz{position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#fff;border:2px solid var(--acc);cursor:nwse-resize}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.rz{position:absolute; right:-6px; bottom:-6px; width:12px; height:12px; background:#fff; border:2px solid var(--acc); cursor:nwse-resize}
+
+/* Sidebars */
+aside{background:var(--panel); overflow-y:auto; padding:16px; border-color:var(--line)}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line)}
+h4{margin:16px 2px 8px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--mut); font-weight:700}
+h4:first-child{margin-top:2px}
+.row{display:flex; align-items:center; gap:8px; height:36px; padding:0 8px; border-radius:8px; cursor:pointer}
+.row:hover{background:var(--hov)}
+.row.on{background:var(--sel); color:var(--acc); font-weight:600;}
+.row .ic{width:18px; text-align:center; color:var(--mut)}
+.row.on .ic { color:var(--acc); }
+.row .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.row button{height:24px; padding:0 4px; border:0; background:none; font-size:12px; opacity:.6; color:var(--txt)}
+.row button:hover{opacity:1; background:transparent}
+
+.f{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.f label{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--mut); font-weight:600}
 .full{grid-column:1/3}
-input,textarea,select{width:100%;height:34px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--txt);font:inherit;font-size:13px}
-textarea{height:auto;min-height:64px;padding:8px 9px;resize:vertical}
-input[type=color]{padding:3px}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.acts button{height:30px;font-size:12px}
-.hint{font-size:12px;line-height:1.6;color:var(--mut);background:var(--hov);border-radius:8px;padding:10px;margin-top:14px}
+input,textarea,select{width:100%; height:36px; padding:0 10px; border-radius:8px; border:1px solid var(--line); background:var(--field); color:var(--txt); font:inherit; font-size:13px; transition:border-color 0.2s;}
+textarea{height:auto; min-height:80px; padding:10px; resize:vertical}
+input[type=color]{padding:4px; cursor:pointer;}
+input:focus,textarea:focus,select:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.acts button{height:32px; font-size:12px; border-radius:8px; border:1px solid var(--line); background:var(--field); color:var(--txt); cursor:pointer; font-weight:600;}
+.acts button:hover{background:var(--hov)}
+.hint{font-size:12px; line-height:1.6; color:var(--mut); background:var(--hov); border-radius:8px; padding:12px; margin-top:16px}
 .hint p{margin:0}
 [data-slots]{display:none!important}
-.lay{position:relative}
-.pop{position:absolute;top:calc(100% + 8px);left:0;z-index:20;display:none;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
-.pop.open{display:flex;animation:popDown .16s ease-out}
-@keyframes popDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.opt{height:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px}
-.opt svg{width:72px;height:54px}
-.opt svg rect{fill:#c3cad6}
-.opt:hover{border-color:var(--acc)}
-.opt:hover svg rect{fill:var(--acc)}
-.opt span{font-size:13px}
 #tpl{display:none!important}
-.tplpop{width:600px;flex-wrap:wrap}
-.card{height:auto;width:120px;flex-direction:column;align-items:stretch;gap:8px;padding:8px}
-.card span{font-size:12.5px;font-weight:700;text-align:center}
-.card .th{position:relative;height:74px;border-radius:8px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
-.card .th::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:44px;border-radius:5px;background:#8891a0;opacity:.7}
-.card .th::after{content:"";position:absolute;left:10px;width:55%;bottom:12px;height:8px;border-radius:3px;background:var(--ac)}
-.card:hover .th{border-color:var(--acc)}
+button,select{font-family:inherit; outline:none;}
+
+@media (max-width:1150px){
+  .toolbar{flex-wrap:wrap; justify-content:center; border-radius:24px; gap:12px; padding:12px;}
+  .tb-left, .tb-center { width: 100%; justify-content: center; }
+  .tb-right { width: 100%; justify-content: center; margin-top: 8px; }
+  body{grid-template-columns:220px 1fr 260px}
+}
 </style>
 </head>
 <body>
+
+<!-- ─── Modern floating top bar ─── -->
 <div id="top">
-  <div class="brand"><img class="logo" alt="छविकार" src="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-NepaliPhotoEditor/refs/heads/main/assets/images/icon.png" onerror="this.outerHTML='<span style=\'font-weight:800;font-size:24px;color:#0e6b6b\'>छविकार</span>'"></div>
-  <button id="bText">T टेक्स्ट</button>
-  <button id="bBox">▮ बक्स</button>
-  <button id="bRect">▭ आयत</button>
-  <button id="bEll">◯ गोलो</button>
-  <button id="bImg">🖼 फोटो</button>
-  <span class="sep"></span>
-  <div class="lay"><button id="layBtn">▦ फोटो लेआउट ▾</button><div class="pop" id="pop"><button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span>१ फोटो</span></button><button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span>२ फोटो</span></button><button class="opt" data-lay="3"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="21" height="50" rx="4"/><rect x="25" y="2" width="21" height="50" rx="4"/><rect x="48" y="2" width="22" height="50" rx="4"/></svg><span>३ फोटो</span></button></div></div><button data-slots="1" hidden>फोटो १</button>
-  <button data-slots="2">फोटो २</button>
-  <button data-slots="3">फोटो ३</button>
-  <span class="sep"></span>
-  <button id="undo">↶ पछाडि</button>
-  <button id="redo">↷ अगाडि</button>
-  <span class="sep"></span>
-  <div class="lay"><button id="tplBtn">▤ टेम्प्लेट ▾</button><div class="pop tplpop" id="tplPop"><button class="card" data-tpl="news" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (३ फोटो)</span></button><button class="card" data-tpl="newsOne" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (१ फोटो)</span></button><button class="card" data-tpl="wedding" style="--bg:#fff8ee;--ac:#b8862b"><div class="th"></div><span>विवाह</span></button><button class="card" data-tpl="nepali" style="--bg:#6b0f1a;--ac:#e8c35a"><div class="th"></div><span>नेपाली विवाह</span></button><button class="card" data-tpl="quote" style="--bg:#0f172a;--ac:#cbd5e1"><div class="th"></div><span>उद्धरण</span></button><button class="card" data-tpl="birthday" style="--bg:#fff1f5;--ac:#ec4899"><div class="th"></div><span>जन्मदिन</span></button><button class="card" data-tpl="tihar" style="--bg:#fef3c7;--ac:#b91c1c"><div class="th"></div><span>तिहार</span></button><button class="card" data-tpl="sale" style="--bg:#111827;--ac:#f97316"><div class="th"></div><span>सेल / छुट</span></button><button class="card" data-tpl="event" style="--bg:#0369a1;--ac:#bae6fd"><div class="th"></div><span>कार्यक्रम</span></button><button class="card" data-tpl="blank" style="--bg:#ffffff;--ac:#9ca3af"><div class="th"></div><span>खाली</span></button></div></div>
-  <select id="tpl" hidden>
-    <option value="">टेम्प्लेट…</option>
-    <option value="news">समाचार</option>
-    <option value="wedding">विवाह</option>
-    <option value="nepali">नेपाली विवाह</option>
-    <option value="newsOne">समाचार (१ फोटो)</option>
-    <option value="quote">उद्धरण</option>
-    <option value="birthday">जन्मदिन</option>
-    <option value="tihar">तिहार शुभकामना</option>
-    <option value="sale">सेल / छुट</option>
-    <option value="event">कार्यक्रम</option>
-    <option value="blank">खाली</option>
-  </select>
-  <span class="sp"></span>
-  <button id="zo">−</button>
-  <button id="zr">120%</button>
-  <button id="zi">+</button>
-  <span class="sep"></span>
-  <button id="lt">🌙 डार्क</button>
-  <button id="exp" class="pri">PNG एक्सपोर्ट</button>
+  <div class="toolbar">
+    
+    <!-- LEFT: Brand Logo -->
+    <div class="tb-left">
+      <div class="brand-logo" title="छविकार">
+        <svg viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="34" font-family="'Noto Sans Devanagari', sans-serif" font-weight="800" font-size="38" fill="var(--brand-svg)" letter-spacing="-0.5">छविकार</text>
+        </svg>
+      </div>
+    </div>
+
+    <span class="tb-sep"></span>
+
+    <!-- CENTER: Tools -->
+    <div class="tb-center">
+      <button class="tb-btn" id="bText" title="टेक्स्ट थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <span>टेक्स्ट</span>
+      </button>
+      
+      <button class="tb-btn" id="bBox" title="बक्स थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+        <span>बक्स</span>
+      </button>
+      
+      <button class="tb-btn" id="bRect" title="आयत थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+        <span>आयत</span>
+      </button>
+      
+      <button class="tb-btn" id="bEll" title="गोलो थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+        <span>गोलो</span>
+      </button>
+      
+      <button class="tb-btn" id="bImg" title="फोटो थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>फोटो</span>
+      </button>
+
+      <span class="tb-sep"></span>
+
+      <!-- Layout -->
+      <div class="lay">
+        <button class="tb-btn" id="layBtn" title="फोटो लेआउट">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>लेआउट</span>
+        </button>
+        <div class="pop" id="pop">
+          <button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span>१ फोटो</span></button>
+          <button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span>२ फोटो</span></button>
+          <button class="opt" data-lay="3"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="21" height="50" rx="4"/><rect x="25" y="2" width="21" height="50" rx="4"/><rect x="48" y="2" width="22" height="50" rx="4"/></svg><span>३ फोटो</span></button>
+        </div>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <!-- Undo/Redo -->
+      <button class="tb-btn" id="undo" title="पछाडि (Undo)">
+        <svg viewBox="0 0 24 24"><path d="M3 10h10a5 5 0 0 1 0 10H8"/><polyline points="7 6 3 10 7 14"/></svg>
+        <span>पछाडि</span>
+      </button>
+      
+      <button class="tb-btn" id="redo" title="अगाडि (Redo)">
+        <svg viewBox="0 0 24 24"><path d="M21 10H11a5 5 0 0 0 0 10h5"/><polyline points="17 6 21 10 17 14"/></svg>
+        <span>अगाडि</span>
+      </button>
+
+      <span class="tb-sep"></span>
+
+      <!-- Zoom -->
+      <div class="zoom-group">
+        <button class="btn-zoom" id="zo" title="जुम घटाउनुहोस्" style="font-size:20px; font-weight:400">−</button>
+        <span class="zoom-label" id="zr" title="जुम रिसेट">120%</span>
+        <button class="btn-zoom" id="zi" title="जुम बढाउनुहोस्" style="font-size:20px; font-weight:400">+</button>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <!-- Template -->
+      <div class="lay">
+        <button class="tb-btn" id="tplBtn" title="टेम्प्लेट">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
+          <span>टेम्प्लेट</span>
+        </button>
+        <div class="pop tplpop" id="tplPop">
+          <button class="card" data-tpl="news" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (३ फोटो)</span></button>
+          <button class="card" data-tpl="newsOne" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span>समाचार (१ फोटो)</span></button>
+          <button class="card" data-tpl="wedding" style="--bg:#fff8ee;--ac:#b8862b"><div class="th"></div><span>विवाह</span></button>
+          <button class="card" data-tpl="nepali" style="--bg:#6b0f1a;--ac:#e8c35a"><div class="th"></div><span>नेपाली विवाह</span></button>
+          <button class="card" data-tpl="quote" style="--bg:#0f172a;--ac:#cbd5e1"><div class="th"></div><span>उद्धरण</span></button>
+          <button class="card" data-tpl="birthday" style="--bg:#fff1f5;--ac:#ec4899"><div class="th"></div><span>जन्मदिन</span></button>
+          <button class="card" data-tpl="tihar" style="--bg:#fef3c7;--ac:#b91c1c"><div class="th"></div><span>तिहार</span></button>
+          <button class="card" data-tpl="sale" style="--bg:#111827;--ac:#f97316"><div class="th"></div><span>सेल / छुट</span></button>
+          <button class="card" data-tpl="event" style="--bg:#0369a1;--ac:#bae6fd"><div class="th"></div><span>कार्यक्रम</span></button>
+          <button class="card" data-tpl="blank" style="--bg:#ffffff;--ac:#9ca3af"><div class="th"></div><span>खाली</span></button>
+        </div>
+      </div>
+    </div>
+
+    <span class="tb-sep"></span>
+
+    <!-- RIGHT: Theme & Export -->
+    <div class="tb-right">
+      <button class="tb-btn" id="lt" title="डार्क/लाइट मोड" style="min-width:44px;">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>थिम</span>
+      </button>
+      
+      <button class="btn-export" id="exp" title="PNG एक्सपोर्ट">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PNG
+      </button>
+    </div>
+
+    <!-- Hidden Inputs & logic hooks -->
+    <button data-slots="1" hidden>फोटो १</button>
+    <button data-slots="2" hidden>फोटो २</button>
+    <button data-slots="3" hidden>फोटो ३</button>
+    <select id="tpl" hidden>
+      <option value="">टेम्प्लेट…</option>
+      <option value="news">समाचार</option>
+      <option value="wedding">विवाह</option>
+      <option value="nepali">नेपाली विवाह</option>
+      <option value="newsOne">समाचार (१ फोटो)</option>
+      <option value="quote">उद्धरण</option>
+      <option value="birthday">जन्मदिन</option>
+      <option value="tihar">तिहार शुभकामना</option>
+      <option value="sale">सेल / छुट</option>
+      <option value="event">कार्यक्रम</option>
+      <option value="blank">खाली</option>
+    </select>
+  </div>
 </div>
 
 <aside id="left">
@@ -429,7 +668,7 @@ function renderProps() {
   }
   if (l.type === 'image') {
     h += `<h4>फोटो</h4><div class="f"><label class="full">आकार<select data-k="shape"><option value="box">आयत</option><option value="circle">गोलो</option><option value="arch">आर्च</option></select></label>${f('कुना गोलाइ', 'radius', 'number')}</div>
-      <button id="rep" class="full" style="width:100%;margin-top:8px">फोटो बदल्नुहोस्</button>`;
+      <button id="rep" class="full" style="width:100%;margin-top:8px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">फोटो बदल्नुहोस्</button>`;
   }
   h += `<div class="acts"><button id="dup">डुप्लिकेट</button><button id="del">मेटाउनुहोस्</button><button id="up">▲ माथि</button><button id="dn">▼ तल</button><button id="lk">${l.locked ? '🔓 अनलक' : '🔒 लक'}</button></div>`;
   p.innerHTML = h;
@@ -465,7 +704,7 @@ $('#zo').onclick = () => setZoom(ZOOM - 0.15);
 $('#zr').onclick = () => setZoom(1.2);
 function paintTheme() {
   const dark = document.body.classList.contains('dark');
-  $('#lt').textContent = dark ? '☀ लाइट' : '🌙 डार्क';
+  $('#lt').innerHTML = dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span>थिम</span>' : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>थिम</span>';
 }
 $('#lt').onclick = () => {
   document.body.classList.toggle('dark');
