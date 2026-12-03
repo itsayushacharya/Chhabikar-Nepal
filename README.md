@@ -7,7 +7,7 @@ Everything runs in a single HTML file. There is no build step, server, or accoun
 
 ## Getting started
 
-1. Download `chhabikar-editor-clean.html`.
+1. Download `index.html`.
 2. Open it in a modern browser (Chrome, Edge, Firefox, or Safari).
 3. An internet connection is needed the first time, to load the Noto Sans Devanagari font from Google Fonts.
 
