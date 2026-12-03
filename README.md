@@ -1,7 +1,7 @@
-# छविकार (Chhabikar) Nepali-Post-Photo-Editor
+# छविकार (Chhabikar) - Nepali online graphic design tool
 
 
-A browser-based editor for making Nepali social media posts: news, weddings, Nepali wedding invitations, quotes, birthdays, festival greetings, sales, and event posters.
+Chhabikar is a free-to-use Nepali online graphic design tool. Use it to create social media posts, presentations, posters, videos, logos and more.
 
 Everything runs in a single HTML file. There is no build step, server, or account.
 
