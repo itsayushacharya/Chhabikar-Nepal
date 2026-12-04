@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>छविकार Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Maker/refs/heads/main/assets/images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Inter:wght@400;700;900&family=Roboto:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&family=Oswald:wght@400;700&family=Merriweather:wght@400;700&family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&family=Pacifico&family=Lobster&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --line:#e5e7eb; --txt:#1f2937; --mut:#6b7280; 
+  --acc:#2563eb; --brand:#e11d2e; --hov:#f3f4f6; --sel:#eff6ff; --field:#ffffff; 
+  --stage:#e5e7eb; --float-bg:#ffffff; --float-border:#e5e7eb; --float-shadow:0 4px 20px rgba(0,0,0,0.06);
+  --brand-color:#0e6b6b; --brand-svg:#0e6b6b;
+}
+body.dark{
+  --bg:#111827; --panel:#1f2937; --line:#374151; --txt:#f9fafb; --mut:#9ca3af; 
+  --acc:#3b82f6; --hov:#374151; --sel:#1e3a8a; --field:#111827; --stage:#0f172a; 
+  --float-bg:#1f2937; --float-border:#374151; --float-shadow:0 4px 20px rgba(0,0,0,0.4);
+  --brand-color:#34d399; --brand-svg:#34d399;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:"Noto Sans Devanagari",system-ui,sans-serif; font-size:13px; color:var(--txt);
+  background:var(--bg); display:grid; grid-template-columns:260px 1fr 300px;
+  grid-template-rows:auto 1fr; height:100vh; overflow:hidden;
+}
+
+/* ── Modern floating top bar ── */
+#top{
+  grid-column:1/4; display:flex; align-items:center; justify-content:center;
+  padding:12px 24px; background:transparent; pointer-events:none; z-index:100;
+}
+#top > *{pointer-events:auto}
+
+.toolbar{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; max-width:1350px;
+  padding:6px 12px; border-radius:100px;
+  background:var(--float-bg);
+  border:1px solid var(--float-border);
+  box-shadow:var(--float-shadow);
+}
+
+.tb-left { display:flex; align-items:center; gap:12px; padding-left: 8px; }
+
+/* ── Updated Brand Logo ── */
+.brand-logo {
+  display:flex; align-items:center; justify-content:center;
+  height:38px; padding-right: 8px;
+}
+.brand-logo img { 
+  height: 100%; 
+  width: auto; 
+  object-fit: contain; 
+}
+
+.tb-center { display:flex; align-items:center; gap:4px; }
+
+.tb-btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap: 4px; min-width: 48px; height: 52px; padding:4px 6px; border-radius:12px; border:none;
+  background:transparent; color:var(--txt); cursor:pointer;
+  transition:background .15s, transform .1s;
+}
+.tb-btn:hover{background:var(--hov)}
+.tb-btn:active{transform:scale(0.94)}
+.tb-btn.active{background:var(--sel); color:var(--acc);}
+.tb-btn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+.tb-btn span {
+  font-size: 11px; color: var(--mut); font-weight: 600; white-space: nowrap; line-height: 1; transition: color 0.15s;
+}
+.tb-btn:hover span { color: var(--txt); }
+.tb-btn.active span { color: var(--acc); }
+
+.btn-lang {
+  display:flex; align-items:center; justify-content:center;
+  height: 32px; padding: 0 12px; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--field); color: var(--txt);
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+.btn-lang:hover { background: var(--hov); }
+
+.btn-zoom {
+  display:flex; align-items:center; justify-content:center;
+  width:32px; height:32px; border-radius:50%;
+  border:none; background:transparent; color:var(--txt);
+  cursor:pointer; transition:background .15s;
+}
+.btn-zoom:hover { background: var(--hov); }
+
+.tb-sep{width:1px; height:32px; background:var(--line); margin:0 6px; flex:none}
+
+.zoom-group{display:flex; align-items:center; gap:2px}
+.zoom-label{
+  font-size:13px; font-weight:700; min-width:48px; text-align:center;
+  cursor:pointer; padding:6px 4px; border-radius:8px; color:var(--txt);
+  transition:background .15s; user-select:none;
+}
+.zoom-label:hover{background:var(--hov)}
+
+.tb-right { display:flex; align-items:center; gap:12px; padding-right: 8px; }
+
+.btn-export{
+  display:flex; align-items:center; gap:6px;
+  background:var(--brand); color:#fff;
+  border:none; border-radius:100px;
+  padding:0 20px; height:42px; font-size:13px; font-weight:700;
+  cursor:pointer; transition:transform .1s, filter .15s;
+  font-family:inherit;
+}
+.btn-export:hover{filter:brightness(1.08)}
+.btn-export:active{transform:scale(0.96)}
+.btn-export svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+
+/* Dropdown popovers */
+.lay{position:relative}
+.pop{
+  position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
+  z-index:200; display:none; gap:8px; padding:12px;
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.pop.open{display:flex; animation:popIn .18s ease-out}
+@keyframes popIn{from{opacity:0; transform:translateX(-50%) translateY(-6px)}to{opacity:1; transform:translateX(-50%) translateY(0)}}
+
+.opt{
+  height:auto; display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:10px 12px; border-radius:10px; border:1px solid transparent;
+  background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
+  transition:border-color .15s;
+}
+.opt:hover{border-color:var(--acc)}
+.opt svg{width:60px; height:44px}
+.opt svg rect{fill:#c3cad6; transition:fill .15s}
+.opt:hover svg rect{fill:var(--acc)}
+.opt span{font-size:11px; font-weight:600}
+
+/* Shape Library Popover */
+.shape-pop{
+  position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
+  z-index:200; display:none; flex-direction:column; gap:16px;
+  width: 380px; padding:16px;
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.15);
+  max-height: 80vh; overflow-y: auto;
+}
+.shape-pop.open{display:flex; animation:popIn .18s ease-out}
+.shape-cat h4 {
+  margin: 0 0 10px 4px; font-size: 11px; font-weight: 700; color: var(--mut);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.s-opt {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  padding:8px 4px; border-radius:10px; border:1px solid var(--line);
+  background:var(--field); color:var(--txt); cursor:pointer;
+  transition: border-color .15s, background .15s;
+}
+.s-opt:hover { border-color: var(--acc); background: var(--hov); }
+.s-opt svg { width: 32px; height: 32px; fill: currentColor; stroke: none; }
+.s-opt span { font-size: 10px; font-weight: 600; text-align: center; line-height: 1.2; }
+
+/* Template popover */
+.tplpop{flex-wrap:wrap; width:540px}
+.card{
+  height:auto; width:104px; flex-direction:column; align-items:stretch; gap:6px;
+  padding:6px; border-radius:10px; border:1px solid var(--line);
+  background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
+  transition:border-color .15s;
+}
+.card:hover{border-color:var(--acc)}
+.card span{font-size:11px; font-weight:700; text-align:center}
+.card .th{
+  position:relative; height:62px; border-radius:6px; background:var(--bg);
+  overflow:hidden; border:1px solid var(--line);
+}
+.card .th::before{
+  content:""; position:absolute; left:8px; right:8px; top:8px; height:36px;
+  border-radius:4px; background:#8891a0; opacity:.7;
+}
+.card .th::after{
+  content:""; position:absolute; left:8px; width:55%; bottom:10px; height:6px;
+  border-radius:3px; background:var(--ac);
+}
+.card:hover .th{border-color:var(--acc)}
+
+/* Stage */
+#stage{position:relative; overflow:auto; display:flex; background-color:var(--stage); background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:18px 18px}
+#wrap{position:relative; margin:auto; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.2)}
+#ab{position:absolute; left:0; top:0; transform-origin:0 0; overflow:hidden}
+.el{position:absolute; box-sizing:border-box; cursor:move; user-select:none}
+.el:hover{outline:1px dashed var(--acc)}
+.el.sel{outline:2px solid var(--acc)}
+.el img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
+.ph{width:100%; height:100%; display:grid; place-items:center; background:#3a3f4b; color:#d0d5e0; font-size:20px; text-align:center}
+.ph small{font-size:12px}
+.rz{position:absolute; right:-6px; bottom:-6px; width:12px; height:12px; background:#fff; border:2px solid var(--acc); cursor:nwse-resize}
+
+/* ── Floating Text Toolbar ── */
+#floatTextBar {
+  position: absolute; z-index: 150; display: none;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  padding: 4px; align-items: center; gap: 2px;
+  transform-origin: top center;
+  animation: popDown 0.15s ease-out;
+}
+#floatTextBar.open { display: flex; }
+@keyframes popDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.ftb-btn {
+  height: 28px; min-width: 28px; padding: 0 4px; border: none; background: transparent; border-radius: 4px;
+  color: var(--txt); cursor: pointer; font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+}
+.ftb-btn:hover { background: var(--hov); }
+.ftb-btn.active { background: var(--sel); color: var(--acc); }
+.ftb-btn.danger { color: var(--brand); }
+.ftb-sep { width: 1px; height: 16px; background: var(--line); margin: 0 2px; }
+.ftb-select {
+  height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--field); color: var(--txt); font-family: inherit; font-size: 11px; font-weight: 600;
+  cursor: pointer; outline: none; max-width: 90px;
+}
+.ftb-select:focus { border-color: var(--acc); }
+.ftb-color-wrap {
+  position: relative; width: 24px; height: 24px; border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+}
+.ftb-color {
+  position: absolute; top: -5px; left: -5px; width: 40px; height: 40px; padding: 0; border: none; cursor: pointer;
+}
+
+/* Custom Font Dropdown inside floating bar */
+.ftb-dd-wrap { position: relative; }
+.ftb-dd {
+  position: absolute; top: calc(100% + 4px); left: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15); z-index: 200;
+  max-height: 200px; overflow-y: auto; display: none; width: 160px;
+}
+.ftb-dd.open { display: flex; flex-direction: column; }
+.ftb-dd-item {
+  padding: 6px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.ftb-dd-item:hover { background: var(--hov); }
+
+/* Sidebars */
+aside{background:var(--panel); overflow-y:auto; padding:16px; border-color:var(--line); display:flex; flex-direction:column;}
+#left{border-right:1px solid var(--line); overflow: hidden;}
+#right{border-left:1px solid var(--line)}
+h4{margin:16px 2px 8px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--mut); font-weight:700}
+h4:first-child{margin-top:2px}
+
+/* Layer specific styles */
+#layers { flex: 1; overflow-y:auto; margin:0 -8px; padding:0 8px; }
+.row{
+  display:flex; align-items:center; gap:8px; height:40px; padding:0 8px; 
+  border-radius:8px; cursor:grab; margin-bottom: 2px;
+  transition: background 0.15s;
+}
+.row:hover{background:var(--hov)}
+.row.on{background:var(--sel); color:var(--acc); font-weight:600;}
+.row .drag-handle { color: var(--mut); cursor: grab; font-size: 14px; opacity: 0.5; }
+.row .ic{width:18px; text-align:center; color:var(--mut)}
+.row.on .ic { color:var(--acc); }
+.row .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.row .btn-icon{
+  height:24px; width:24px; padding:0; border:0; background:none; font-size:14px; 
+  opacity:.6; color:var(--txt); border-radius:4px; display:flex; align-items:center; justify-content:center;
+}
+.row .btn-icon:hover{opacity:1; background:rgba(0,0,0,0.05);}
+.row.dragging { opacity: 0.5; background: var(--sel); }
+.row.drag-over { border-bottom: 2px solid var(--acc); }
+
+/* Forms */
+.f{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.f label{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--mut); font-weight:600}
+.full{grid-column:1/3}
+input,textarea,select{width:100%; height:36px; padding:0 10px; border-radius:8px; border:1px solid var(--line); background:var(--field); color:var(--txt); font:inherit; font-size:13px; transition:border-color 0.2s;}
+textarea{height:auto; min-height:80px; padding:10px; resize:vertical}
+input[type=color]{padding:4px; cursor:pointer;}
+input:focus,textarea:focus,select:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.acts button{height:32px; font-size:12px; border-radius:8px; border:1px solid var(--line); background:var(--field); color:var(--txt); cursor:pointer; font-weight:600;}
+.acts button:hover{background:var(--hov)}
+.hint{font-size:12px; line-height:1.6; color:var(--mut); background:var(--hov); border-radius:8px; padding:12px; margin-top:16px}
+.hint p{margin:0}
+[data-slots]{display:none!important}
+#tpl{display:none!important}
+button,select{font-family:inherit; outline:none;}
+
+/* Custom Context Menu */
+#ctxMenu {
+  position: fixed; z-index: 1000; display: none;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  padding: 6px; min-width: 180px; flex-direction: column; gap: 2px;
+}
+#ctxMenu.open { display: flex; }
+.ctx-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;
+  color: var(--txt); transition: background 0.15s;
+}
+.ctx-item:hover { background: var(--hov); }
+.ctx-item.danger { color: var(--brand); }
+.ctx-item.danger:hover { background: #fef2f2; }
+.ctx-sep { height: 1px; background: var(--line); margin: 4px 0; }
+.ctx-item span { font-size: 14px; opacity: 0.7; }
+
+/* ── NEW IMAGE IMPORT MODAL ── */
+.img-modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  z-index: 2000; display: none; align-items: center; justify-content: center;
+}
+.img-modal-overlay.open { display: flex; }
+.img-modal {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 20px; width: 540px; max-width: 90vw; padding: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 20px;
+  animation: modalIn 0.2s ease-out;
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* Header */
+.img-modal-header { display: flex; align-items: center; justify-content: space-between; }
+.img-modal-title { font-size: 20px; font-weight: 800; color: var(--txt); margin: 0; }
+.img-modal-close { 
+  background: var(--hov); border: none; font-size: 18px; cursor: pointer; color: var(--mut); 
+  width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.img-modal-close:hover { background: var(--line); color: var(--txt); }
+
+/* Tabs */
+.img-tabs {
+  display: flex; background: var(--hov); border-radius: 12px; padding: 4px; gap: 4px;
+}
+.img-tab {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px; border: none; background: transparent; color: var(--mut); border-radius: 8px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.img-tab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.img-tab:hover { color: var(--txt); }
+.img-tab.active {
+  background: var(--panel); color: var(--acc); box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Tab Contents */
+.img-tab-content { display: none; flex-direction: column; gap: 12px; }
+.img-tab-content.active { display: flex; }
+
+.img-sec-title { font-size: 11px; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+/* URL Input Row */
+.img-url-wrap { display: flex; gap: 12px; }
+.img-url-wrap input { 
+  flex: 1; height: 44px; border-radius: 10px; border: 1px solid var(--line); 
+  padding: 0 16px; font-size: 14px; background: var(--field); color: var(--txt);
+}
+.img-url-wrap input:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.img-btn-primary {
+  height: 44px; padding: 0 24px; border-radius: 10px; border: none;
+  background: var(--acc); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: filter 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.img-btn-primary:hover { filter: brightness(1.1); }
+
+/* Device Tab */
+.img-device-box {
+  border: 2px dashed var(--line); border-radius: 12px; padding: 32px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: var(--field); color: var(--mut); cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.img-device-box:hover { border-color: var(--acc); background: var(--hov); }
+.img-device-box svg { width: 36px; height: 36px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.img-device-box span { font-weight: 600; font-size: 14px; color: var(--txt); }
+.img-device-box small { font-size: 12px; }
+
+/* Paste Tab */
+.img-paste-box {
+  border: 2px dashed var(--line); border-radius: 12px; padding: 40px 20px;
+  text-align: center; color: var(--mut); font-weight: 600; cursor: pointer;
+  background: var(--field); transition: border-color 0.15s, background 0.15s;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.img-paste-box svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.img-paste-box:hover, .img-paste-box.drag-over { border-color: var(--acc); background: var(--hov); color: var(--acc); }
+
+/* Transform buttons */
+.transform-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.transform-btn {
+  flex: 1; height: 34px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--field); color: var(--txt); cursor: pointer;
+  font-size: 12px; font-weight: 600; font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.transform-btn:hover { background: var(--hov); border-color: var(--acc); }
+.transform-btn.active { background: var(--sel); border-color: var(--acc); color: var(--acc); }
+
+@media (max-width:1200px){
+  .toolbar{flex-wrap:wrap; justify-content:center; border-radius:24px; gap:12px; padding:12px;}
+  .tb-left, .tb-center, .tb-right { width: 100%; justify-content: center; }
+  body{grid-template-columns:220px 1fr 260px}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── Modern floating top bar ─── -->
+<div id="top">
+  <div class="toolbar">
+    <div class="tb-left">
+      <a class="btn-lang" href="index.html" title="होम पेजमा फर्कनुहोस्" style="text-decoration:none">← होम</a>
+      <div class="brand-logo" title="छविकार">
+        <img src="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Editor/refs/heads/main/assets/images/icon.png" alt="छविकार">
+      </div>
+    </div>
+
+    <span class="tb-sep"></span>
+
+    <div class="tb-center">
+      <button class="tb-btn" id="bText" title="टेक्स्ट थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        <span data-i18n="text">टेक्स्ट</span>
+      </button>
+      
+      <button class="tb-btn" id="bBox" title="बक्स थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+        <span data-i18n="box">बक्स</span>
+      </button>
+
+      <div class="lay">
+        <button class="tb-btn" id="shapeBtn" title="आकार">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+          <span data-i18n="shape">आकार</span>
+        </button>
+        <div class="shape-pop" id="shapePop">
+          <div class="shape-cat">
+            <h4 data-i18n="basic_shapes">आधारभूत आकार</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="rect" data-name="Rectangle"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/></svg><span data-i18n="s_rect">आयत</span></button>
+              <button class="s-opt" data-shape="rect" data-name="Rounded Rect" data-radius="8"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="8"/></svg><span data-i18n="s_rrect">गोलाकार आयत</span></button>
+              <button class="s-opt" data-shape="ellipse" data-name="Circle"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/></svg><span data-i18n="s_circle">गोलो</span></button>
+              <button class="s-opt" data-shape="triangle" data-name="Triangle"><svg viewBox="0 0 32 32"><polygon points="16,4 28,26 4,26"/></svg><span data-i18n="s_triangle">त्रिकोण</span></button>
+              <button class="s-opt" data-shape="star" data-name="Star"><svg viewBox="0 0 32 32"><path d="M16 2.5l4.2 8.5 9.3 1.3-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.3-1.3z"/></svg><span data-i18n="s_star">तारा</span></button>
+            </div>
+          </div>
+          <div class="shape-cat">
+            <h4 data-i18n="polygons">बहुभुजहरू</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="pentagon" data-name="Pentagon"><svg viewBox="0 0 32 32"><polygon points="16,2 29,12 24,28 8,28 3,12"/></svg><span data-i18n="s_pentagon">पेन्टागन</span></button>
+              <button class="s-opt" data-shape="hexagon" data-name="Hexagon"><svg viewBox="0 0 32 32"><polygon points="10,2 22,2 30,16 22,30 10,30 2,16"/></svg><span data-i18n="s_hexagon">हेक्सागन</span></button>
+              <button class="s-opt" data-shape="octagon" data-name="Octagon"><svg viewBox="0 0 32 32"><polygon points="10,3 22,3 29,10 29,22 22,29 10,29 3,22 3,10"/></svg><span data-i18n="s_octagon">अष्टभुज</span></button>
+              <button class="s-opt" data-shape="diamond" data-name="Diamond"><svg viewBox="0 0 32 32"><polygon points="16,2 30,16 16,30 2,16"/></svg><span data-i18n="s_diamond">हिरा</span></button>
+            </div>
+          </div>
+          <div class="shape-cat">
+            <h4 data-i18n="symbols">प्रतीकहरू</h4>
+            <div class="shape-grid">
+              <button class="s-opt" data-shape="heart" data-name="Heart"><svg viewBox="0 0 32 32"><path d="M16 29C5 21.5 2 12.5 6 7.5s11 0 10 7.5c-1-7.5 6-12.5 10-7.5s-1 14-10 21.5z"/></svg><span data-i18n="s_heart">हृदय</span></button>
+              <button class="s-opt" data-shape="cross" data-name="Cross"><svg viewBox="0 0 32 32"><path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z"/></svg><span data-i18n="s_cross">क्रस</span></button>
+              <button class="s-opt" data-shape="lightning" data-name="Lightning"><svg viewBox="0 0 32 32"><polygon points="19,2 7,18 15,18 13,30 25,14 17,14"/></svg><span data-i18n="s_lightning">चट्याङ</span></button>
+              <button class="s-opt" data-shape="chat" data-name="Chat"><svg viewBox="0 0 32 32"><path d="M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H18l-6 6v-6H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span data-i18n="s_chat">कुराकानी</span></button>
+              <button class="s-opt" data-shape="shield" data-name="Shield"><svg viewBox="0 0 32 32"><path d="M16 2L4 6v10c0 7.5 5 12.5 12 16 7-3.5 12-8.5 12-16V6z"/></svg><span data-i18n="s_shield">ढाल</span></button>
+              <button class="s-opt" data-shape="quote" data-name="Quote"><svg viewBox="0 0 32 32"><path d="M6 12h5v8H6zm15 0h5v8h-5zM9 12c0-4 2-6 5-6v3c-1 0-2 1-2 3zm15 0c0-4 2-6 5-6v3c-1 0-2 1-2 3z"/></svg><span data-i18n="s_quote">उद्धरण</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="tb-btn" id="bImg" title="फोटो थप्नुहोस्">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span data-i18n="image">फोटो</span>
+      </button>
+
+      <span class="tb-sep"></span>
+
+      <div class="lay">
+        <button class="tb-btn" id="layBtn" title="लेआउट">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="layout">लेआउट</span>
+        </button>
+        <div class="pop" id="pop">
+          <button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span data-i18n="lay_1">१ फोटो</span></button>
+          <button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span data-i18n="lay_2">२ फोटो</span></button>
+          <button class="opt" data-lay="3"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="21" height="50" rx="4"/><rect x="25" y="2" width="21" height="50" rx="4"/><rect x="48" y="2" width="22" height="50" rx="4"/></svg><span data-i18n="lay_3">३ फोटो</span></button>
+        </div>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <button class="tb-btn" id="undo" title="पछाडि">
+        <svg viewBox="0 0 24 24"><path d="M3 10h10a5 5 0 0 1 0 10H8"/><polyline points="7 6 3 10 7 14"/></svg>
+        <span data-i18n="undo">पछाडि</span>
+      </button>
+      
+      <button class="tb-btn" id="redo" title="अगाडि">
+        <svg viewBox="0 0 24 24"><path d="M21 10H11a5 5 0 0 0 0 10h5"/><polyline points="17 6 21 10 17 14"/></svg>
+        <span data-i18n="redo">अगाडि</span>
+      </button>
+
+      <span class="tb-sep"></span>
+
+      <div class="zoom-group">
+        <button class="btn-zoom" id="zo" title="जुम घटाउनुहोस्" style="font-size:20px; font-weight:400">−</button>
+        <span class="zoom-label" id="zr" title="जुम रिसेट">120%</span>
+        <button class="btn-zoom" id="zi" title="जुम बढाउनुहोस्" style="font-size:20px; font-weight:400">+</button>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <div class="lay">
+        <button class="tb-btn" id="tplBtn" title="टेम्प्लेट">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
+          <span data-i18n="template">टेम्प्लेट</span>
+        </button>
+        <div class="pop tplpop" id="tplPop">
+          <button class="card" data-tpl="news" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span data-i18n="t_news">समाचार (३ फोटो)</span></button>
+          <button class="card" data-tpl="newsOne" style="--bg:#000000;--ac:#e11d2e"><div class="th"></div><span data-i18n="t_news1">समाचार (१ फोटो)</span></button>
+          <button class="card" data-tpl="wedding" style="--bg:#fff8ee;--ac:#b8862b"><div class="th"></div><span data-i18n="t_wedding">विवाह</span></button>
+          <button class="card" data-tpl="nepali" style="--bg:#6b0f1a;--ac:#e8c35a"><div class="th"></div><span data-i18n="t_nepali">नेपाली विवाह</span></button>
+          <button class="card" data-tpl="quote" style="--bg:#0f172a;--ac:#cbd5e1"><div class="th"></div><span data-i18n="t_quote">उद्धरण</span></button>
+          <button class="card" data-tpl="birthday" style="--bg:#fff1f5;--ac:#ec4899"><div class="th"></div><span data-i18n="t_birthday">जन्मदिन</span></button>
+          <button class="card" data-tpl="tihar" style="--bg:#fef3c7;--ac:#b91c1c"><div class="th"></div><span data-i18n="t_tihar">तिहार</span></button>
+          <button class="card" data-tpl="sale" style="--bg:#111827;--ac:#f97316"><div class="th"></div><span data-i18n="t_sale">सेल / छुट</span></button>
+          <button class="card" data-tpl="event" style="--bg:#0369a1;--ac:#bae6fd"><div class="th"></div><span data-i18n="t_event">कार्यक्रम</span></button>
+          <button class="card" data-tpl="blank" style="--bg:#ffffff;--ac:#9ca3af"><div class="th"></div><span data-i18n="t_blank">खाली</span></button>
+        </div>
+      </div>
+    </div>
+
+    <span class="tb-sep"></span>
+
+    <div class="tb-right">
+      <button class="btn-lang" id="langToggle" title="Switch Language">EN</button>
+      
+      <button class="tb-btn" id="lt" title="डार्क/लाइट मोड" style="min-width:48px; height:52px;">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span data-i18n="theme">थिम</span>
+      </button>
+      
+      <button class="btn-export" id="exp" title="PNG एक्सपोर्ट">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="export">PNG</span>
+      </button>
+    </div>
+
+    <button data-slots="1" hidden>फोटो १</button>
+    <button data-slots="2" hidden>फोटो २</button>
+    <button data-slots="3" hidden>फोटो ३</button>
+    <select id="tpl" hidden>
+      <option value="">टेम्प्लेट…</option>
+      <option value="news">समाचार</option>
+      <option value="wedding">विवाह</option>
+      <option value="nepali">नेपाली विवाह</option>
+      <option value="newsOne">समाचार (१ फोटो)</option>
+      <option value="quote">उद्धरण</option>
+      <option value="birthday">जन्मदिन</option>
+      <option value="tihar">तिहार शुभकामना</option>
+      <option value="sale">सेल / छुट</option>
+      <option value="event">कार्यक्रम</option>
+      <option value="blank">खाली</option>
+    </select>
+  </div>
+</div>
+
+<!-- Floating Text Toolbar -->
+<div id="floatTextBar">
+  <div class="ftb-dd-wrap">
+    <button class="ftb-btn" id="ftbFontBtn" title="Font Family" style="width:80px; justify-content:space-between; border:1px solid var(--line);">
+      <span id="ftbFontLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Font</span> <span style="font-size:8px;">▼</span>
+    </button>
+    <div class="ftb-dd" id="ftbFontDd"></div>
+  </div>
+  
+  <div class="ftb-sep"></div>
+  
+  <button class="ftb-btn" id="ftbSizeDown">−</button>
+  <span id="ftbSizeVal" style="font-size:12px; font-weight:700; min-width:24px; text-align:center;">48</span>
+  <button class="ftb-btn" id="ftbSizeUp">+</button>
+  
+  <div class="ftb-sep"></div>
+  
+  <button class="ftb-btn" id="ftbBold" title="Bold" style="font-family:serif;"><b>B</b></button>
+  <button class="ftb-btn" id="ftbItalic" title="Italic" style="font-family:serif; font-style:italic;">I</button>
+  <button class="ftb-btn" id="ftbUnderline" title="Underline" style="text-decoration:underline;">U</button>
+  
+  <div class="ftb-sep"></div>
+  
+  <button class="ftb-btn" id="ftbAlignL" title="Align Left">≡</button>
+  <button class="ftb-btn" id="ftbAlignC" title="Align Center">≡</button>
+  <button class="ftb-btn" id="ftbAlignR" title="Align Right">≡</button>
+
+  <div class="ftb-sep"></div>
+
+  <div class="ftb-color-wrap" title="Text Color">
+    <input type="color" class="ftb-color" id="ftbColor">
+    <span style="pointer-events:none; font-size:10px; font-weight:bold; color:#000; mix-blend-mode:difference;">A</span>
+  </div>
+  
+  <div class="ftb-color-wrap" title="Background Color">
+    <input type="color" class="ftb-color" id="ftbBgColor">
+    <span style="pointer-events:none; font-size:10px; font-weight:bold; color:#000; mix-blend-mode:difference;">Bg</span>
+  </div>
+
+  <button class="ftb-btn danger" id="ftbClearBg" title="Remove Background" style="font-size:11px;">Clear Bg</button>
+</div>
+
+<!-- Custom Context Menu -->
+<div id="ctxMenu">
+  <div class="ctx-item" id="ctxDup"><span>❐</span> <span data-i18n="ctx_dup">Duplicate</span></div>
+  <div class="ctx-item" id="ctxVis"><span>👁</span> <span data-i18n="ctx_vis">Hide/Show</span></div>
+  <div class="ctx-item" id="ctxLock"><span>🔒</span> <span data-i18n="ctx_lock">Lock/Unlock</span></div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" id="ctxUp"><span>▲</span> <span data-i18n="ctx_up">Bring Forward</span></div>
+  <div class="ctx-item" id="ctxDn"><span>▼</span> <span data-i18n="ctx_dn">Send Backward</span></div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item danger" id="ctxDel"><span>🗑</span> <span data-i18n="ctx_del">Delete</span></div>
+</div>
+
+<!-- ── NEW REDESIGNED IMAGE IMPORT MODAL ── -->
+<div class="img-modal-overlay" id="imgModal">
+  <div class="img-modal">
+    <div class="img-modal-header">
+      <h3 class="img-modal-title" data-i18n="img_modal_title">Import Image</h3>
+      <button class="img-modal-close" id="imgModalClose">&times;</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="img-tabs">
+      <button class="img-tab active" data-tab="url">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span data-i18n="tab_url">URL Link</span>
+      </button>
+      <button class="img-tab" data-tab="device">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span data-i18n="tab_device">Device</span>
+      </button>
+      <button class="img-tab" data-tab="paste">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        <span data-i18n="tab_paste">Clipboard / Paste</span>
+      </button>
+    </div>
+
+    <!-- URL Tab Content -->
+    <div class="img-tab-content active" id="tab-url">
+      <div class="img-sec-title" data-i18n="online_img_url">Online Image URL</div>
+      <div class="img-url-wrap">
+        <input type="url" id="imgUrlInput" placeholder="https://example.com/image.jpg">
+        <button class="img-btn-primary" id="btnFetchUrl" data-i18n="import">Import</button>
+      </div>
+    </div>
+
+    <!-- Device Tab Content -->
+    <div class="img-tab-content" id="tab-device">
+      <div class="img-device-box" id="btnChooseDevice">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span data-i18n="choose_file">Choose File from Device</span>
+        <small data-i18n="device_hint">Select an image from your computer</small>
+      </div>
+    </div>
+
+    <!-- Paste Tab Content -->
+    <div class="img-tab-content" id="tab-paste">
+      <div class="img-paste-box" id="imgPasteBox" tabindex="0">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        <span data-i18n="paste_hint">Paste (Ctrl+V) or Drag & Drop image here</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside id="left">
+  <h4 data-i18n="layers">लेयर्स</h4>
+  <div id="layers"></div>
+  <div class="hint">
+    <p data-i18n="hint_text">फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।</p>
+    <p>Delete · ↑↓ · Ctrl+Z / Ctrl+Y · Ctrl+D · Ctrl+वील = ज़ुम</p>
+  </div>
+</aside>
+
+<main id="stage"><div id="wrap"><div id="ab"></div></div></main>
+
+<aside id="right"><div id="props"></div></aside>
+
+<input id="fileAdd" type="file" accept="image/*" multiple hidden>
+<input id="fileRep" type="file" accept="image/*" hidden>
+
+<script>
+const KEY = 'chhabikar-editor-v1';
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+let doc, sel = null, hist = [], fut = [], S = 1, ZOOM = 1.2;
+let lastClick = { id: null, t: 0 }, pendingId = null, lastKey = '', lastT = 0;
+let ctxLayerId = null;
+let floatBarPinned = false;
+
+const FONT_LIST = [
+  "Noto Sans Devanagari", "Mukta", "Poppins",
+  "Inter", "Roboto", "Montserrat", "Lato", "Open Sans", "Raleway", "Oswald", "Nunito", "Rubik", "Work Sans", "Barlow", "Quicksand", "DM Sans", "Manrope", "Outfit",
+  "Playfair Display", "Merriweather", "Lora", "PT Serif", "Cormorant Garamond", "Libre Baskerville", "Crimson Text", "Bodoni Moda", "Cinzel", "Zilla Slab",
+  "Bebas Neue", "Anton", "Righteous", "Alfa Slab One", "Bungee", "Fredoka One", "Titan One", "Chewy", "Luckiest Guy", "Monoton", "Abril Fatface", "Bungee Shade",
+  "Dancing Script", "Caveat", "Pacifico", "Lobster", "Great Vibes", "Satisfy", "Shadows Into Light", "Permanent Marker", "Indie Flower", "Sacramento", "Parisienne"
+];
+
+let loadedFonts = new Set();
+function loadFont(font) {
+  if (loadedFonts.has(font)) return;
+  const link = document.createElement('link');
+  link.href = `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, '+')}:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap`;
+  link.rel = 'stylesheet';
+  document.head.appendChild(link);
+  loadedFonts.add(font);
+}
+FONT_LIST.forEach(loadFont); 
+
+function ensureFontLoaded(font) {
+  loadFont(font);
+  return `"${font}", sans-serif`;
+}
+
+const i18n = {
+  ne: {
+    text: "टेक्स्ट", box: "बक्स", shape: "आकार", image: "फोटो", layout: "लेआउट", undo: "पछाडि", redo: "अगाडि", template: "टेम्प्लेट", theme: "थिम", export: "PNG",
+    basic_shapes: "आधारभूत आकार", polygons: "बहुभुजहरू", symbols: "प्रतीकहरू",
+    s_rect: "आयत", s_rrect: "गोलाकार आयत", s_circle: "गोलो", s_triangle: "त्रिकोण", s_star: "तारा", s_pentagon: "पेन्टागन", s_hexagon: "हेक्सागन", s_octagon: "अष्टभुज", s_diamond: "हिरा", s_heart: "हृदय", s_cross: "क्रस", s_lightning: "चट्याङ", s_chat: "कुराकानी", s_shield: "ढाल", s_quote: "उद्धरण",
+    lay_1: "१ फोटो", lay_2: "२ फोटो", lay_3: "३ फोटो",
+    t_news: "समाचार (३ फोटो)", t_news1: "समाचार (१ फोटो)", t_wedding: "विवाह", t_nepali: "नेपाली विवाह", t_quote: "उद्धरण", t_birthday: "जन्मदिन", t_tihar: "तिहार", t_sale: "सेल / छुट", t_event: "कार्यक्रम", t_blank: "खाली",
+    layers: "लेयर्स", hint_text: "फाइल तान्नुहोस् वा फोटो बटन प्रयोग गर्नुहोस्। डबल-क्लिकले पाठ सम्पादन वा फोटो बदल्न सकिन्छ।",
+    ctx_dup: "डुप्लिकेट", ctx_vis: "लुकाउनुहोस् / देखाउनुहोस्", ctx_lock: "लक / अनलक", ctx_up: "माथि सार्नुहोस्", ctx_dn: "तल सार्नुहोस्", ctx_del: "मेटाउनुहोस्",
+    font: "फन्ट", size: "साइज", color: "रङ", bg: "पृष्ठभूमि", align: "पङ्क्ति", weight: "वजन",
+    img_modal_title: "तस्बिर आयात गर्नुहोस्", 
+    tab_url: "लिंक", tab_device: "डिभाइस", tab_paste: "पेस्ट",
+    online_img_url: "अनलाइन तस्बिर URL", import: "आयात गर्नुहोस्",
+    choose_file: "डिभाइसबाट फाइल छान्नुहोस्", device_hint: "तपाईंको कम्प्युटरबाट तस्बिर छान्नुहोस्",
+    paste_hint: "यहाँ तस्बिर पेस्ट (Ctrl+V) गर्नुहोस् वा ड्र्याग गरी छोड्नुहोस्"
+  },
+  en: {
+    text: "Text", box: "Box", shape: "Shape", image: "Image", layout: "Layout", undo: "Undo", redo: "Redo", template: "Template", theme: "Theme", export: "PNG",
+    basic_shapes: "Basic Shapes", polygons: "Polygons", symbols: "Symbols & Badges",
+    s_rect: "Rectangle", s_rrect: "Rounded Rect", s_circle: "Circle", s_triangle: "Triangle", s_star: "Star", s_pentagon: "Pentagon", s_hexagon: "Hexagon", s_octagon: "Octagon", s_diamond: "Diamond", s_heart: "Heart", s_cross: "Cross", s_lightning: "Lightning", s_chat: "Chat", s_shield: "Shield", s_quote: "Quote",
+    lay_1: "1 Photo", lay_2: "2 Photos", lay_3: "3 Photos",
+    t_news: "News (3 Photos)", t_news1: "News (1 Photo)", t_wedding: "Wedding", t_nepali: "Nepali Wedding", t_quote: "Quote", t_birthday: "Birthday", t_tihar: "Tihar", t_sale: "Sale / Discount", t_event: "Event", t_blank: "Blank",
+    layers: "Layers", hint_text: "Drag & drop files or use the Photo button. Double-click to edit text or change photos.",
+    ctx_dup: "Duplicate", ctx_vis: "Hide / Show", ctx_lock: "Lock / Unlock", ctx_up: "Bring Forward", ctx_dn: "Send Backward", ctx_del: "Delete",
+    font: "Font", size: "Size", color: "Color", bg: "Background", align: "Align", weight: "Weight",
+    img_modal_title: "Import Image", 
+    tab_url: "URL Link", tab_device: "Device", tab_paste: "Clipboard / Paste",
+    online_img_url: "Online Image URL", import: "Import",
+    choose_file: "Choose File from Device", device_hint: "Select an image from your computer",
+    paste_hint: "Paste (Ctrl+V) or Drag & Drop image here"
+  }
+};
+
+let currentLang = 'ne';
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  $('#langToggle').textContent = lang === 'ne' ? 'EN' : 'नेपाली';
+  localStorage.setItem('chhabikar-lang', lang);
+  
+  renderLayers();
+  renderProps(); 
+}
+
+const L = (type, o) => Object.assign({
+  id: uid(), type, name: type, x: 0, y: 0, w: 300, h: 200, opacity: 1, visible: true, locked: false,
+  fill: '#e11d2e', stroke: '', strokeW: 6, radius: 0, shape: 'box', src: null,
+  text: '', size: 48, weight: 700, color: '#ffffff', align: 'center', bg: '',
+  font: 'Noto Sans Devanagari', italic: false, underline: false, uppercase: false,
+  rotation: 0, flipX: false, flipY: false
+}, o);
+
+FONT_LIST.forEach(font => {
+  const item = document.createElement('div');
+  item.className = 'ftb-dd-item';
+  item.textContent = font;
+  item.style.fontFamily = `"${font}", sans-serif`;
+  item.onclick = () => {
+    setProp('font', font);
+    $('#ftbFontDd').classList.remove('open');
+  };
+  $('#ftbFontDd').appendChild(item);
+});
+
+const T = {
+  blank: () => ({ w: 1080, h: 1350, bg: '#000000', layers: [] }),
+  news: () => ({ w: 1080, h: 1350, bg: '#000000', layers: [
+    L('image', { name: 'फोटो १', x: 0, y: 0, w: 360, h: 900 }),
+    L('image', { name: 'फोटो २', x: 360, y: 0, w: 360, h: 900 }),
+    L('image', { name: 'फोटो ३', x: 720, y: 0, w: 360, h: 900 }),
+    L('rect', { name: 'छाया', x: 0, y: 700, w: 1080, h: 650, fill: '#000000', opacity: 0.85 }),
+    L('text', { name: 'Badge', x: 340, y: 890, w: 400, text: 'Breaking News', size: 56, weight: 800, bg: '#e11d2e', font: 'Inter', uppercase: true }),
+    L('text', { name: 'Headline', x: 60, y: 1000, w: 960, text: 'तिन जना पात्र हरुको बारेमा समाचार येस्तो पनि हुन सक्नेछ।', size: 64, weight: 800 })
+  ]}),
+  wedding: () => ({ w: 1080, h: 1350, bg: '#fff8ee', layers: [
+    L('rect', { name: 'फ्रेम', x: 40, y: 40, w: 1000, h: 1270, fill: 'transparent', stroke: '#b8862b', strokeW: 8 }),
+    L('text', { name: 'माथि', x: 0, y: 110, w: 1080, text: 'सस्नेह निमन्त्रणा', size: 44, color: '#b8862b', font: 'Playfair Display' }),
+    L('text', { name: 'शीर्षक', x: 0, y: 180, w: 1080, text: 'शुभ विवाह', size: 100, weight: 800, color: '#7a1d2b', font: 'Cormorant Garamond' }),
+    L('image', { name: 'जोडी फोटो', x: 240, y: 380, w: 600, h: 600, shape: 'arch' }),
+    L('text', { name: 'नाम', x: 0, y: 1010, w: 1080, text: 'रमेश ♥ सीता', size: 82, weight: 800, color: '#7a1d2b', font: 'Dancing Script', italic: true }),
+    L('text', { name: 'मिति', x: 0, y: 1120, w: 1080, text: '२०८३ मंसिर १५ गते', size: 46, color: '#b8862b', font: 'Lora' }),
+    L('text', { name: 'स्थान', x: 0, y: 1190, w: 1080, text: 'काठमाडौँ, नेपाल', size: 40, weight: 400, color: '#444444' })
+  ]}),
+  newsOne: () => ({ w: 1080, h: 1350, bg: '#000000', layers: [
+    L('image', { name: 'फोटो', x: 0, y: 0, w: 1080, h: 880 }),
+    L('rect', { name: 'छाया', x: 0, y: 600, w: 1080, h: 750, fill: '#000000', opacity: 0.9 }),
+    L('text', { name: 'Badge', x: 340, y: 860, w: 400, text: 'ताजा समाचार', size: 52, weight: 800, bg: '#e11d2e', font: 'Inter' }),
+    L('text', { name: 'Headline', x: 60, y: 990, w: 960, text: 'समाचारको शीर्षक यहाँ लेख्नुहोस्', size: 64, weight: 800 })
+  ]}),
+  quote: () => ({ w: 1080, h: 1350, bg: '#0f172a', layers: [
+    L('image', { name: 'फोटो', x: 0, y: 0, w: 1080, h: 1000 }),
+    L('rect', { name: 'छाया', x: 0, y: 0, w: 1080, h: 1000, fill: '#000000', opacity: 0.35 }),
+    L('text', { name: 'उद्धरण', x: 80, y: 1040, w: 920, text: 'जीवन सुन्दर छ, यसलाई मुस्कानले सजाउनुहोस्।', size: 52, weight: 800, font: 'Playfair Display', italic: true }),
+    L('text', { name: 'लेखक', x: 80, y: 1260, w: 920, text: '— लेखक नाम', size: 32, weight: 400, color: '#cbd5e1', align: 'left', font: 'Merriweather' })
+  ]}),
+  birthday: () => ({ w: 1080, h: 1350, bg: '#fff1f5', layers: [
+    L('text', { name: 'बक्स', x: 240, y: 110, w: 600, text: 'जन्मदिन शुभकामना', size: 56, weight: 800, bg: '#ec4899', font: 'Poppins' }),
+    L('image', { name: 'फोटो', x: 240, y: 320, w: 600, h: 600, shape: 'circle' }),
+    L('text', { name: 'नाम', x: 0, y: 990, w: 1080, text: 'प्रिय नाम', size: 88, weight: 800, color: '#be185d', font: 'Pacifico' }),
+    L('text', { name: 'सन्देश', x: 0, y: 1110, w: 1080, text: 'तपाईंको जन्मदिनमा हार्दिक शुभकामना!', size: 40, weight: 400, color: '#374151' })
+  ]}),
+  tihar: () => ({ w: 1080, h: 1350, bg: '#fef3c7', layers: [
+    L('rect', { name: 'फ्रेम', x: 40, y: 40, w: 1000, h: 1270, fill: 'transparent', stroke: '#b91c1c', strokeW: 8 }),
+    L('text', { name: 'माथि', x: 0, y: 120, w: 1080, text: 'शुभ तिहार', size: 110, weight: 800, color: '#b91c1c', font: 'Cinzel' }),
+    L('text', { name: 'सन्देश', x: 0, y: 280, w: 1080, text: 'दियो बालौं, खुशी जगाऔं', size: 50, color: '#92400e', font: 'Lora' }),
+    L('image', { name: 'फोटो', x: 240, y: 420, w: 600, h: 600 }),
+    L('text', { name: 'footer', x: 0, y: 1100, w: 1080, text: 'सबैमा सुख, समृद्धि र उज्यालो', size: 44, weight: 700, color: '#b91c1c' })
+  ]}),
+  sale: () => ({ w: 1080, h: 1350, bg: '#111827', layers: [
+    L('image', { name: 'उत्पादन फोटो', x: 0, y: 0, w: 1080, h: 900 }),
+    L('text', { name: 'छुट', x: 60, y: 940, w: 360, text: '५०% छुट', size: 88, weight: 800, bg: '#f97316', color: '#ffffff', font: 'Bebas Neue' }),
+    L('text', { name: 'शीर्षक', x: 60, y: 1100, w: 960, text: 'विशेष अफर सीमित समयका लागि', size: 56, weight: 800, align: 'left', font: 'Oswald' }),
+    L('text', { name: 'विवरण', x: 60, y: 1220, w: 960, text: 'अहिले नै सम्पर्क गर्नुहोस्', size: 36, weight: 400, color: '#d1d5db', align: 'left' })
+  ]}),
+  event: () => ({ w: 1080, h: 1350, bg: '#0369a1', layers: [
+    L('text', { name: 'माथि', x: 0, y: 120, w: 1080, text: 'विशेष कार्यक्रम', size: 56, weight: 700, color: '#bae6fd', font: 'Montserrat' }),
+    L('text', { name: 'शीर्षक', x: 0, y: 200, w: 1080, text: 'वार्षिक उत्सव २०८३', size: 100, weight: 800, font: 'Anton' }),
+    L('image', { name: 'फोटो', x: 90, y: 460, w: 900, h: 520, radius: 24 }),
+    L('text', { name: 'मिति', x: 0, y: 1040, w: 1080, text: 'मंसिर १५, २०८३ · बिहान ११ बजे', size: 48, weight: 700, color: '#fde68a', font: 'Montserrat' }),
+    L('text', { name: 'स्थान', x: 0, y: 1120, w: 1080, text: 'काठमाडौँ हल', size: 40, weight: 400, color: '#e0f2fe' })
+  ]}),
+  nepali: () => ({ w: 1080, h: 1350, bg: '#6b0f1a', layers: [
+    L('rect', { name: 'फ्रेम', x: 50, y: 50, w: 980, h: 1250, fill: 'transparent', stroke: '#e8c35a', strokeW: 6 }),
+    L('text', { name: 'माथि', x: 0, y: 110, w: 1080, text: '॥ श्री गणेशाय नमः ॥', size: 50, color: '#e8c35a', font: 'Mukta' }),
+    L('text', { name: 'शीर्षक', x: 0, y: 180, w: 1080, text: 'शुभ विवाह', size: 110, weight: 800, color: '#e8c35a', font: 'Cormorant Garamond' }),
+    L('image', { name: 'जोडी फोटो', x: 280, y: 420, w: 520, h: 520, shape: 'circle' }),
+    L('ellipse', { name: 'रिङ', x: 270, y: 410, w: 540, h: 540, fill: 'transparent', stroke: '#e8c35a', strokeW: 12 }),
+    L('text', { name: 'नाम', x: 0, y: 1000, w: 1080, text: 'राम ♥ गीता', size: 80, weight: 800, font: 'Dancing Script' }),
+    L('text', { name: 'मिति', x: 0, y: 1100, w: 1080, text: '२०८३ माघ ५ गते', size: 48, color: '#e8c35a' }),
+    L('text', { name: 'स्थान', x: 0, y: 1170, w: 1080, text: 'पोखरा, नेपाल', size: 40, weight: 400, color: '#f5e6c8' })
+  ]})
+};
+
+const find = id => doc.layers.find(l => l.id === id);
+
+/* ---------- history & state ---------- */
+function snap() { hist.push(JSON.stringify(doc)); if (hist.length > 100) hist.shift(); fut = []; }
+function edit(key, fn) {
+  const now = Date.now();
+  if (key !== lastKey || now - lastT > 900) snap();
+  lastKey = key; lastT = now; fn();
+}
+function undo() { if (!hist.length) return; fut.push(JSON.stringify(doc)); doc = JSON.parse(hist.pop()); if (sel && !find(sel)) sel = null; render(); }
+function redo() { if (!fut.length) return; hist.push(JSON.stringify(doc)); doc = JSON.parse(fut.pop()); if (sel && !find(sel)) sel = null; render(); }
+function select(id) { sel = id; render(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) {} }
+
+function addLayer(l) { snap(); doc.layers.push(l); sel = l.id; render(); }
+function del() { 
+  if(!sel) return; snap(); 
+  doc.layers = doc.layers.filter(l => l.id !== sel); 
+  sel = null; render(); 
+}
+function dup() {
+  const l = find(sel); if (!l) return; snap();
+  const c = JSON.parse(JSON.stringify(l)); c.id = uid(); c.x += 30; c.y += 30; c.name += ' कपी';
+  doc.layers.push(c); sel = c.id; render();
+}
+function reorder(d) {
+  const i = doc.layers.findIndex(l => l.id === sel), j = i + d;
+  if (i < 0 || j < 0 || j >= doc.layers.length) return;
+  snap(); [doc.layers[i], doc.layers[j]] = [doc.layers[j], doc.layers[i]]; render();
+}
+function setProp(k, v) {
+  const l = find(sel); if (!l) return;
+  edit(sel + k, () => { l[k] = v; });
+  renderArtboard(); renderLayers(); save(); updateFloatBar(floatBarPinned);
+}
+
+/* ---------- files & Image Modal Logic ---------- */
+function readFile(f) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); }); }
+function loadImg(src) { 
+  return new Promise(res => { 
+    const i = new Image(); 
+    i.crossOrigin = 'anonymous'; 
+    i.onload = () => res(i); 
+    i.onerror = () => res(null); 
+    i.src = src; 
+  }); 
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;background:#e11d2e;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+async function handleSrcImport(src) {
+  const im = await loadImg(src);
+  if (!im) {
+    showToast(currentLang === 'ne' ? 'फोटो लोड गर्न सकिएन! लिंक वा फाइल जाँच गर्नुहोस्।' : 'Failed to load image!');
+    return;
+  }
+  
+  const targetId = pendingId;
+  
+  if (targetId) {
+    const l = find(targetId);
+    if (l) { 
+      snap(); 
+      l.src = src; 
+      l.rotation = 0;
+      l.flipX = false;
+      l.flipY = false;
+      sel = l.id; 
+      render(); 
+    }
+    closeImgModal();
+    return;
+  }
+  
+  const w = Math.min(600, im.width), h = Math.round(w * im.height / im.width);
+  snap();
+  const l = L('image', { name: 'फोटो ' + (doc.layers.length + 1), x: 120, y: 120, w, h, src });
+  doc.layers.push(l); sel = l.id; render();
+  closeImgModal();
+}
+
+async function addImages(files, x = 120, y = 120) {
+  let i = 0;
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    const src = await readFile(f);
+    if (pendingId && files.length === 1) {
+      await handleSrcImport(src);
+      return;
+    }
+    const im = await loadImg(src);
+    if (!im) continue;
+    const w = Math.min(600, im.width), h = Math.round(w * im.height / im.width);
+    snap();
+    const l = L('image', { name: f.name.slice(0, 24), x: x + i * 30, y: y + i * 30, w, h, src });
+    doc.layers.push(l); sel = l.id; i++;
+  }
+  render();
+}
+function addSlots(n) {
+  snap();
+  const cw = Math.round(doc.w / n);
+  for (let i = 0; i < n; i++)
+    doc.layers.push(L('image', { name: 'फोटो ' + (i + 1), x: i * cw, y: 0, w: cw, h: Math.round(doc.h * 0.667) }));
+  sel = null; render();
+}
+
+function openImgModal(id = null) {
+  pendingId = id;
+  $('#imgUrlInput').value = '';
+  $('#imgModal').classList.add('open');
+  switchImgTab('url'); // Reset to URL tab on open
+}
+function closeImgModal() {
+  $('#imgModal').classList.remove('open');
+  pendingId = null;
+}
+
+// Tab Switching Logic
+function switchImgTab(tabId) {
+  document.querySelectorAll('.img-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.img-tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.img-tab[data-tab="${tabId}"]`).classList.add('active');
+  document.querySelector(`#tab-${tabId}`).classList.add('active');
+  
+  if (tabId === 'paste') {
+    setTimeout(() => $('#imgPasteBox').focus(), 50);
+  }
+}
+
+document.querySelectorAll('.img-tab').forEach(tab => {
+  tab.onclick = () => switchImgTab(tab.dataset.tab);
+});
+
+$('#imgModalClose').onclick = closeImgModal;
+$('#imgModal').onclick = e => { if(e.target === $('#imgModal')) closeImgModal(); };
+
+$('#btnFetchUrl').onclick = () => {
+  const url = $('#imgUrlInput').value.trim();
+  if (url) handleSrcImport(url);
+};
+
+$('#btnChooseDevice').onclick = () => {
+  if (pendingId) $('#fileRep').click();
+  else $('#fileAdd').click();
+};
+
+// Clipboard Paste support in Modal & Global
+function handlePasteItems(items) {
+  for (const item of items) {
+    if (item.type.indexOf('image') !== -1) {
+      const blob = item.getAsFile();
+      if (blob) {
+        readFile(blob).then(src => handleSrcImport(src));
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+$('#imgPasteBox').addEventListener('paste', e => {
+  e.preventDefault();
+  if (e.clipboardData && e.clipboardData.items) {
+    handlePasteItems(e.clipboardData.items);
+  }
+});
+
+// Drag and drop for Paste Box
+const pasteBox = $('#imgPasteBox');
+pasteBox.addEventListener('dragover', e => { e.preventDefault(); pasteBox.classList.add('drag-over'); });
+pasteBox.addEventListener('dragleave', () => pasteBox.classList.remove('drag-over'));
+pasteBox.addEventListener('drop', e => {
+  e.preventDefault();
+  pasteBox.classList.remove('drag-over');
+  if (e.dataTransfer.files.length) {
+    const f = e.dataTransfer.files[0];
+    readFile(f).then(src => handleSrcImport(src));
+  }
+});
+
+function pickFor(id) { openImgModal(id); }
+
+/* ---------- Context Menu ---------- */
+function openCtxMenu(x, y, id) {
+  ctxLayerId = id;
+  if (id && sel !== id) { sel = id; render(); } 
+  
+  const menu = $('#ctxMenu');
+  menu.style.left = Math.min(x, window.innerWidth - 200) + 'px';
+  menu.style.top = Math.min(y, window.innerHeight - 250) + 'px';
+  menu.classList.add('open');
+
+  const l = find(id);
+  if (l) {
+    const dict = i18n[currentLang];
+    $('#ctxVis').innerHTML = `<span>${l.visible ? '👁' : '⊘'}</span> <span>${dict.ctx_vis}</span>`;
+    $('#ctxLock').innerHTML = `<span>${l.locked ? '🔒' : '🔓'}</span> <span>${dict.ctx_lock}</span>`;
+  }
+}
+function closeCtxMenu() { $('#ctxMenu').classList.remove('open'); }
+
+$('#ctxDup').onclick = () => { if(ctxLayerId){ dup(); } closeCtxMenu(); };
+$('#ctxDel').onclick = () => { if(ctxLayerId){ del(); } closeCtxMenu(); };
+$('#ctxUp').onclick = () => { if(ctxLayerId){ reorder(1); } closeCtxMenu(); };
+$('#ctxDn').onclick = () => { if(ctxLayerId){ reorder(-1); } closeCtxMenu(); };
+$('#ctxVis').onclick = () => {
+  if(ctxLayerId){ const l = find(ctxLayerId); snap(); l.visible = !l.visible; render(); }
+  closeCtxMenu();
+};
+$('#ctxLock').onclick = () => {
+  if(ctxLayerId){ const l = find(ctxLayerId); snap(); l.locked = !l.locked; render(); }
+  closeCtxMenu();
+};
+
+document.addEventListener('click', closeCtxMenu);
+$('#ctxMenu').onclick = e => e.stopPropagation();
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('#stage') || e.target.closest('#left')) {
+    e.preventDefault();
+    if (e.target.closest('#ab') || e.target.closest('.row')) return;
+    closeCtxMenu();
+  }
+});
+
+/* ---------- Floating Text Toolbar Logic ---------- */
+function updateFloatBar(forceShow = false) {
+  const bar = $('#floatTextBar');
+  const l = find(sel);
+  
+  if (!l || l.type !== 'text' || l.locked || (!floatBarPinned && !forceShow)) {
+    bar.classList.remove('open');
+    return;
+  }
+  
+  const el = $(`#ab [data-id="${sel}"]`);
+  if (!el) { bar.classList.remove('open'); return; }
+  
+  if(bar.parentElement.id !== 'wrap') {
+    $('#wrap').appendChild(bar);
+  }
+  
+  bar.style.left = (l.x + l.w / 2) + 'px';
+  bar.style.top = (l.y + el.offsetHeight + 10) + 'px';
+  bar.style.transform = `translate(-50%, 0) scale(${Math.max(0.6, 1/S)})`;
+  bar.classList.add('open');
+
+  $('#ftbFontLabel').textContent = l.font || 'Font';
+  $('#ftbFontLabel').style.fontFamily = `"${l.font}"`;
+  $('#ftbSizeVal').textContent = l.size;
+  $('#ftbBold').classList.toggle('active', l.weight >= 700);
+  $('#ftbItalic').classList.toggle('active', l.italic);
+  $('#ftbUnderline').classList.toggle('active', l.underline);
+  $('#ftbColor').value = l.color || '#000000';
+  $('#ftbBgColor').value = l.bg || '#ffffff';
+  
+  $('#ftbAlignL').classList.toggle('active', l.align === 'left');
+  $('#ftbAlignC').classList.toggle('active', l.align === 'center');
+  $('#ftbAlignR').classList.toggle('active', l.align === 'right');
+}
+
+$('#ftbFontBtn').onclick = e => { e.stopPropagation(); $('#ftbFontDd').classList.toggle('open'); };
+$('#ftbFontDd').onclick = e => e.stopPropagation();
+document.addEventListener('click', () => $('#ftbFontDd').classList.remove('open'));
+
+$('#ftbSizeUp').onclick = () => { const l = find(sel); if(l) setProp('size', l.size + 2); };
+$('#ftbSizeDown').onclick = () => { const l = find(sel); if(l) setProp('size', Math.max(8, l.size - 2)); };
+$('#ftbBold').onclick = () => { const l = find(sel); if(l) setProp('weight', l.weight >= 700 ? 400 : 700); };
+$('#ftbItalic').onclick = () => { const l = find(sel); if(l) setProp('italic', !l.italic); };
+$('#ftbUnderline').onclick = () => { const l = find(sel); if(l) setProp('underline', !l.underline); };
+
+$('#ftbAlignL').onclick = () => setProp('align', 'left');
+$('#ftbAlignC').onclick = () => setProp('align', 'center');
+$('#ftbAlignR').onclick = () => setProp('align', 'right');
+
+$('#ftbColor').oninput = e => setProp('color', e.target.value);
+$('#ftbBgColor').oninput = e => setProp('bg', e.target.value);
+$('#ftbClearBg').onclick = () => setProp('bg', '');
+
+$('#floatTextBar').addEventListener('pointerdown', e => e.stopPropagation());
+
+/* ---------- direct manipulation ---------- */
+function editText(id) {
+  const el = $('#ab').querySelector(`[data-id="${id}"]`); if (!el) return;
+  el.contentEditable = 'true'; el.focus();
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  el.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') el.blur(); };
+  el.onblur = () => {
+    el.contentEditable = 'false';
+    const l = find(id); if (!l) return;
+    const t = el.innerText;
+    if (t !== l.text) { snap(); l.text = t; render(); }
+  };
+}
+
+function startDrag(ev, l, mode) {
+  if (ev.button !== 0 || l.locked) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const now = Date.now();
+  const dbl = mode === 'move' && lastClick.id === l.id && now - lastClick.t < 400;
+  if (mode === 'move') lastClick = { id: l.id, t: now };
+  
+  if (dbl && l.type === 'text') {
+    floatBarPinned = true;
+    sel = l.id;
+    render();
+    updateFloatBar(true);
+    editText(l.id);
+    return;
+  }
+  
+  if (dbl && l.type === 'image') {
+    pickFor(l.id);
+    return;
+  }
+  
+  if (sel !== l.id) {
+    if (find(sel) && find(sel).type === 'text') floatBarPinned = false;
+    sel = l.id; 
+    render(); 
+  }
+  
+  const o = { x: l.x, y: l.y, w: l.w, h: l.h }, sx = ev.clientX, sy = ev.clientY;
+  snap();
+  const mv = e => {
+    const dx = (e.clientX - sx) / S, dy = (e.clientY - sy) / S;
+    if (mode === 'move') { l.x = Math.round(o.x + dx); l.y = Math.round(o.y + dy); }
+    else { l.w = Math.max(40, Math.round(o.w + dx)); if (l.type !== 'text') l.h = Math.max(40, Math.round(o.h + dy)); }
+    renderArtboard(); updateFloatBar(floatBarPinned); 
+  };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); render(); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up);
+}
+
+/* ---------- rendering ---------- */
+function render() { renderArtboard(); renderLayers(); renderProps(); fit(); updateFloatBar(floatBarPinned); save(); }
+
+function fit() {
+  const r = $('#stage').getBoundingClientRect();
+  S = Math.min((r.width - 40) / doc.w, (r.height - 40) / doc.h) * ZOOM;
+  const w = $('#wrap');
+  w.style.width = doc.w * S + 'px'; w.style.height = doc.h * S + 'px';
+  $('#ab').style.transform = `scale(${S})`;
+}
+function setZoom(z) {
+  ZOOM = Math.max(0.4, Math.min(3, z));
+  localStorage.setItem('chhabikar-zoom', ZOOM);
+  $('#zr').textContent = Math.round(ZOOM * 100) + '%';
+  fit(); updateFloatBar(floatBarPinned);
+}
+
+function renderArtboard() {
+  const ab = $('#ab');
+  ab.style.background = doc.bg; ab.style.width = doc.w + 'px'; ab.style.height = doc.h + 'px';
+  ab.innerHTML = '';
+  doc.layers.forEach(l => {
+    if (!l.visible) return;
+    const el = document.createElement('div');
+    el.className = 'el' + (l.id === sel ? ' sel' : '');
+    el.dataset.id = l.id;
+    const st = el.style;
+    st.left = l.x + 'px'; st.top = l.y + 'px'; st.width = l.w + 'px'; st.opacity = l.opacity;
+    
+    if (l.type === 'text') {
+      st.minHeight = '1em'; st.whiteSpace = 'pre-wrap'; 
+      st.fontFamily = ensureFontLoaded(l.font || 'Noto Sans Devanagari'); 
+      st.fontSize = l.size + 'px';
+      st.fontWeight = l.weight; 
+      st.fontStyle = l.italic ? 'italic' : 'normal';
+      st.textDecoration = l.underline ? 'underline' : 'none';
+      st.textTransform = l.uppercase ? 'uppercase' : 'none';
+      st.color = l.color; st.background = l.bg || 'none'; st.textAlign = l.align;
+      st.lineHeight = '1.25'; st.padding = l.bg ? '12px 22px' : '0'; st.borderRadius = l.bg ? '6px' : '0';
+      st.boxSizing = 'border-box';
+      el.textContent = l.text;
+    } else {
+      st.height = l.h + 'px';
+      if (l.type === 'image') {
+        st.overflow = 'hidden';
+        st.borderRadius = l.shape === 'circle' ? '50%' : l.shape === 'arch' ? `${l.w / 2}px ${l.w / 2}px 0 0` : l.radius + 'px';
+        
+        const rot = l.rotation || 0;
+        const scaleX = l.flipX ? -1 : 1;
+        const scaleY = l.flipY ? -1 : 1;
+        st.transform = `rotate(${rot}deg)`;
+        st.transformOrigin = 'center center';
+        
+        if (l.src) {
+          const img = document.createElement('img');
+          img.src = l.src;
+          img.style.cssText = `width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; transform: scale(${scaleX}, ${scaleY});`;
+          el.appendChild(img);
+        } else {
+          el.innerHTML = '<div class="ph">＋ फोटो<br><small>डबल-क्लिक</small></div>';
+        }
+      } else {
+        st.background = l.fill;
+        st.border = l.stroke ? `${l.strokeW}px solid ${l.stroke}` : 'none';
+        
+        if (l.type === 'ellipse') st.borderRadius = '50%';
+        else if (l.type === 'triangle') st.clipPath = 'polygon(50% 0%, 100% 100%, 0% 100%)';
+        else if (l.type === 'star') st.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+        else if (l.type === 'pentagon') st.clipPath = 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)';
+        else if (l.type === 'hexagon') st.clipPath = 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
+        else if (l.type === 'octagon') st.clipPath = 'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)';
+        else if (l.type === 'diamond') st.clipPath = 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)';
+        else if (l.type === 'heart') st.clipPath = 'polygon(50% 100%, 15% 55%, 15% 25%, 35% 10%, 50% 25%, 65% 10%, 85% 25%, 85% 55%)';
+        else if (l.type === 'cross') st.clipPath = 'polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%)';
+        else if (l.type === 'lightning') st.clipPath = 'polygon(60% 0%, 20% 60%, 45% 60%, 40% 100%, 80% 40%, 55% 40%)';
+        else if (l.type === 'chat') st.clipPath = 'polygon(0% 0%, 100% 0%, 100% 75%, 60% 75%, 40% 100%, 40% 75%, 0% 75%)';
+        else if (l.type === 'shield') st.clipPath = 'polygon(50% 0%, 100% 15%, 100% 50%, 50% 100%, 0% 50%, 0% 15%)';
+        else if (l.type === 'quote') st.clipPath = 'polygon(15% 35%, 40% 35%, 40% 65%, 15% 65%, 5% 45%, 15% 35%, 60% 35%, 85% 35%, 85% 65%, 60% 65%, 50% 45%, 60% 35%)';
+        else st.borderRadius = l.radius + 'px';
+      }
+    }
+    el.addEventListener('pointerdown', ev => { if (!el.isContentEditable) startDrag(ev, l, 'move'); });
+    
+    el.addEventListener('contextmenu', e => {
+      e.preventDefault(); e.stopPropagation();
+      openCtxMenu(e.clientX, e.clientY, l.id);
+    });
+
+    if (l.id === sel && !l.locked && !el.isContentEditable) {
+      const h = document.createElement('div'); h.className = 'rz';
+      h.addEventListener('pointerdown', ev => startDrag(ev, l, 'resize'));
+      el.appendChild(h);
+    }
+    ab.appendChild(el);
+  });
+}
+
+function renderLayers() {
+  const box = $('#layers'); box.innerHTML = '';
+  const ic = { text: 'T', rect: '▭', ellipse: '◯', image: '🖼', triangle: '△', star: '★', pentagon: '⬠', hexagon: '⬡', octagon: '⯃', diamond: '◇', heart: '♥', cross: '✚', lightning: '⚡', chat: '💬', shield: '🛡', quote: '❞' };
+  
+  doc.layers.slice().reverse().forEach(l => {
+    const r = document.createElement('div');
+    r.className = 'row' + (l.id === sel ? ' on' : '');
+    r.draggable = true;
+    r.dataset.id = l.id;
+    
+    r.innerHTML = `
+      <span class="drag-handle">⠿</span>
+      <span class="ic">${ic[l.type] || '▢'}</span>
+      <span class="nm"></span>
+      <button class="btn-icon" data-a="v">${l.visible ? '👁' : '⊘'}</button>
+      <button class="btn-icon" data-a="l">${l.locked ? '🔒' : '🔓'}</button>
+    `;
+    r.querySelector('.nm').textContent = l.name;
+    
+    r.onclick = e => {
+      const a = e.target.dataset.a;
+      if (a === 'v') { snap(); l.visible = !l.visible; render(); }
+      else if (a === 'l') { snap(); l.locked = !l.locked; render(); }
+      else { 
+        if (find(sel) && find(sel).type === 'text' && sel !== l.id) floatBarPinned = false;
+        select(l.id); 
+      }
+    };
+
+    r.oncontextmenu = e => {
+      e.preventDefault(); e.stopPropagation();
+      openCtxMenu(e.clientX, e.clientY, l.id);
+    };
+
+    r.ondragstart = e => {
+      e.dataTransfer.setData('text/plain', l.id);
+      e.dataTransfer.effectAllowed = 'move';
+      r.classList.add('dragging');
+    };
+    r.ondragend = e => {
+      r.classList.remove('dragging');
+      document.querySelectorAll('.row').forEach(el => el.classList.remove('drag-over'));
+    };
+    r.ondragover = e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      r.classList.add('drag-over');
+    };
+    r.ondragleave = e => {
+      r.classList.remove('drag-over');
+    };
+    r.ondrop = e => {
+      e.preventDefault(); e.stopPropagation();
+      r.classList.remove('drag-over');
+      const draggedId = e.dataTransfer.getData('text/plain');
+      if (draggedId && draggedId !== l.id) {
+        const dragIdx = doc.layers.findIndex(x => x.id === draggedId);
+        const dropIdx = doc.layers.findIndex(x => x.id === l.id);
+        
+        snap();
+        const [draggedItem] = doc.layers.splice(dragIdx, 1);
+        doc.layers.splice(dropIdx, 0, draggedItem);
+        
+        sel = draggedItem.id;
+        render();
+      }
+    };
+
+    box.appendChild(r);
+  });
+}
+
+function renderProps() {
+  const p = $('#props'), l = find(sel);
+  const dict = i18n[currentLang];
+  
+  if (!l) {
+    p.innerHTML = `<h4>${currentLang === 'ne' ? 'आर्टबोर्ड' : 'Artboard'}</h4>
+      <div class="f">
+        <label class="full">${currentLang === 'ne' ? 'साइज' : 'Size'}
+          <select id="sz">
+            <option value="1080x1350">1080×1350 Portrait</option>
+            <option value="1080x1080">1080×1080 Square</option>
+            <option value="1080x1920">1080×1920 Story</option>
+            <option value="1280x720">1280×720 YouTube Thumbnail</option>
+            <option value="1200x630">1200×630 Landscape</option>
+            <option value="custom">${currentLang === 'ne' ? 'कस्टम साइज...' : 'Custom Size...'}</option>
+          </select>
+        </label>
+        <div id="customSizeWrap" class="full" style="display:none; grid-template-columns:1fr 1fr; gap:10px;">
+          <label>${currentLang === 'ne' ? 'चौडाइ' : 'Width'}<input type="number" id="cw" value="${doc.w}"></label>
+          <label>${currentLang === 'ne' ? 'उचाइ' : 'Height'}<input type="number" id="ch" value="${doc.h}"></label>
+        </div>
+        <label class="full">${currentLang === 'ne' ? 'पृष्ठभूमि' : 'Background'}<input data-bg type="text" value="${esc(doc.bg)}"></label>
+      </div>
+      <div class="hint"><p>${currentLang === 'ne' ? 'लेयर चयन गर्न बायाँ लेयर सूचीमा क्लिक गर्नुहोस् वा क्यानभासमा क्लिक गर्नुहोस्।' : 'Click on a layer in the left list or on the canvas to select it.'}</p></div>`;
+
+    const szSel = $('#sz');
+    const customWrap = $('#customSizeWrap');
+    const cwInp = $('#cw');
+    const chInp = $('#ch');
+
+    const currentSizeStr = doc.w + 'x' + doc.h;
+    let foundPreset = false;
+    Array.from(szSel.options).forEach(opt => {
+      if (opt.value === currentSizeStr) {
+        szSel.value = currentSizeStr;
+        foundPreset = true;
+      }
+    });
+    if (!foundPreset) {
+      szSel.value = 'custom';
+      customWrap.style.display = 'grid';
+    }
+
+    szSel.onchange = e => {
+      if (e.target.value === 'custom') {
+        customWrap.style.display = 'grid';
+      } else {
+        customWrap.style.display = 'none';
+        const [w, h] = e.target.value.split('x').map(Number);
+        snap(); doc.w = w; doc.h = h; render();
+      }
+    };
+
+    const applyCustom = () => {
+      const w = parseInt(cwInp.value);
+      const h = parseInt(chInp.value);
+      if (w > 0 && h > 0) {
+        snap(); doc.w = w; doc.h = h; render();
+      }
+    };
+    cwInp.onchange = applyCustom;
+    chInp.onchange = applyCustom;
+
+    p.querySelector('[data-bg]').oninput = e => { edit('bg', () => { doc.bg = e.target.value; }); renderArtboard(); save(); };
+    return;
+  }
+  
+  const f = (lab, k, type = 'text', extra = '') => `<label>${lab}<input data-k="${k}" type="${type}" value="${esc(l[k])}" ${extra}></label>`;
+  let h = `<h4>${l.name}</h4><div class="f">${f(currentLang === 'ne' ? 'नाम' : 'Name', 'name')}${f('X', 'x', 'number')}${f('Y', 'y', 'number')}${f(currentLang === 'ne' ? 'चौडाइ' : 'Width', 'w', 'number')}${l.type !== 'text' ? f(currentLang === 'ne' ? 'उचाइ' : 'Height', 'h', 'number') : ''}${f(currentLang === 'ne' ? 'पारदर्शिता' : 'Opacity', 'opacity', 'number', 'step="0.05" min="0" max="1"')}</div>`;
+  
+  if (l.type === 'text') {
+    h += `<h4>${currentLang === 'ne' ? 'पाठ' : 'Text'}</h4><div class="f">
+      <label class="full">${currentLang === 'ne' ? 'सामग्री' : 'Content'}<textarea data-k="text">${esc(l.text)}</textarea></label>
+      
+      <label class="full">${dict.font}<select data-k="font">
+        ${FONT_LIST.map(font => `<option value="${font}" style="font-family: '${font}'">${font}</option>`).join('')}
+      </select></label>
+
+      ${f(currentLang === 'ne' ? 'साइज' : 'Size', 'size', 'number')}
+      <label>${currentLang === 'ne' ? 'वजन' : 'Weight'}<select data-k="weight" data-n><option value="400">${currentLang === 'ne' ? 'सामान्य' : 'Normal'}</option><option value="700">${currentLang === 'ne' ? 'मोटो' : 'Bold'}</option><option value="800">${currentLang === 'ne' ? 'धेरै मोटो' : 'Extra Bold'}</option></select></label>
+      <label>${currentLang === 'ne' ? 'पङ्क्ति' : 'Align'}<select data-k="align"><option value="left">${currentLang === 'ne' ? 'बायाँ' : 'Left'}</option><option value="center">${currentLang === 'ne' ? 'बिचमा' : 'Center'}</option><option value="right">${currentLang === 'ne' ? 'दायाँ' : 'Right'}</option></select></label>
+      ${f(currentLang === 'ne' ? 'रङ' : 'Color', 'color', 'color')}
+      ${f(currentLang === 'ne' ? 'पृष्ठभूमि' : 'Background', 'bg', 'text', 'placeholder="#hex"')}</div>`;
+  }
+  if (l.type === 'rect' || l.type === 'ellipse' || l.type === 'triangle' || l.type === 'star' || l.type === 'pentagon' || l.type === 'hexagon' || l.type === 'octagon' || l.type === 'diamond' || l.type === 'heart' || l.type === 'cross' || l.type === 'lightning' || l.type === 'chat' || l.type === 'shield' || l.type === 'quote') {
+    h += `<h4>${currentLang === 'ne' ? 'स्टाइल' : 'Style'}</h4><div class="f">${f(currentLang === 'ne' ? 'भरण' : 'Fill', 'fill')}${f(currentLang === 'ne' ? 'किनारा' : 'Stroke', 'stroke', 'text', 'placeholder="#hex"')}${f(currentLang === 'ne' ? 'किनारा मोटाई' : 'Stroke Width', 'strokeW', 'number')}${l.type === 'rect' ? f(currentLang === 'ne' ? 'कुना गोलाइ' : 'Corner Radius', 'radius', 'number') : ''}</div>`;
+  }
+  if (l.type === 'image') {
+    h += `<h4>${currentLang === 'ne' ? 'फोटो' : 'Image'}</h4>
+      <div class="f">
+        <label class="full">${currentLang === 'ne' ? 'आकार' : 'Shape'}
+          <select data-k="shape">
+            <option value="box">${currentLang === 'ne' ? 'आयत' : 'Box'}</option>
+            <option value="circle">${currentLang === 'ne' ? 'गोलो' : 'Circle'}</option>
+            <option value="arch">${currentLang === 'ne' ? 'आर्च' : 'Arch'}</option>
+          </select>
+        </label>
+        ${f(currentLang === 'ne' ? 'कुना गोलाइ' : 'Corner Radius', 'radius', 'number')}
+        ${f(currentLang === 'ne' ? 'घुमाउने कोण' : 'Rotation (°)', 'rotation', 'number', 'step="1" min="-180" max="180"')}
+      </div>
+      
+      <h4>${currentLang === 'ne' ? 'रूपान्तरण' : 'Transform'}</h4>
+      <div class="transform-row">
+        <button class="transform-btn${l.flipX ? ' active' : ''}" data-act="flipX" title="Flip Horizontal">↔ ${currentLang === 'ne' ? 'फ्लिप' : 'Flip H'}</button>
+        <button class="transform-btn${l.flipY ? ' active' : ''}" data-act="flipY" title="Flip Vertical">↕ ${currentLang === 'ne' ? 'फ्लिप' : 'Flip V'}</button>
+      </div>
+      <div class="transform-row">
+        <button class="transform-btn" data-act="rotL" title="Rotate Left 90°">↺ 90°</button>
+        <button class="transform-btn" data-act="rotR" title="Rotate Right 90°">↻ 90°</button>
+        <button class="transform-btn" data-act="rotReset" title="Reset Rotation">⟲ ${currentLang === 'ne' ? 'रिसेट' : 'Reset'}</button>
+      </div>
+      
+      <button id="rep" class="full" style="width:100%;margin-top:8px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">${currentLang === 'ne' ? 'फोटो बदल्नुहोस्' : 'Change Photo'}</button>`;
+  }
+  h += `<div class="acts"><button id="dup">${currentLang === 'ne' ? 'डुप्लिकेट' : 'Duplicate'}</button><button id="del">${currentLang === 'ne' ? 'मेटाउनुहोस्' : 'Delete'}</button><button id="up">▲</button><button id="dn">▼</button><button id="lk">${l.locked ? (currentLang === 'ne' ? '🔓 अनलक' : '🔓 Unlock') : (currentLang === 'ne' ? '🔒 लक' : '🔒 Lock')}</button></div>`;
+  p.innerHTML = h;
+  p.querySelectorAll('select[data-k]').forEach(s => s.value = l[s.dataset.k]);
+  p.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => {
+    const numeric = el.type === 'number' || el.dataset.n !== undefined;
+    setProp(el.dataset.k, numeric ? +el.value : el.value);
+  }));
+  $('#dup').onclick = dup;
+  $('#del').onclick = del;
+  $('#up').onclick = () => reorder(1);
+  $('#dn').onclick = () => reorder(-1);
+  $('#lk').onclick = () => { snap(); l.locked = !l.locked; render(); };
+  const rep = $('#rep'); if (rep) rep.onclick = () => pickFor(l.id);
+  
+  p.querySelectorAll('[data-act]').forEach(btn => {
+    btn.onclick = () => {
+      const act = btn.dataset.act;
+      snap();
+      if (act === 'flipX') l.flipX = !l.flipX;
+      else if (act === 'flipY') l.flipY = !l.flipY;
+      else if (act === 'rotL') l.rotation = ((l.rotation || 0) - 90) % 360;
+      else if (act === 'rotR') l.rotation = ((l.rotation || 0) + 90) % 360;
+      else if (act === 'rotReset') { l.rotation = 0; l.flipX = false; l.flipY = false; }
+      render();
+    };
+  });
+}
+
+/* ---------- toolbar actions ---------- */
+$('#bText').onclick = () => addLayer(L('text', { name: 'Text', x: 240, y: 560, w: 600, text: 'New Text', size: 60, color: '#ffffff' }));
+$('#bBox').onclick = () => addLayer(L('text', { name: 'Box', x: 240, y: 560, w: 600, text: 'New Headline', size: 56, weight: 800, bg: '#e11d2e', color: '#ffffff' }));
+$('#bImg').onclick = () => openImgModal();
+
+$('#shapeBtn').onclick = e => { e.stopPropagation(); $('#shapePop').classList.toggle('open'); };
+$('#shapePop').onclick = e => e.stopPropagation();
+document.addEventListener('click', () => $('#shapePop').classList.remove('open'));
+
+document.querySelectorAll('.s-opt').forEach(btn => {
+  btn.onclick = () => {
+    const shapeType = btn.dataset.shape;
+    const shapeName = btn.getAttribute('data-name'); 
+    const radius = btn.dataset.radius ? +btn.dataset.radius : 0;
+    
+    let defaultFill = '#e11d2e';
+    if (shapeType === 'ellipse') defaultFill = '#f5c542';
+    if (shapeType === 'triangle') defaultFill = '#3b82f6';
+    if (shapeType === 'star') defaultFill = '#f97316';
+    if (shapeType === 'heart') defaultFill = '#ec4899';
+
+    addLayer(L(shapeType, { name: shapeName, x: 340, y: 540, w: 300, h: 300, fill: defaultFill, radius: radius }));
+    $('#shapePop').classList.remove('open');
+  };
+});
+
+document.querySelectorAll('[data-slots]').forEach(b => b.onclick = () => addSlots(+b.dataset.slots));
+$('#layBtn').onclick = e => { e.stopPropagation(); $('#pop').classList.toggle('open'); };
+$('#pop').onclick = e => e.stopPropagation();
+document.addEventListener('click', () => $('#pop').classList.remove('open'));
+document.querySelectorAll('[data-lay]').forEach(b => b.onclick = e => { e.stopPropagation(); addSlots(+b.dataset.lay); $('#pop').classList.remove('open'); });
+$('#undo').onclick = undo;
+$('#redo').onclick = redo;
+$('#tpl').onchange = e => { const k = e.target.value; e.target.value = ''; if (!k) return; snap(); doc = T[k](); sel = null; floatBarPinned = false; render(); };
+$('#zi').onclick = () => setZoom(ZOOM + 0.15);
+$('#zo').onclick = () => setZoom(ZOOM - 0.15);
+$('#zr').onclick = () => setZoom(1.2);
+
+function paintTheme() {
+  const dark = document.body.classList.contains('dark');
+  $('#lt').innerHTML = dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span data-i18n="theme">'+(currentLang==='ne'?'थिम':'Theme')+'</span>' : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="theme">'+(currentLang==='ne'?'थिम':'Theme')+'</span>';
+}
+$('#lt').onclick = () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('chhabikar-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  paintTheme();
+};
+
+$('#langToggle').onclick = () => {
+  applyLanguage(currentLang === 'ne' ? 'en' : 'ne');
+  paintTheme();
+};
+
+$('#exp').onclick = exportPNG;
+$('#tplBtn').onclick = e => { e.stopPropagation(); $('#tplPop').classList.toggle('open'); };
+$('#tplPop').onclick = e => e.stopPropagation();
+document.addEventListener('click', () => $('#tplPop').classList.remove('open'));
+document.querySelectorAll('[data-tpl]').forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  $('#tplPop').classList.remove('open');
+  snap(); doc = T[b.dataset.tpl](); sel = null; floatBarPinned = false; render();
+});
+$('#fileAdd').onchange = e => { addImages([...e.target.files]); e.target.value = ''; };
+$('#fileRep').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const src = await readFile(f); 
+  handleSrcImport(src);
+};
+
+/* ---------- canvas interactions ---------- */
+const stage = $('#stage');
+$('#ab').addEventListener('pointerdown', e => { 
+  if (e.target === $('#ab')) { 
+    sel = null; 
+    floatBarPinned = false;
+    render(); 
+  } 
+});
+stage.addEventListener('dragover', e => e.preventDefault());
+stage.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) addImages(e.dataTransfer.files, 120, 120); });
+stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(ZOOM * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
+
+window.addEventListener('paste', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.target.isContentEditable) return;
+  if (e.clipboardData && e.clipboardData.items) {
+    handlePasteItems(e.clipboardData.items);
+  }
+});
+
+window.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.target.isContentEditable) return;
+  const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (ctrl && k === 'z') { e.shiftKey ? redo() : undo(); e.preventDefault(); }
+  else if (ctrl && k === 'y') { redo(); e.preventDefault(); }
+  else if (ctrl && k === 'd' && sel) { dup(); e.preventDefault(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { del(); e.preventDefault(); }
+  else if (e.key === 'Escape') { 
+    if($('#imgModal').classList.contains('open')) closeImgModal();
+    else { 
+      sel = null; 
+      floatBarPinned = false;
+      render(); 
+    }
+  }
+  else if (sel && e.key.startsWith('Arrow')) {
+    const l = find(sel); if (!l || l.locked) return;
+    const d = e.shiftKey ? 10 : 1;
+    const dx = e.key === 'ArrowLeft' ? -d : e.key === 'ArrowRight' ? d : 0;
+    const dy = e.key === 'ArrowUp' ? -d : e.key === 'ArrowDown' ? d : 0;
+    edit('nudge' + sel, () => { l.x += dx; l.y += dy; });
+    renderArtboard(); renderProps(); save(); updateFloatBar(floatBarPinned); e.preventDefault();
+  }
+});
+
+/* ---------- PNG export ---------- */
+function wrapG(g, p, maxW) {
+  if (!p.trim()) return [''];
+  const out = []; let cur = '';
+  for (const w of p.split(' ')) {
+    const t = cur ? cur + ' ' + w : w;
+    if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+  }
+  out.push(cur); return out;
+}
+function coverDraw(g, im, x, y, w, h) {
+  const s = Math.max(w / im.width, h / im.height), sw = w / s, sh = h / s;
+  g.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h);
+}
+function shapePath(g, l) {
+  const { x, y, w, h } = l; g.beginPath();
+  const cx = x + w/2, cy = y + h/2;
+  
+  if (l.type === 'ellipse' || (l.type === 'image' && l.shape === 'circle')) {
+    g.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2);
+  } else if (l.type === 'image' && l.shape === 'arch') {
+    const r = w / 2; g.moveTo(x, y + h); g.lineTo(x, y + r); g.arc(x + r, y + r, r, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath();
+  } else if (l.type === 'triangle') {
+    g.moveTo(cx, y); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath();
+  } else if (l.type === 'star') {
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? w/2 : w/4;
+      const angle = (i * Math.PI) / 5 - Math.PI/2;
+      const px = cx + Math.cos(angle) * r;
+      const py = cy + Math.sin(angle) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'pentagon') {
+    for (let i = 0; i < 5; i++) {
+      const angle = (i * Math.PI * 2) / 5 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'hexagon') {
+    for (let i = 0; i < 6; i++) {
+      const angle = (i * Math.PI * 2) / 6 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'octagon') {
+    for (let i = 0; i < 8; i++) {
+      const angle = (i * Math.PI * 2) / 8 - Math.PI/2;
+      const px = cx + Math.cos(angle) * w/2;
+      const py = cy + Math.sin(angle) * h/2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+  } else if (l.type === 'diamond') {
+    g.moveTo(cx, y); g.lineTo(x + w, cy); g.lineTo(cx, y + h); g.lineTo(x, cy); g.closePath();
+  } else if (l.type === 'heart') {
+    g.moveTo(cx, y + h*0.9);
+    g.bezierCurveTo(x - w*0.2, y + h*0.4, x + w*0.2, y - h*0.2, cx, y + h*0.3);
+    g.bezierCurveTo(x + w*0.8, y - h*0.2, x + w*1.2, y + h*0.4, cx, y + h*0.9);
+    g.closePath();
+  } else if (l.type === 'cross') {
+    g.moveTo(x + w*0.35, y); g.lineTo(x + w*0.65, y); g.lineTo(x + w*0.65, y + h*0.35); g.lineTo(x + w, y + h*0.35);
+    g.lineTo(x + w, y + h*0.65); g.lineTo(x + w*0.65, y + h*0.65); g.lineTo(x + w*0.65, y + h); g.lineTo(x + w*0.35, y + h);
+    g.lineTo(x + w*0.35, y + h*0.65); g.lineTo(x, y + h*0.65); g.lineTo(x, y + h*0.35); g.lineTo(x + w*0.35, y + h*0.35);
+    g.closePath();
+  } else if (l.type === 'lightning') {
+    g.moveTo(x + w*0.6, y); g.lineTo(x + w*0.2, y + h*0.6); g.lineTo(x + w*0.45, y + h*0.6); g.lineTo(x + w*0.4, y + h);
+    g.lineTo(x + w*0.8, y + h*0.4); g.lineTo(x + w*0.55, y + h*0.4); g.closePath();
+  } else if (l.type === 'chat') {
+    g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h*0.75); g.lineTo(x + w*0.6, y + h*0.75);
+    g.lineTo(x + w*0.4, y + h); g.lineTo(x + w*0.4, y + h*0.75); g.lineTo(x, y + h*0.75); g.closePath();
+  } else if (l.type === 'shield') {
+    g.moveTo(cx, y); g.lineTo(x + w, y + h*0.15); g.lineTo(x + w, y + h*0.5); g.lineTo(cx, y + h);
+    g.lineTo(x, y + h*0.5); g.lineTo(x, y + h*0.15); g.closePath();
+  } else if (l.type === 'quote') {
+    g.moveTo(x + w*0.15, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.35); g.lineTo(x + w*0.4, y + h*0.65); g.lineTo(x + w*0.15, y + h*0.65);
+    g.lineTo(x + w*0.05, y + h*0.45); g.closePath();
+    g.moveTo(x + w*0.6, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.35); g.lineTo(x + w*0.85, y + h*0.65); g.lineTo(x + w*0.6, y + h*0.65);
+    g.lineTo(x + w*0.5, y + h*0.45); g.closePath();
+  } else {
+    const r = Math.min(l.radius || 0, w / 2, h / 2);
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+}
+
+async function exportPNG() {
+  await document.fonts.ready;
+  const c = document.createElement('canvas'); c.width = doc.w; c.height = doc.h;
+  const g = c.getContext('2d');
+  g.fillStyle = doc.bg; g.fillRect(0, 0, doc.w, doc.h);
+  const imgs = await Promise.all(doc.layers.map(l => l.src && l.type === 'image' ? loadImg(l.src) : null));
+  doc.layers.forEach((l, i) => {
+    if (!l.visible) return;
+    g.save(); g.globalAlpha = l.opacity;
+    if (l.type === 'text') {
+      g.font = `${l.italic ? 'italic ' : ''}${l.weight} ${l.size}px ${ensureFontLoaded(l.font || 'Noto Sans Devanagari')}`;
+      const pad = l.bg ? 22 : 0, vp = l.bg ? 12 : 0, lh = l.size * 1.25;
+      const lines = []; 
+      const textToDraw = l.uppercase ? (l.text||'').toUpperCase() : (l.text||'');
+      textToDraw.split('\n').forEach(p => lines.push(...wrapG(g, p, l.w - 2 * pad)));
+      
+      if (l.bg) { g.fillStyle = l.bg; g.fillRect(l.x, l.y, l.w, lines.length * lh + 2 * vp); }
+      g.fillStyle = l.color; g.textBaseline = 'top';
+      g.textAlign = l.align === 'left' ? 'left' : l.align === 'right' ? 'right' : 'center';
+      const ax = l.align === 'left' ? l.x + pad : l.align === 'right' ? l.x + l.w - pad : l.x + l.w / 2;
+      
+      lines.forEach((t, n) => {
+        g.fillText(t, ax, l.y + vp + n * lh);
+        if(l.underline) {
+          const metrics = g.measureText(t);
+          let sx = ax;
+          if(l.align === 'center') sx -= metrics.width/2;
+          if(l.align === 'right') sx -= metrics.width;
+          g.beginPath();
+          g.moveTo(sx, l.y + vp + n * lh + l.size * 1.1);
+          g.lineTo(sx + metrics.width, l.y + vp + n * lh + l.size * 1.1);
+          g.strokeStyle = l.color;
+          g.lineWidth = Math.max(1, l.size * 0.05);
+          g.stroke();
+        }
+      });
+    } else {
+      if (l.type === 'image' && (l.rotation || l.flipX || l.flipY)) {
+        g.save();
+        g.translate(l.x + l.w/2, l.y + l.h/2);
+        g.rotate((l.rotation || 0) * Math.PI / 180);
+        g.scale(l.flipX ? -1 : 1, l.flipY ? -1 : 1);
+        g.translate(-(l.x + l.w/2), -(l.y + l.h/2));
+        shapePath(g, l);
+        g.clip();
+        if (imgs[i]) coverDraw(g, imgs[i], l.x, l.y, l.w, l.h);
+        else { g.fillStyle = '#3a3f4b'; g.fillRect(l.x, l.y, l.w, l.h); }
+        g.restore();
+      } else {
+        shapePath(g, l);
+        if (l.type === 'image') {
+          g.clip();
+          if (imgs[i]) coverDraw(g, imgs[i], l.x, l.y, l.w, l.h);
+          else { g.fillStyle = '#3a3f4b'; g.fillRect(l.x, l.y, l.w, l.h); }
+        } else {
+          if (l.fill && l.fill !== 'transparent') { g.fillStyle = l.fill; g.fill(); }
+          if (l.stroke) { g.strokeStyle = l.stroke; g.lineWidth = l.strokeW; g.stroke(); }
+        }
+      }
+    }
+    g.restore();
+  });
+  const a = document.createElement('a');
+  a.download = 'chhabikar-' + Date.now() + '.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+/* ---------- init ---------- */
+(function init() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) { doc = JSON.parse(saved); }
+  } catch (e) {}
+  if (!doc || !doc.layers) doc = T.news();
+  
+  const savedTheme = localStorage.getItem('chhabikar-theme');
+  if (savedTheme === 'dark') document.body.classList.add('dark');
+  
+  const savedZoom = localStorage.getItem('chhabikar-zoom');
+  if (savedZoom) ZOOM = parseFloat(savedZoom);
+  $('#zr').textContent = Math.round(ZOOM * 100) + '%';
+  
+  const savedLang = localStorage.getItem('chhabikar-lang');
+  if (savedLang) currentLang = savedLang;
+  
+  applyLanguage(currentLang);
+  paintTheme();
+  render();
+})();
+</script>
+</body>
+</html>
