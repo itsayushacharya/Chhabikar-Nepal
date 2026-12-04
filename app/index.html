@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>छविकार Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepali-Post-Photo-Maker/refs/heads/main/assets/images/favicon.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepal/refs/heads/main/assets/images/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Inter:wght@400;700;900&family=Roboto:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&family=Oswald:wght@400;700&family=Merriweather:wght@400;700&family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&family=Pacifico&family=Lobster&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -16,8 +16,8 @@
   --stage:#e5e7eb; --float-bg:#ffffff; --float-border:#e5e7eb; --float-shadow:0 4px 20px rgba(0,0,0,0.06);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --nav-h: 64px;
-  --app-bar-h: 56px;
+  --nav-h: 54px;
+  --app-bar-h: 48px;
 }
 body.dark{
   --bg:#111827; --panel:#1f2937; --line:#374151; --txt:#f9fafb; --mut:#9ca3af; 
@@ -27,48 +27,44 @@ body.dark{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none}
 body{
-  font-family:"Noto Sans Devanagari",system-ui,sans-serif; font-size:13px; color:var(--txt);
+  font-family:"Noto Sans Devanagari",system-ui,sans-serif; font-size:12px; color:var(--txt);
   background:var(--bg); overflow:hidden; position:fixed; inset:0;
   display:flex; flex-direction:column;
   padding-top:var(--safe-top); padding-bottom:var(--safe-bottom);
 }
 
-/* ═══════════════════════════════════════════
-   APP BAR (top)
-   ═══════════════════════════════════════════ */
+/* ═══ APP BAR ═══ */
 .app-bar{
   height:var(--app-bar-h); flex-shrink:0;
   display:flex; align-items:center; justify-content:space-between;
-  padding:0 16px; gap:8px;
+  padding:0 10px; gap:6px;
   background:var(--panel); border-bottom:1px solid var(--line);
   z-index:100;
 }
-.app-bar-left{display:flex; align-items:center; gap:10px; min-width:0}
-.app-title{font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.app-bar-right{display:flex; align-items:center; gap:4px; flex-shrink:0}
+.app-bar-left{display:flex; align-items:center; gap:8px; min-width:0}
+.app-logo{height:32px; width:auto; border-radius:4px; object-fit:contain; flex-shrink:0}
+.app-bar-right{display:flex; align-items:center; gap:2px; flex-shrink:0}
 .icon-btn{
-  width:40px; height:40px; border-radius:50%; border:none; background:transparent;
+  width:34px; height:34px; border-radius:50%; border:none; background:transparent;
   color:var(--txt); display:flex; align-items:center; justify-content:center;
   cursor:pointer; transition:background .15s;
 }
 .icon-btn:active{background:var(--hov)}
-.icon-btn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.icon-btn svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .btn-export-sm{
-  height:36px; padding:0 16px; border-radius:100px; border:none;
-  background:var(--brand); color:#fff; font-weight:700; font-size:12px;
-  display:flex; align-items:center; gap:5px; cursor:pointer;
+  height:30px; padding:0 12px; border-radius:100px; border:none;
+  background:var(--brand); color:#fff; font-weight:700; font-size:11px;
+  display:flex; align-items:center; gap:4px; cursor:pointer;
   font-family:inherit;
 }
-.btn-export-sm svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2.5}
+.btn-export-sm svg{width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2.5}
 
-/* ═══════════════════════════════════════════
-   STAGE (main canvas area)
-   ═══════════════════════════════════════════ */
+/* ═══ STAGE ═══ */
 #stage{
   flex:1; position:relative; overflow:auto;
   background-color:var(--stage);
   background-image:radial-gradient(var(--line) 1px,transparent 1px);
-  background-size:18px 18px;
+  background-size:16px 16px;
   display:flex; touch-action:pan-x pan-y;
   -webkit-overflow-scrolling:touch;
 }
@@ -77,36 +73,32 @@ body{
 .el{position:absolute; box-sizing:border-box; cursor:move; user-select:none; touch-action:none}
 .el.sel{outline:2px solid var(--acc)}
 .el img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
-.ph{width:100%; height:100%; display:grid; place-items:center; background:#3a3f4b; color:#d0d5e0; font-size:16px; text-align:center; padding:8px}
-.ph small{font-size:10px}
-.rz{position:absolute; right:-8px; bottom:-8px; width:20px; height:20px; background:#fff; border:2px solid var(--acc); border-radius:50%; cursor:nwse-resize; touch-action:none}
+.ph{width:100%; height:100%; display:grid; place-items:center; background:#3a3f4b; color:#d0d5e0; font-size:14px; text-align:center; padding:6px}
+.ph small{font-size:9px}
+.rz{position:absolute; right:-7px; bottom:-7px; width:18px; height:18px; background:#fff; border:2px solid var(--acc); border-radius:50%; cursor:nwse-resize; touch-action:none}
 
-/* ═══════════════════════════════════════════
-   BOTTOM NAVIGATION
-   ═══════════════════════════════════════════ */
+/* ═══ BOTTOM NAVIGATION ═══ */
 .bottom-nav{
   height:var(--nav-h); flex-shrink:0;
   display:flex; align-items:center; justify-content:space-around;
   background:var(--panel); border-top:1px solid var(--line);
-  padding:0 4px; z-index:100;
+  padding:0 2px; z-index:100;
 }
 .nav-btn{
   flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:3px; height:100%; border:none; background:transparent; color:var(--mut);
-  cursor:pointer; transition:color .15s; padding:4px 0; position:relative;
+  gap:2px; height:100%; border:none; background:transparent; color:var(--mut);
+  cursor:pointer; transition:color .15s; padding:2px 0; position:relative;
 }
 .nav-btn.active{color:var(--acc)}
-.nav-btn svg{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.nav-btn span{font-size:10px; font-weight:600; white-space:nowrap}
+.nav-btn svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.nav-btn span{font-size:9px; font-weight:600; white-space:nowrap}
 .nav-btn.active::after{
   content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:32px; height:3px; background:var(--acc); border-radius:0 0 3px 3px;
+  width:28px; height:2.5px; background:var(--acc); border-radius:0 0 3px 3px;
 }
 .nav-btn:active{background:var(--hov)}
 
-/* ═══════════════════════════════════════════
-   BOTTOM SHEETS (slide-up panels)
-   ═══════════════════════════════════════════ */
+/* ═══ BOTTOM SHEETS ═══ */
 .sheet-overlay{
   position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:500;
   opacity:0; pointer-events:none; transition:opacity .25s;
@@ -114,186 +106,175 @@ body{
 .sheet-overlay.open{opacity:1; pointer-events:auto}
 .sheet{
   position:fixed; left:0; right:0; bottom:0; z-index:600;
-  background:var(--panel); border-radius:20px 20px 0 0;
+  background:var(--panel); border-radius:18px 18px 0 0;
   box-shadow:0 -8px 40px rgba(0,0,0,0.2);
   transform:translateY(100%); transition:transform .3s cubic-bezier(.4,0,.2,1);
-  max-height:85vh; display:flex; flex-direction:column;
+  max-height:80vh; display:flex; flex-direction:column;
   padding-bottom:var(--safe-bottom);
 }
 .sheet.open{transform:translateY(0)}
 .sheet-handle{
-  width:40px; height:4px; background:var(--line); border-radius:2px;
-  margin:10px auto 0; flex-shrink:0;
+  width:36px; height:3px; background:var(--line); border-radius:2px;
+  margin:8px auto 0; flex-shrink:0;
 }
 .sheet-header{
   display:flex; align-items:center; justify-content:space-between;
-  padding:12px 20px 8px; flex-shrink:0;
+  padding:8px 16px 6px; flex-shrink:0;
 }
-.sheet-title{font-size:16px; font-weight:800; margin:0}
+.sheet-title{font-size:14px; font-weight:800; margin:0}
 .sheet-close{
-  width:32px; height:32px; border-radius:50%; border:none; background:var(--hov);
-  color:var(--mut); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  width:28px; height:28px; border-radius:50%; border:none; background:var(--hov);
+  color:var(--mut); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
 }
-.sheet-body{flex:1; overflow-y:auto; padding:8px 20px 20px; -webkit-overflow-scrolling:touch}
+.sheet-body{flex:1; overflow-y:auto; padding:6px 16px 16px; -webkit-overflow-scrolling:touch}
 
-/* Tool grid inside sheets */
-.tool-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:4px 0}
+/* Tool grid */
+.tool-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:2px 0}
 .tool-item{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:6px; padding:14px 6px; border-radius:14px; border:1px solid var(--line);
+  gap:4px; padding:10px 4px; border-radius:10px; border:1px solid var(--line);
   background:var(--field); color:var(--txt); cursor:pointer; transition:all .15s;
 }
 .tool-item:active{background:var(--sel); border-color:var(--acc); transform:scale(0.96)}
-.tool-item svg{width:26px; height:26px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.tool-item span{font-size:11px; font-weight:600; text-align:center; line-height:1.2}
+.tool-item svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tool-item span{font-size:10px; font-weight:600; text-align:center; line-height:1.2}
 
 /* Shape grid */
-.shape-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.shape-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
 .s-opt{
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-  padding:10px 4px; border-radius:12px; border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:8px 3px; border-radius:8px; border:1px solid var(--line);
   background:var(--field); color:var(--txt); cursor:pointer;
 }
 .s-opt:active{background:var(--hov); border-color:var(--acc)}
-.s-opt svg{width:32px; height:32px; fill:currentColor; stroke:none}
-.s-opt span{font-size:10px; font-weight:600; text-align:center; line-height:1.2}
-.shape-cat{margin-bottom:16px}
+.s-opt svg{width:26px; height:26px; fill:currentColor; stroke:none}
+.s-opt span{font-size:9px; font-weight:600; text-align:center; line-height:1.2}
+.shape-cat{margin-bottom:12px}
 .shape-cat h4{
-  margin:0 0 10px 4px; font-size:11px; font-weight:700; color:var(--mut);
+  margin:0 0 6px 2px; font-size:10px; font-weight:700; color:var(--mut);
   text-transform:uppercase; letter-spacing:0.5px;
 }
 
 /* Template grid */
-.tpl-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.tpl-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
 .card{
-  display:flex; flex-direction:column; gap:6px; padding:8px; border-radius:12px;
+  display:flex; flex-direction:column; gap:4px; padding:6px; border-radius:10px;
   border:1px solid var(--line); background:var(--field); color:var(--txt);
   cursor:pointer; font:inherit;
 }
 .card:active{border-color:var(--acc); background:var(--hov)}
-.card span{font-size:11px; font-weight:700; text-align:center}
+.card span{font-size:10px; font-weight:700; text-align:center}
 .card .th{
-  position:relative; height:70px; border-radius:8px; background:var(--bg);
+  position:relative; height:60px; border-radius:6px; background:var(--bg);
   overflow:hidden; border:1px solid var(--line);
 }
-.card .th::before{content:""; position:absolute; left:8px; right:8px; top:8px; height:40px; border-radius:4px; background:#8891a0; opacity:.7}
-.card .th::after{content:""; position:absolute; left:8px; width:55%; bottom:10px; height:6px; border-radius:3px; background:var(--ac)}
+.card .th::before{content:""; position:absolute; left:6px; right:6px; top:6px; height:34px; border-radius:3px; background:#8891a0; opacity:.7}
+.card .th::after{content:""; position:absolute; left:6px; width:55%; bottom:8px; height:5px; border-radius:2px; background:var(--ac)}
 
 /* Layout options */
-.layout-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.layout-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
 .opt{
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  padding:14px 8px; border-radius:12px; border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:10px 6px; border-radius:10px; border:1px solid var(--line);
   background:var(--field); color:var(--txt); cursor:pointer; font:inherit;
 }
 .opt:active{border-color:var(--acc); background:var(--hov)}
-.opt svg{width:64px; height:48px}
+.opt svg{width:56px; height:42px}
 .opt svg rect{fill:#c3cad6}
-.opt span{font-size:11px; font-weight:600}
+.opt span{font-size:10px; font-weight:600}
 
 /* Layers sheet */
 .layer-row{
-  display:flex; align-items:center; gap:10px; height:52px; padding:0 12px;
-  border-radius:12px; margin-bottom:4px; transition:background .15s;
+  display:flex; align-items:center; gap:8px; height:44px; padding:0 10px;
+  border-radius:10px; margin-bottom:3px; transition:background .15s;
 }
 .layer-row:active{background:var(--hov)}
 .layer-row.on{background:var(--sel); color:var(--acc)}
-.layer-row .ic{width:24px; text-align:center; font-size:16px; color:var(--mut); flex-shrink:0}
+.layer-row .ic{width:20px; text-align:center; font-size:14px; color:var(--mut); flex-shrink:0}
 .layer-row.on .ic{color:var(--acc)}
-.layer-row .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600}
+.layer-row .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; font-size:12px}
 .layer-row .btn-icon{
-  height:36px; width:36px; padding:0; border:0; background:none; font-size:16px;
+  height:30px; width:30px; padding:0; border:0; background:none; font-size:14px;
   opacity:.6; color:var(--txt); border-radius:50%; display:flex; align-items:center; justify-content:center;
 }
 .layer-row .btn-icon:active{opacity:1; background:var(--hov)}
 
-/* Properties (in sheet) */
-.f{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.f label{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--mut); font-weight:600}
+/* Properties */
+.f{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.f label{display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--mut); font-weight:600}
 .full{grid-column:1/3}
 input,textarea,select{
-  width:100%; height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line);
-  background:var(--field); color:var(--txt); font:inherit; font-size:14px;
+  width:100%; height:38px; padding:0 10px; border-radius:8px; border:1px solid var(--line);
+  background:var(--field); color:var(--txt); font:inherit; font-size:13px;
 }
-textarea{height:auto; min-height:90px; padding:12px; resize:vertical}
-input[type=color]{padding:4px; cursor:pointer; height:44px}
+textarea{height:auto; min-height:70px; padding:10px; resize:vertical}
+input[type=color]{padding:3px; cursor:pointer; height:38px}
 input:focus,textarea:focus,select:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
 .acts button{
-  height:40px; flex:1; min-width:80px; font-size:13px; border-radius:10px;
+  height:34px; flex:1; min-width:70px; font-size:12px; border-radius:8px;
   border:1px solid var(--line); background:var(--field); color:var(--txt);
   cursor:pointer; font-weight:600;
 }
 .acts button:active{background:var(--hov)}
-.hint{font-size:12px; line-height:1.6; color:var(--mut); background:var(--hov); border-radius:10px; padding:12px; margin-top:16px}
+.hint{font-size:11px; line-height:1.5; color:var(--mut); background:var(--hov); border-radius:8px; padding:10px; margin-top:12px}
 .hint p{margin:0}
-h4{margin:16px 2px 8px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--mut); font-weight:700}
+h4{margin:12px 2px 6px; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--mut); font-weight:700}
 h4:first-child{margin-top:2px}
 
-/* ═══════════════════════════════════════════
-   FLOATING TEXT TOOLBAR (mobile-adapted)
-   ═══════════════════════════════════════════ */
+/* FLOATING TEXT TOOLBAR */
 #floatTextBar{
   position:absolute; z-index:150; display:none;
   background:var(--panel); border:1px solid var(--line);
-  border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.2);
-  padding:6px; align-items:center; gap:2px; flex-wrap:wrap;
-  max-width:calc(100vw - 24px);
+  border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.2);
+  padding:4px; align-items:center; gap:1px; flex-wrap:wrap;
+  max-width:calc(100vw - 20px);
 }
 #floatTextBar.open{display:flex}
 .ftb-btn{
-  height:34px; min-width:34px; padding:0 6px; border:none; background:transparent; border-radius:6px;
-  color:var(--txt); cursor:pointer; font-size:13px; font-weight:600;
-  display:flex; align-items:center; justify-content:center; gap:2px;
+  height:30px; min-width:30px; padding:0 4px; border:none; background:transparent; border-radius:5px;
+  color:var(--txt); cursor:pointer; font-size:12px; font-weight:600;
+  display:flex; align-items:center; justify-content:center; gap:1px;
 }
 .ftb-btn:active{background:var(--hov)}
 .ftb-btn.active{background:var(--sel); color:var(--acc)}
 .ftb-btn.danger{color:var(--brand)}
-.ftb-sep{width:1px; height:18px; background:var(--line); margin:0 2px}
-.ftb-select{
-  height:34px; padding:0 8px; border:1px solid var(--line); border-radius:6px;
-  background:var(--field); color:var(--txt); font-family:inherit; font-size:12px; font-weight:600;
-  cursor:pointer; outline:none; max-width:90px;
-}
-.ftb-color-wrap{
-  position:relative; width:30px; height:30px; border-radius:6px; overflow:hidden;
-  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
-}
-.ftb-color{position:absolute; top:-6px; left:-6px; width:48px; height:48px; padding:0; border:none; cursor:pointer}
+.ftb-sep{width:1px; height:16px; background:var(--line); margin:0 1px}
 .ftb-dd-wrap{position:relative}
 .ftb-dd{
-  position:absolute; top:calc(100% + 6px); left:0;
-  background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  position:absolute; top:calc(100% + 4px); left:0;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
   box-shadow:0 8px 20px rgba(0,0,0,.2); z-index:200;
-  max-height:240px; overflow-y:auto; display:none; width:180px;
+  max-height:220px; overflow-y:auto; display:none; width:170px;
 }
 .ftb-dd.open{display:flex; flex-direction:column}
-.ftb-dd-item{padding:10px 14px; font-size:13px; cursor:pointer; white-space:nowrap}
+.ftb-dd-item{padding:8px 12px; font-size:12px; cursor:pointer; white-space:nowrap}
 .ftb-dd-item:active{background:var(--hov)}
+.ftb-color-wrap{
+  position:relative; width:26px; height:26px; border-radius:5px; overflow:hidden;
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+}
+.ftb-color{position:absolute; top:-6px; left:-6px; width:44px; height:44px; padding:0; border:none; cursor:pointer}
 
-/* ═══════════════════════════════════════════
-   CONTEXT MENU
-   ═══════════════════════════════════════════ */
+/* CONTEXT MENU */
 #ctxMenu{
   position:fixed; z-index:1000; display:none;
   background:var(--panel); border:1px solid var(--line);
-  border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,0.2);
-  padding:8px; min-width:200px; flex-direction:column; gap:2px;
+  border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.2);
+  padding:6px; min-width:180px; flex-direction:column; gap:1px;
 }
 #ctxMenu.open{display:flex}
 .ctx-item{
-  display:flex; align-items:center; gap:10px;
-  padding:12px 14px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;
+  display:flex; align-items:center; gap:8px;
+  padding:10px 12px; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600;
   color:var(--txt);
 }
 .ctx-item:active{background:var(--hov)}
 .ctx-item.danger{color:var(--brand)}
-.ctx-sep{height:1px; background:var(--line); margin:4px 0}
-.ctx-item span:first-child{font-size:16px; opacity:0.7; width:20px; text-align:center}
+.ctx-sep{height:1px; background:var(--line); margin:2px 0}
+.ctx-item span:first-child{font-size:14px; opacity:0.7; width:18px; text-align:center}
 
-/* ═══════════════════════════════════════════
-   IMAGE IMPORT MODAL (full-screen on mobile)
-   ═══════════════════════════════════════════ */
+/* IMAGE MODAL */
 .img-modal-overlay{
   position:fixed; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px);
   z-index:2000; display:none; align-items:flex-end; justify-content:center;
@@ -301,78 +282,78 @@ h4:first-child{margin-top:2px}
 .img-modal-overlay.open{display:flex}
 .img-modal{
   background:var(--panel); border:1px solid var(--line);
-  border-radius:20px 20px 0 0; width:100%; max-width:600px; padding:24px 20px;
-  box-shadow:0 -20px 50px rgba(0,0,0,0.25); display:flex; flex-direction:column; gap:18px;
-  padding-bottom:calc(24px + var(--safe-bottom));
+  border-radius:18px 18px 0 0; width:100%; max-width:560px; padding:20px 16px;
+  box-shadow:0 -20px 50px rgba(0,0,0,0.25); display:flex; flex-direction:column; gap:14px;
+  padding-bottom:calc(20px + var(--safe-bottom));
   animation:modalUp .3s cubic-bezier(.4,0,.2,1);
 }
 @keyframes modalUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .img-modal-header{display:flex; align-items:center; justify-content:space-between}
-.img-modal-title{font-size:18px; font-weight:800; color:var(--txt); margin:0}
+.img-modal-title{font-size:16px; font-weight:800; color:var(--txt); margin:0}
 .img-modal-close{
-  background:var(--hov); border:none; font-size:20px; cursor:pointer; color:var(--mut);
-  width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:var(--hov); border:none; font-size:18px; cursor:pointer; color:var(--mut);
+  width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
 }
-.img-tabs{display:flex; background:var(--hov); border-radius:12px; padding:4px; gap:4px}
+.img-tabs{display:flex; background:var(--hov); border-radius:10px; padding:3px; gap:3px}
 .img-tab{
-  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-  padding:10px; border:none; background:transparent; color:var(--mut); border-radius:10px;
-  font-size:12px; font-weight:600; cursor:pointer;
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  padding:8px; border:none; background:transparent; color:var(--mut); border-radius:8px;
+  font-size:11px; font-weight:600; cursor:pointer;
 }
-.img-tab svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.img-tab svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .img-tab.active{background:var(--panel); color:var(--acc); box-shadow:0 2px 6px rgba(0,0,0,0.05)}
-.img-tab-content{display:none; flex-direction:column; gap:12px}
+.img-tab-content{display:none; flex-direction:column; gap:10px}
 .img-tab-content.active{display:flex}
-.img-sec-title{font-size:11px; font-weight:700; color:var(--mut); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px}
-.img-url-wrap{display:flex; flex-direction:column; gap:10px}
+.img-sec-title{font-size:10px; font-weight:700; color:var(--mut); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:2px}
+.img-url-wrap{display:flex; flex-direction:column; gap:8px}
 .img-url-wrap input{
-  height:48px; border-radius:12px; border:1px solid var(--line);
-  padding:0 16px; font-size:15px; background:var(--field); color:var(--txt);
+  height:42px; border-radius:10px; border:1px solid var(--line);
+  padding:0 14px; font-size:14px; background:var(--field); color:var(--txt);
 }
 .img-btn-primary{
-  height:48px; padding:0 24px; border-radius:12px; border:none;
-  background:var(--acc); color:#fff; font-weight:700; font-size:15px; cursor:pointer;
+  height:42px; padding:0 20px; border-radius:10px; border:none;
+  background:var(--acc); color:#fff; font-weight:700; font-size:14px; cursor:pointer;
   display:flex; align-items:center; justify-content:center;
 }
 .img-device-box{
-  border:2px dashed var(--line); border-radius:14px; padding:36px 20px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  border:2px dashed var(--line); border-radius:12px; padding:30px 16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
   background:var(--field); color:var(--mut); cursor:pointer;
 }
-.img-device-box svg{width:40px; height:40px; stroke:currentColor; fill:none; stroke-width:1.5}
-.img-device-box span{font-weight:600; font-size:15px; color:var(--txt)}
-.img-device-box small{font-size:12px}
+.img-device-box svg{width:36px; height:36px; stroke:currentColor; fill:none; stroke-width:1.5}
+.img-device-box span{font-weight:600; font-size:14px; color:var(--txt)}
+.img-device-box small{font-size:11px}
 .img-paste-box{
-  border:2px dashed var(--line); border-radius:14px; padding:44px 20px;
+  border:2px dashed var(--line); border-radius:12px; padding:36px 16px;
   text-align:center; color:var(--mut); font-weight:600; cursor:pointer;
-  background:var(--field); display:flex; flex-direction:column; align-items:center; gap:12px;
+  background:var(--field); display:flex; flex-direction:column; align-items:center; gap:10px;
 }
-.img-paste-box svg{width:36px; height:36px; stroke:currentColor; fill:none; stroke-width:1.5}
+.img-paste-box svg{width:32px; height:32px; stroke:currentColor; fill:none; stroke-width:1.5}
 
-/* Zoom pill (floating on stage) */
+/* Zoom pill */
 .zoom-pill{
-  position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
-  display:flex; align-items:center; gap:2px; z-index:50;
+  position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:1px; z-index:50;
   background:var(--float-bg); border:1px solid var(--float-border);
-  border-radius:100px; box-shadow:var(--float-shadow); padding:4px;
+  border-radius:100px; box-shadow:var(--float-shadow); padding:3px;
 }
 .zoom-pill button{
-  width:36px; height:36px; border-radius:50%; border:none; background:transparent;
-  color:var(--txt); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:50%; border:none; background:transparent;
+  color:var(--txt); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
 }
 .zoom-pill button:active{background:var(--hov)}
 .zoom-pill .zr{
-  font-size:12px; font-weight:700; min-width:48px; text-align:center;
-  padding:8px 6px; border-radius:8px; color:var(--txt); cursor:pointer; user-select:none;
+  font-size:11px; font-weight:700; min-width:42px; text-align:center;
+  padding:6px 4px; border-radius:6px; color:var(--txt); cursor:pointer; user-select:none;
 }
 
 /* Transform buttons */
-.transform-row{display:flex; gap:8px; margin-bottom:8px}
+.transform-row{display:flex; gap:6px; margin-bottom:6px}
 .transform-btn{
-  flex:1; height:40px; border:1px solid var(--line); border-radius:10px;
+  flex:1; height:34px; border:1px solid var(--line); border-radius:8px;
   background:var(--field); color:var(--txt); cursor:pointer;
-  font-size:12px; font-weight:600; font-family:inherit;
-  display:flex; align-items:center; justify-content:center; gap:4px;
+  font-size:11px; font-weight:600; font-family:inherit;
+  display:flex; align-items:center; justify-content:center; gap:3px;
 }
 .transform-btn:active{background:var(--hov); border-color:var(--acc)}
 .transform-btn.active{background:var(--sel); border-color:var(--acc); color:var(--acc)}
@@ -380,19 +361,18 @@ h4:first-child{margin-top:2px}
 /* Hide desktop-only bits */
 .tb-sep,.toolbar,.lay,.pop,.shape-pop,.tplpop,#left,#right{display:none!important}
 
-/* Landscape phone: shrink nav */
 @media (max-height:500px){
-  :root{--nav-h:52px; --app-bar-h:48px}
+  :root{--nav-h:46px; --app-bar-h:42px}
   .nav-btn span{display:none}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════ APP BAR ═══════ -->
+<!-- ═══ APP BAR ═══ -->
 <header class="app-bar">
   <div class="app-bar-left">
-    <span class="app-title">छविकार</span>
+    <img class="app-logo" src="https://raw.githubusercontent.com/itsayushacharya/Chhabikar-Nepal/refs/heads/main/assets/images/icon.png" alt="Chhabikar">
   </div>
   <div class="app-bar-right">
     <button class="icon-btn" id="undoBtn" title="पछाडि">
@@ -408,7 +388,7 @@ h4:first-child{margin-top:2px}
   </div>
 </header>
 
-<!-- ═══════ STAGE ═══════ -->
+<!-- ═══ STAGE ═══ -->
 <main id="stage">
   <div id="wrap"><div id="ab"></div></div>
   <div class="zoom-pill">
@@ -418,7 +398,7 @@ h4:first-child{margin-top:2px}
   </div>
 </main>
 
-<!-- ═══════ BOTTOM NAVIGATION ═══════ -->
+<!-- ═══ BOTTOM NAVIGATION ═══ -->
 <nav class="bottom-nav">
   <button class="nav-btn" data-panel="add">
     <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -442,10 +422,10 @@ h4:first-child{margin-top:2px}
   </button>
 </nav>
 
-<!-- ═══════ SHEET OVERLAY ═══════ -->
+<!-- ═══ SHEET OVERLAY ═══ -->
 <div class="sheet-overlay" id="sheetOverlay"></div>
 
-<!-- ═══════ ADD SHEET ═══════ -->
+<!-- ═══ ADD SHEET ═══ -->
 <div class="sheet" id="sheet-add">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -472,7 +452,7 @@ h4:first-child{margin-top:2px}
       </button>
     </div>
 
-    <div id="shapeSection" style="display:none; margin-top:16px;">
+    <div id="shapeSection" style="display:none; margin-top:12px;">
       <div class="shape-cat">
         <h4>Basic Shapes</h4>
         <div class="shape-grid">
@@ -505,7 +485,7 @@ h4:first-child{margin-top:2px}
       </div>
     </div>
 
-    <h4 style="margin-top:20px;">Layout</h4>
+    <h4 style="margin-top:16px;">Layout</h4>
     <div class="layout-grid">
       <button class="opt" data-lay="1"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="68" height="50" rx="4"/></svg><span>1 Photo</span></button>
       <button class="opt" data-lay="2"><svg viewBox="0 0 72 54"><rect x="2" y="2" width="33" height="50" rx="4"/><rect x="37" y="2" width="33" height="50" rx="4"/></svg><span>2 Photos</span></button>
@@ -514,7 +494,7 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ LAYERS SHEET ═══════ -->
+<!-- ═══ LAYERS SHEET ═══ -->
 <div class="sheet" id="sheet-layers">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -529,7 +509,7 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ TEMPLATES SHEET ═══════ -->
+<!-- ═══ TEMPLATES SHEET ═══ -->
 <div class="sheet" id="sheet-design">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -552,7 +532,7 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ PROPERTIES SHEET ═══════ -->
+<!-- ═══ PROPERTIES SHEET ═══ -->
 <div class="sheet" id="sheet-props">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -564,7 +544,7 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ MORE SHEET ═══════ -->
+<!-- ═══ MORE SHEET ═══ -->
 <div class="sheet" id="sheet-more">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -593,7 +573,7 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ CONTEXT MENU ═══════ -->
+<!-- ═══ CONTEXT MENU ═══ -->
 <div id="ctxMenu">
   <div class="ctx-item" id="ctxDup"><span>❐</span> Duplicate</div>
   <div class="ctx-item" id="ctxVis"><span>👁</span> Hide/Show</div>
@@ -605,7 +585,7 @@ h4:first-child{margin-top:2px}
   <div class="ctx-item danger" id="ctxDel"><span>🗑</span> Delete</div>
 </div>
 
-<!-- ═══════ IMAGE MODAL ═══════ -->
+<!-- ═══ IMAGE MODAL ═══ -->
 <div class="img-modal-overlay" id="imgModal">
   <div class="img-modal">
     <div class="img-modal-header">
@@ -649,18 +629,18 @@ h4:first-child{margin-top:2px}
   </div>
 </div>
 
-<!-- ═══════ FLOATING TEXT BAR ═══════ -->
+<!-- ═══ FLOATING TEXT BAR ═══ -->
 <div id="floatTextBar">
   <div class="ftb-dd-wrap">
-    <button class="ftb-btn" id="ftbFontBtn" style="width:80px; justify-content:space-between; border:1px solid var(--line);">
-      <span id="ftbFontLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Font</span>
-      <span style="font-size:8px;">▼</span>
+    <button class="ftb-btn" id="ftbFontBtn" style="width:70px; justify-content:space-between; border:1px solid var(--line);">
+      <span id="ftbFontLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px;">Font</span>
+      <span style="font-size:7px;">▼</span>
     </button>
     <div class="ftb-dd" id="ftbFontDd"></div>
   </div>
   <div class="ftb-sep"></div>
   <button class="ftb-btn" id="ftbSizeDown">−</button>
-  <span id="ftbSizeVal" style="font-size:12px; font-weight:700; min-width:24px; text-align:center;">48</span>
+  <span id="ftbSizeVal" style="font-size:11px; font-weight:700; min-width:22px; text-align:center;">48</span>
   <button class="ftb-btn" id="ftbSizeUp">+</button>
   <div class="ftb-sep"></div>
   <button class="ftb-btn" id="ftbBold" style="font-family:serif;"><b>B</b></button>
@@ -673,13 +653,13 @@ h4:first-child{margin-top:2px}
   <div class="ftb-sep"></div>
   <div class="ftb-color-wrap" title="Text Color">
     <input type="color" class="ftb-color" id="ftbColor">
-    <span style="pointer-events:none; font-size:10px; font-weight:bold; color:#000; mix-blend-mode:difference;">A</span>
+    <span style="pointer-events:none; font-size:9px; font-weight:bold; color:#000; mix-blend-mode:difference;">A</span>
   </div>
   <div class="ftb-color-wrap" title="Background Color">
     <input type="color" class="ftb-color" id="ftbBgColor">
-    <span style="pointer-events:none; font-size:10px; font-weight:bold; color:#000; mix-blend-mode:difference;">Bg</span>
+    <span style="pointer-events:none; font-size:9px; font-weight:bold; color:#000; mix-blend-mode:difference;">Bg</span>
   </div>
-  <button class="ftb-btn danger" id="ftbClearBg" style="font-size:11px;">Clear</button>
+  <button class="ftb-btn danger" id="ftbClearBg" style="font-size:10px;">Clear</button>
 </div>
 
 <!-- Hidden file inputs -->
@@ -904,8 +884,8 @@ function openCtxMenu(x, y, id) {
   ctxLayerId = id;
   if (id && sel !== id) { sel = id; render(); }
   const menu = $('#ctxMenu');
-  menu.style.left = Math.min(x, window.innerWidth - 210) + 'px';
-  menu.style.top = Math.min(y, window.innerHeight - 280) + 'px';
+  menu.style.left = Math.min(x, window.innerWidth - 190) + 'px';
+  menu.style.top = Math.min(y, window.innerHeight - 260) + 'px';
   menu.classList.add('open');
   const l = find(id);
   if (l) {
@@ -938,7 +918,7 @@ function updateFloatBar() {
   if (!el) { bar.classList.remove('open'); return; }
   if (bar.parentElement.id !== 'wrap') $('#wrap').appendChild(bar);
   bar.style.left = (l.x + l.w / 2) + 'px';
-  bar.style.top = (l.y + el.offsetHeight + 14) + 'px';
+  bar.style.top = (l.y + el.offsetHeight + 12) + 'px';
   bar.style.transform = `translate(-50%, 0) scale(${Math.max(0.6, 1/S)})`;
   bar.classList.add('open');
   $('#ftbFontLabel').textContent = l.font || 'Font';
@@ -1019,7 +999,7 @@ function startDrag(ev, l, mode) {
 function render() { renderArtboard(); renderLayersMobile(); renderPropsMobile(); fit(); updateFloatBar(); save(); }
 function fit() {
   const r = $('#stage').getBoundingClientRect();
-  S = Math.min((r.width - 32) / doc.w, (r.height - 32) / doc.h) * ZOOM;
+  S = Math.min((r.width - 24) / doc.w, (r.height - 24) / doc.h) * ZOOM;
   const w = $('#wrap');
   w.style.width = doc.w * S + 'px';
   w.style.height = doc.h * S + 'px';
@@ -1053,7 +1033,7 @@ function renderArtboard() {
       st.textDecoration = l.underline ? 'underline' : 'none';
       st.textTransform = l.uppercase ? 'uppercase' : 'none';
       st.color = l.color; st.background = l.bg || 'none'; st.textAlign = l.align;
-      st.lineHeight = '1.25'; st.padding = l.bg ? '12px 22px' : '0'; st.borderRadius = l.bg ? '6px' : '0';
+      st.lineHeight = '1.25'; st.padding = l.bg ? '10px 18px' : '0'; st.borderRadius = l.bg ? '5px' : '0';
       st.boxSizing = 'border-box';
       el.textContent = l.text;
     } else {
@@ -1168,7 +1148,7 @@ function renderPropsMobile() {
     h += `<h4>Image</h4><div class="f">
       <label class="full">Shape
         <select data-k="shape">
-          <option value="box">Box</option>
+          <option value="box">Rectangle (Box)</option>
           <option value="circle">Circle</option>
           <option value="arch">Arch</option>
         </select>
@@ -1186,7 +1166,7 @@ function renderPropsMobile() {
       <button class="transform-btn" data-act="rotR">↻ 90°</button>
       <button class="transform-btn" data-act="rotReset">⟲ Reset</button>
     </div>
-    <button id="repM" style="width:100%;margin-top:12px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">Change Photo</button>`;
+    <button id="repM" style="width:100%;margin-top:10px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-weight:600;cursor:pointer;">Change Photo</button>`;
   }
   h += `<div class="acts">
     <button id="dupM">Duplicate</button>
@@ -1329,7 +1309,6 @@ window.addEventListener('keydown', e => {
 
 /* ---------- PNG export ---------- */
 function exportPNG() {
-  // Simple canvas render of the artboard
   const c = document.createElement('canvas');
   c.width = doc.w; c.height = doc.h;
   const ctx = c.getContext('2d');
@@ -1346,7 +1325,6 @@ function exportPNG() {
       const x = l.align === 'center' ? l.x + l.w/2 : l.align === 'right' ? l.x + l.w : l.x;
       lines.forEach((ln, i) => ctx.fillText(ln, x, l.y + l.size * (1.25 * (i + 0.9))));
     } else if (l.type === 'image' && l.src) {
-      // skip async image draw for simplicity – placeholder
       ctx.fillStyle = '#3a3f4b'; ctx.fillRect(l.x, l.y, l.w, l.h);
     } else {
       ctx.fillStyle = l.fill || 'transparent';
@@ -1377,10 +1355,10 @@ function init() {
   if (!doc) doc = T.blank();
   render();
   setZoom(1.0);
-  // default open Add sheet so user sees tools
   setTimeout(() => openSheet('add'), 300);
 }
 init();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b20fbb14051e4dad99d13f71779b4a7c","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
