@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#f4f5f7; --panel:#ffffff; --line:#e5e7eb; --txt:#1f2937; --mut:#6b7280;
-  --acc:#2563eb; --brand:#e11d2e; --hov:#f3f4f6;
+  --acc:#2563eb; --brand:#e11d2e; --hov:#f3f4f6; --android:#3ddc84;
 }
 body.dark{
   --bg:#111827; --panel:#1f2937; --line:#374151; --txt:#f9fafb; --mut:#9ca3af;
@@ -50,6 +50,9 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; he
 .btn-primary:hover{filter:brightness(1.08)}
 .btn-ghost{background:var(--panel); color:var(--txt); border-color:var(--line)}
 .btn-ghost:hover{background:var(--hov)}
+.btn-android{background:var(--android); color:#08331b; border-color:transparent}
+.btn-android:hover{filter:brightness(1.08)}
+.btn-android svg{width:18px; height:18px; flex:none}
 .btn-sm{height:36px; padding:0 16px; font-size:13px}
 
 /* Hero */
@@ -115,6 +118,7 @@ section h2{font-size:32px; margin:0 0 12px; font-weight:800}
 }
 .final h2{margin-bottom:12px}
 .final p{color:var(--mut); margin:0 0 28px}
+.final .cta{justify-content:center}
 
 footer{border-top:1px solid var(--line); padding:28px 0; color:var(--mut); font-size:13px}
 footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px}
@@ -136,6 +140,10 @@ footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12
     <nav class="nav">
       <a class="hide-sm" href="#templates" data-i18n="nav_templates">Templates</a>
       <a class="hide-sm" href="#features" data-i18n="nav_features">Features</a>
+      <a class="btn btn-android btn-sm hide-sm" href="https://github.com/itsayushacharya/Chhawikar-Nepal/raw/refs/heads/main/app/Chhawikar.apk" download>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.2 12 3.6 22.2c-.3-.2-.6-.6-.6-1.1V2.9c0-.5.3-.9.6-1.1zm11 11.4 2.5 2.7-9.8 5.6 7.3-8.3zm0-2.4L7.3 2.5l9.8 5.6-2.5 2.7zm1.5 1.2 4.1 2.3c.6.3.6 1.3 0 1.6l-4.1 2.3-2.8-3 2.8-3.2z"/></svg>
+        <span data-i18n="nav_android">Download for Android</span>
+      </a>
       <a class="btn btn-primary btn-sm" href="editor.html" data-i18n="nav_open">Open Editor</a>
       <button class="lang-btn" id="langToggle" type="button">नेपाली</button>
     </nav>
@@ -151,6 +159,10 @@ footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12
       <p class="lead" data-i18n="hero_lead">Social media posts, stories, YouTube thumbnails, posters and logos, all in one place. Pick a template, add your photo and text, and download as PNG.</p>
       <div class="cta">
         <a class="btn btn-primary" href="editor.html" data-i18n="cta_start">Start now →</a>
+        <a class="btn btn-android" href="https://github.com/itsayushacharya/Chhawikar-Nepal/raw/refs/heads/main/app/Chhawikar.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.2 12 3.6 22.2c-.3-.2-.6-.6-.6-1.1V2.9c0-.5.3-.9.6-1.1zm11 11.4 2.5 2.7-9.8 5.6 7.3-8.3zm0-2.4L7.3 2.5l9.8 5.6-2.5 2.7zm1.5 1.2 4.1 2.3c.6.3.6 1.3 0 1.6l-4.1 2.3-2.8-3 2.8-3.2z"/></svg>
+          <span data-i18n="cta_android">Download for Android</span>
+        </a>
         <a class="btn btn-ghost" href="#templates" data-i18n="cta_templates">View templates</a>
       </div>
     </div>
@@ -211,7 +223,13 @@ footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12
     <div class="final">
       <h2 data-i18n="final_h">Create your first design today</h2>
       <p data-i18n="final_p">No account needed. Start right in your browser.</p>
-      <a class="btn btn-primary" href="editor.html" data-i18n="final_btn">Open editor →</a>
+      <div class="cta">
+        <a class="btn btn-primary" href="editor.html" data-i18n="final_btn">Open editor →</a>
+        <a class="btn btn-android" href="https://github.com/itsayushacharya/Chhawikar-Nepal/raw/refs/heads/main/app/Chhawikar.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.2 12 3.6 22.2c-.3-.2-.6-.6-.6-1.1V2.9c0-.5.3-.9.6-1.1zm11 11.4 2.5 2.7-9.8 5.6 7.3-8.3zm0-2.4L7.3 2.5l9.8 5.6-2.5 2.7zm1.5 1.2 4.1 2.3c.6.3.6 1.3 0 1.6l-4.1 2.3-2.8-3 2.8-3.2z"/></svg>
+          <span data-i18n="final_android">Download for Android</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -230,10 +248,11 @@ const dict = {
     title: "Chhabikar — Nepali Graphic Design Tool",
     desc: "Chhabikar: a free Nepali online graphic design tool for social media posts, posters and logos. One HTML file, no server or account needed.",
     nav_templates: "Templates", nav_features: "Features", nav_open: "Open Editor",
+    nav_android: "Download for Android",
     eyebrow: "Nepali graphic design tool",
     hero_h1: "A design tool for Nepali designers, simple and built around your own style",
     hero_lead: "Social media posts, stories, YouTube thumbnails, posters and logos, all in one place. Pick a template, add your photo and text, and download as PNG.",
-    cta_start: "Start now →", cta_templates: "View templates",
+    cta_start: "Start now →", cta_templates: "View templates", cta_android: "Download for Android",
     mock_badge: "Latest news", mock_headline: "Three people, one story: the news you need to see today",
     uses_h2: "What you can make", uses_sub: "Ready-made sizes for social media, business and personal events.",
     use1_h: "Social media posts", use1_p: "Square (1080×1080) or portrait (1080×1350) posts.",
@@ -253,17 +272,18 @@ const dict = {
     f8_h: "Three ways to add photos", f8_p: "Pick from your device, load from a link, or paste with Ctrl+V.",
     f9_h: "Undo & redo", f9_p: "Made a mistake? Ctrl+Z goes back and Ctrl+Y redoes.",
     f10_h: "Dark mode", f10_p: "A theme that's easy on the eyes at night.",
-    final_h: "Create your first design today", final_p: "No account needed. Start right in your browser.", final_btn: "Open editor →",
+    final_h: "Create your first design today", final_p: "No account needed. Start right in your browser.", final_btn: "Open editor →", final_android: "Download for Android",
     footer_copy: "© Chhabikar", footer_tag: "Nepali graphic design tool"
   },
   ne: {
     title: "छविकार — नेपाली ग्राफिक डिजाइन उपकरण",
     desc: "छविकार: सामाजिक सञ्जाल पोस्ट, पोस्टर र लोगो बनाउने निःशुल्क नेपाली अनलाइन ग्राफिक डिजाइन उपकरण। एउटै HTML फाइल, कुनै सर्भर वा खाता चाहिँदैन।",
     nav_templates: "टेम्प्लेट", nav_features: "सुविधाहरू", nav_open: "सम्पादक खोल्नुहोस्",
+    nav_android: "एन्ड्रोइडका लागि डाउनलोड",
     eyebrow: "नेपाली ग्राफिक डिजाइन उपकरण",
     hero_h1: "नेपाली डिजाइनरहरूका लागि, सजिलो र आफ्नै शैलीको डिजाइन टुल",
     hero_lead: "सामाजिक सञ्जाल पोस्ट, स्टोरी, YouTube थम्बनेल, पोस्टर र लोगो, सबै एउटै ठाउँमा। टेम्प्लेट छान्नुहोस्, आफ्नो तस्बिर र पाठ राख्नुहोस्, र PNG मा डाउनलोड गर्नुहोस्।",
-    cta_start: "अहिले सुरु गर्नुहोस् →", cta_templates: "टेम्प्लेट हेर्नुहोस्",
+    cta_start: "अहिले सुरु गर्नुहोस् →", cta_templates: "टेम्प्लेट हेर्नुहोस्", cta_android: "एन्ड्रोइडका लागि डाउनलोड",
     mock_badge: "ताजा समाचार", mock_headline: "तिन जना पात्र, एउटै कथा: आज हेर्नैपर्ने समाचार",
     uses_h2: "कुन-कुन काममा प्रयोग गर्न सक्नुहुन्छ", uses_sub: "सामाजिक सञ्जाल, व्यापार र व्यक्तिगत कार्यक्रमका लागि तयार आकारहरू।",
     use1_h: "सामाजिक सञ्जाल पोस्ट", use1_p: "वर्गाकार (१०८०×१०८०) वा पोर्टे्रट (१०८०×१३५०) पोस्ट।",
@@ -283,7 +303,7 @@ const dict = {
     f8_h: "तीन तरिकाले तस्बिर थप्नुहोस्", f8_p: "डिभाइसबाट छान्नुहोस्, लिंकबाट ल्याउनुहोस् वा क्लिपबोर्डबाट (Ctrl+V) पेस्ट गर्नुहोस्।",
     f9_h: "पूर्ववत् र पुनः", f9_p: "गल्ती भयो? Ctrl+Z ले फिर्ता लैजानुहोस्, Ctrl+Y ले फेरि ल्याउनुहोस्।",
     f10_h: "डार्क मोड", f10_p: "रातमा काम गर्दा आँखामा सजिलो हुने थिम।",
-    final_h: "आजै आफ्नो पहिलो डिजाइन बनाउनुहोस्", final_p: "खाता चाहिँदैन। ब्राउजरमै सुरु गर्नुहोस्।", final_btn: "सम्पादक खोल्नुहोस् →",
+    final_h: "आजै आफ्नो पहिलो डिजाइन बनाउनुहोस्", final_p: "खाता चाहिँदैन। ब्राउजरमै सुरु गर्नुहोस्।", final_btn: "सम्पादक खोल्नुहोस् →", final_android: "एन्ड्रोइडका लागि डाउनलोड",
     footer_copy: "© छविकार", footer_tag: "नेपाली ग्राफिक डिजाइन उपकरण"
   }
 };
@@ -312,5 +332,6 @@ document.getElementById('langToggle').onclick = () => {
 if (localStorage.getItem('chhabikar-theme') === 'dark') document.body.classList.add('dark');
 applyLang(lang);
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b20fbb14051e4dad99d13f71779b4a7c","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
